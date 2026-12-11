@@ -66,7 +66,11 @@ if [[ $check -eq 1 ]]; then
     else
       diff -q "$f" "$plugin/languages/$(basename "$f")" > /dev/null 2>&1 && same=1
     fi
-    [[ $same -eq 1 ]] || { echo "stale: languages/$(basename "$f") (run scripts/i18n.sh)" >&2; status=1; }
+    [[ $same -eq 1 ]] || {
+      echo "stale: languages/$(basename "$f") (run scripts/i18n.sh)" >&2
+      [[ "$f" == *.mo ]] || diff -u "$plugin/languages/$(basename "$f")" "$f" 2>&1 | head -40 >&2 || true
+      status=1
+    }
   done
   # Committed files that the rebuild no longer produces (for example the JSON of a block that was removed).
   for f in "$plugin"/languages/*; do
