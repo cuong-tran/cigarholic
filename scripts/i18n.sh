@@ -63,12 +63,15 @@ if [[ $check -eq 1 ]]; then
     if [[ "$f" == *.mo ]]; then
       # Compiled catalogs differ in layout between gettext versions: compare what they contain.
       diff -q <(msgunfmt "$f" 2> /dev/null) <(msgunfmt "$plugin/languages/$(basename "$f")" 2> /dev/null) > /dev/null && same=1
+    elif [[ "$f" == *.pot || "$f" == *.po ]]; then
+      # Source references (#: lines) are wrapped differently by different gettext versions: compare everything else.
+      diff -q <(grep -v '^#:' "$f") <(grep -v '^#:' "$plugin/languages/$(basename "$f")") > /dev/null 2>&1 && same=1
     else
       diff -q "$f" "$plugin/languages/$(basename "$f")" > /dev/null 2>&1 && same=1
     fi
     [[ $same -eq 1 ]] || {
       echo "stale: languages/$(basename "$f") (run scripts/i18n.sh)" >&2
-      [[ "$f" == *.mo ]] || diff -u "$plugin/languages/$(basename "$f")" "$f" 2>&1 | head -40 >&2 || true
+      [[ "$f" == *.mo ]] || diff -u <(grep -v '^#:' "$plugin/languages/$(basename "$f")") <(grep -v '^#:' "$f") 2>&1 | head -40 >&2 || true
       status=1
     }
   done
