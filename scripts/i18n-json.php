@@ -4,7 +4,7 @@
  * `wp i18n make-json` does): one Jed file per script, named <domain>-<locale>-<md5 of the script path>.json,
  * from the entries of the .po file that reference an editor.js. Used by scripts/i18n.sh.
  *
- * Usage: php scripts/i18n-json.php languages/cigarholic-vi.po web/app/mu-plugins/cigarholic-core
+ * Usage: php scripts/i18n-json.php web/app/mu-plugins/cigarholic-core/languages/cigarholic-vi.po
  *
  * @package Cigarholic
  */
@@ -12,7 +12,6 @@
 // phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.GlobalVariablesOverride
 
 $po_file = $argv[1] ?? '';
-$plugin  = $argv[2] ?? '';
 $root    = dirname( __DIR__ );
 
 require_once $root . '/web/wp/wp-includes/pomo/po.php';

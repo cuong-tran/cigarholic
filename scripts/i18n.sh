@@ -48,13 +48,13 @@ sed -E -e '/^"POT-Creation-Date:/d' -e "s#[^ ]*/blocks\.php:[0-9]+#blocks/block.
 for po in "$out"/cigarholic-*.po; do
   msgmerge --quiet --update --no-fuzzy-matching --backup=none --no-wrap --sort-by-file "$po" "$out/cigarholic.pot"
   msgfmt --check --statistics -o "${po%.po}.mo" "$po"
-  php scripts/i18n-json.php "$po" "$plugin"
+  php scripts/i18n-json.php "$po"
 done
 
 if [[ $check -eq 1 ]]; then
   status=0
-  for f in cigarholic.pot; do
-    diff -q "$out/$f" "$plugin/languages/$f" > /dev/null || { echo "stale: languages/$f (run scripts/i18n.sh)" >&2; status=1; }
+  for f in "$out"/*; do
+    diff -q "$f" "$plugin/languages/$(basename "$f")" > /dev/null 2>&1 || { echo "stale: languages/$(basename "$f") (run scripts/i18n.sh)" >&2; status=1; }
   done
   rm -rf "$out"
   exit $status
