@@ -23,10 +23,6 @@ if ( ! preg_match( '/^cigarholic-(.+)\.po$/', basename( $po_file ), $m ) ) {
 $locale = $m[1];
 $dir    = dirname( $po_file );
 
-foreach ( glob( $dir . '/cigarholic-' . $locale . '-*.json' ) ?: array() as $old ) {
-	unlink( $old );
-}
-
 $po = new PO();
 if ( ! $po->import_from_file( $po_file ) ) {
 	fwrite( STDERR, "Cannot read $po_file\n" );
@@ -48,6 +44,7 @@ foreach ( $po->entries as $entry ) {
 	}
 }
 
+$files = array();
 foreach ( $scripts as $path => $messages ) {
 	$json = array(
 		'translation-revision-date' => gmdate( 'Y-m-d H:i:sO', 0 ),
@@ -64,8 +61,16 @@ foreach ( $scripts as $path => $messages ) {
 		),
 		'source'                    => $path,
 	);
-	file_put_contents(
-		$dir . '/cigarholic-' . $locale . '-' . md5( $path ) . '.json',
-		json_encode( $json, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n"
-	);
+	$files[ $dir . '/cigarholic-' . $locale . '-' . md5( $path ) . '.json' ] = json_encode( $json, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) . "\n";
+}
+
+// Everything is built; only now replace the old files, and fail loudly if a write does not succeed.
+foreach ( glob( $dir . '/cigarholic-' . $locale . '-*.json' ) ?: array() as $old ) {
+	unlink( $old );
+}
+foreach ( $files as $file => $contents ) {
+	if ( false === file_put_contents( $file, $contents ) ) {
+		fwrite( STDERR, "Cannot write $file\n" );
+		exit( 1 );
+	}
 }
