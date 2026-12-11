@@ -57,3 +57,6 @@ Thumbs.db
 /web/app/debug.log
 /web/app/*.log
 /.phpunit.result.cache
+
+# Language packs pinned in composer.json and placed by koodimonni/composer-dropin-installer (ORD-17)
+/web/app/languages/

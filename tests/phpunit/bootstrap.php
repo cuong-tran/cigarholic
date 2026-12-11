@@ -90,4 +90,11 @@ if ( file_exists( $cigarholic_seopress ) ) {
 
 // The mu-plugin loads from WP_CONTENT_DIR/mu-plugins through wp-settings.php; nothing to add here.
 
+// wp-phpunit defines WP_LANG_DIR as its own fixtures folder unconditionally. wp-tests-config.php defines it first,
+// as Bedrock does on the servers (web/app/languages, where the Composer-pinned packs of ORD-17 live), so the
+// suite's second define is expected and silenced here, and only that one.
+set_error_handler( // phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_set_error_handler
+	static fn( int $errno, string $errstr ): bool => E_WARNING === $errno && str_contains( $errstr, 'Constant WP_LANG_DIR already defined' )
+);
 require $cigarholic_wp_phpunit . '/includes/bootstrap.php';
+restore_error_handler();

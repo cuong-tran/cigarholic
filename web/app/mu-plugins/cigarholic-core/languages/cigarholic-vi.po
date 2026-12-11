@@ -1,0 +1,1023 @@
+# Vietnamese translation of the cigarholic-core mu-plugin (text domain cigarholic), ORD-17.
+# Only what staff see in WP admin is translated; customer-facing strings stay English on purpose.
+msgid ""
+msgstr ""
+"Project-Id-Version: cigarholic-core\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-11 12:00+0000\n"
+"Last-Translator: HuyLinh LLC\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: cigarholic\n"
+
+#: blocks/announcement-bar/editor.js:18
+msgid "Announcement bar: the text, link and dates are set under WooCommerce > Announcement bar. Nothing renders while it is off."
+msgstr "Thanh thông báo: nội dung, liên kết và ngày được đặt trong WooCommerce > Thanh thông báo. Không hiển thị gì khi đang tắt."
+
+#: blocks/announcement-bar/render.php:22
+msgid "Announcement"
+msgstr ""
+
+#: blocks/block.json src/Storefront/AnnouncementBar.php:131
+#: src/Storefront/AnnouncementBar.php:132
+#: src/Storefront/AnnouncementBar.php:152
+msgid "Announcement bar"
+msgstr "Thanh thông báo"
+
+#: blocks/block.json
+msgid "Collects email addresses (coming-soon page, newsletter). Protected by Turnstile; stored by cigarholic-core and exported to the email platform."
+msgstr "Thu thập địa chỉ email (trang sắp ra mắt, bản tin). Được bảo vệ bằng Turnstile; do cigarholic-core lưu trữ và xuất sang nền tảng email."
+
+#: blocks/block.json blocks/contact-form/editor.js:23
+#: src/Contact/ContactForm.php:319 src/Contact/ContactForm.php:320
+#: src/Contact/ContactForm.php:340
+msgid "Contact form"
+msgstr "Biểu mẫu liên hệ"
+
+#: blocks/block.json
+msgid "Email signup"
+msgstr "Đăng ký nhận email"
+
+#: blocks/block.json
+msgid "Name, email, optional order number and message, protected by Turnstile, emailed to the support inbox. Nothing is stored on the site."
+msgstr "Họ tên, email, mã đơn hàng (không bắt buộc) và nội dung tin nhắn, được bảo vệ bằng Turnstile và gửi email đến hộp thư hỗ trợ. Không có gì được lưu trên website."
+
+#: blocks/block.json
+msgid "Order next steps"
+msgstr "Các bước tiếp theo của đơn hàng"
+
+#: blocks/block.json blocks/ship-time/editor.js:17
+#: src/Shipping/ShipTime.php:201
+msgid "Ship time"
+msgstr "Thời gian gửi hàng"
+
+#: blocks/block.json blocks/spec-table/editor.js:19
+msgid "Specification table"
+msgstr "Bảng thông số kỹ thuật"
+
+#: blocks/block.json
+msgid "The \"What happens next\" card for the order-received page, written from the order: ship time, backorders, tracking email, account link, support contact with the order number, and the seasoning tip for humidors. Renders nothing for an unpaid order."
+msgstr "Thẻ \"Điều gì xảy ra tiếp theo\" cho trang xác nhận đơn hàng, được viết theo đơn hàng: thời gian gửi hàng, đặt trước khi hết hàng, email theo dõi vận đơn, liên kết tài khoản, liên hệ hỗ trợ kèm mã đơn hàng và mẹo ủ (season) humidor. Không hiển thị gì với đơn chưa thanh toán."
+
+#: blocks/block.json
+msgid "The current product's specifications from the catalog data model: capacity, cigar fit, exterior and interior dimensions, weight and every visible attribute, in inches and centimetres, pounds and kilograms. Renders nothing when the product has no data."
+msgstr "Thông số của sản phẩm hiện tại lấy từ mô hình dữ liệu danh mục: sức chứa, cỡ xì gà đặt vừa, kích thước bên ngoài và bên trong, trọng lượng và mọi thuộc tính hiển thị, theo inch và centimet, pound và kilôgam. Không hiển thị gì khi sản phẩm chưa có dữ liệu."
+
+#: blocks/block.json
+msgid "The site-wide announcement the manager edits under WooCommerce > Announcement bar. Renders nothing when disabled or outside its dates."
+msgstr "Thông báo toàn website do quản lý chỉnh trong WooCommerce > Thanh thông báo. Không hiển thị gì khi đang tắt hoặc ngoài khoảng ngày đã đặt."
+
+#: blocks/block.json
+msgid "The store's ship-time promise from WooCommerce > Settings > Shipping. On a product: \"Ships in 1–2 business days from our US warehouse in Houston, Texas.\", nothing while the product is on backorder or out of stock. Elsewhere: the same promise for in-stock items."
+msgstr "Cam kết thời gian gửi hàng của cửa hàng, lấy từ WooCommerce > Cài đặt > Vận chuyển. Trên trang sản phẩm: \"Ships in 1–2 business days from our US warehouse in Houston, Texas.\"; không hiển thị gì khi sản phẩm đang đặt trước hoặc hết hàng. Ở nơi khác: cùng cam kết đó cho sản phẩm còn hàng."
+
+#: blocks/block.json
+msgid "announcement"
+msgstr "thông báo"
+
+#: blocks/block.json
+msgid "banner"
+msgstr "banner"
+
+#: blocks/block.json
+msgid "coming soon"
+msgstr "sắp ra mắt"
+
+#: blocks/block.json
+msgid "confirmation"
+msgstr "xác nhận"
+
+#: blocks/block.json
+msgid "contact"
+msgstr "liên hệ"
+
+#: blocks/block.json
+msgid "delivery"
+msgstr "giao hàng"
+
+#: blocks/block.json
+msgid "dimensions"
+msgstr "kích thước"
+
+#: blocks/block.json
+msgid "dispatch"
+msgstr "gửi hàng"
+
+#: blocks/block.json
+msgid "email"
+msgstr "email"
+
+#: blocks/block.json
+msgid "form"
+msgstr "biểu mẫu"
+
+#: blocks/block.json
+msgid "humidor"
+msgstr "humidor"
+
+#: blocks/block.json
+msgid "newsletter"
+msgstr "bản tin"
+
+#: blocks/block.json
+msgid "next steps"
+msgstr "các bước tiếp theo"
+
+#: blocks/block.json src/Contact/ContactForm.php:220
+msgid "order"
+msgstr "đơn hàng"
+
+#: blocks/block.json
+msgid "product"
+msgstr "sản phẩm"
+
+#: blocks/block.json
+msgid "promo"
+msgstr "khuyến mãi"
+
+#: blocks/block.json
+msgid "ship time"
+msgstr "thời gian gửi hàng"
+
+#: blocks/block.json
+msgid "shipping"
+msgstr "vận chuyển"
+
+#: blocks/block.json
+msgid "signup"
+msgstr "đăng ký"
+
+#: blocks/block.json
+msgid "specifications"
+msgstr "thông số"
+
+#: blocks/block.json
+msgid "specs"
+msgstr "thông số"
+
+#: blocks/block.json
+msgid "support"
+msgstr "hỗ trợ"
+
+#: blocks/block.json
+msgid "thank you"
+msgstr "cảm ơn"
+
+#: blocks/contact-form/editor.js:25 blocks/signup-form/editor.js:26
+msgid "Heading"
+msgstr "Tiêu đề"
+
+#: blocks/contact-form/editor.js:30 blocks/signup-form/editor.js:31
+msgid "Button label"
+msgstr "Nhãn nút"
+
+#: blocks/contact-form/editor.js:35
+msgid "Ask for an order number"
+msgstr "Hỏi mã đơn hàng"
+
+#: blocks/contact-form/render.php:16
+msgid "Send message"
+msgstr ""
+
+#: blocks/contact-form/render.php:37
+msgid "Your name"
+msgstr ""
+
+#: blocks/contact-form/render.php:41 blocks/signup-form/render.php:42
+msgid "Email address"
+msgstr ""
+
+#: blocks/contact-form/render.php:46
+msgid "Order number (optional)"
+msgstr ""
+
+#: blocks/contact-form/render.php:51
+msgid "Message"
+msgstr ""
+
+#: blocks/contact-form/render.php:55 blocks/signup-form/render.php:47
+msgid "Leave this field empty"
+msgstr ""
+
+#: blocks/contact-form/render.php:61
+msgid "We reply within one business day. Your message is emailed to our support team and not stored on this website."
+msgstr ""
+
+#: blocks/order-next-steps/editor.js:19
+msgid "Order next steps: on the order-received page this card follows the order (ship time from WooCommerce > Settings > Shipping, backorders, account link, order number, seasoning tip for humidors). Unpaid orders show nothing."
+msgstr "Các bước tiếp theo của đơn hàng: trên trang xác nhận đơn hàng, thẻ này theo nội dung đơn (thời gian gửi hàng từ WooCommerce > Cài đặt > Vận chuyển, đặt trước, liên kết tài khoản, mã đơn hàng, mẹo ủ humidor). Đơn chưa thanh toán không hiển thị gì."
+
+#: blocks/order-next-steps/render.php:26 src/Email/NextSteps.php:89
+msgid "What happens next"
+msgstr ""
+
+#: blocks/ship-time/editor.js:19
+msgid "Shows the ship-time promise set under WooCommerce > Settings > Shipping. Nothing renders for a product on backorder or out of stock."
+msgstr "Hiển thị cam kết thời gian gửi hàng đặt trong WooCommerce > Cài đặt > Vận chuyển. Không hiển thị gì với sản phẩm đang đặt trước hoặc hết hàng."
+
+#: blocks/signup-form/editor.js:24
+msgid "Signup form"
+msgstr "Biểu mẫu đăng ký"
+
+#: blocks/signup-form/editor.js:36
+msgid "Source (reporting key)"
+msgstr "Nguồn (khóa báo cáo)"
+
+#: blocks/signup-form/editor.js:37
+msgid "Lowercase letters, digits and hyphens, for example coming-soon or footer."
+msgstr "Chữ thường, chữ số và dấu gạch ngang, ví dụ coming-soon hoặc footer."
+
+#: blocks/signup-form/render.php:16
+msgid "Notify me"
+msgstr ""
+
+#: blocks/signup-form/render.php:43
+msgid "you@example.com"
+msgstr ""
+
+#: blocks/signup-form/render.php:52
+msgid "We only email you about the store opening and new pieces. Unsubscribe any time."
+msgstr ""
+
+#: blocks/spec-table/editor.js:21
+msgid "On the product page this block lists the product’s specifications (capacity, cigar fit, exterior and interior dimensions, weight and attributes) in inches and centimetres, pounds and kilograms. It renders nothing for a product without data."
+msgstr "Trên trang sản phẩm, khối này liệt kê thông số của sản phẩm (sức chứa, cỡ xì gà đặt vừa, kích thước bên ngoài và bên trong, trọng lượng và thuộc tính) theo inch và centimet, pound và kilôgam. Không hiển thị gì với sản phẩm chưa có dữ liệu."
+
+#: src/Catalog/Check.php:89
+msgid "No featured image."
+msgstr ""
+
+#: src/Catalog/Check.php:91
+msgid "Featured image has no alt text."
+msgstr ""
+
+#: src/Catalog/Check.php:95
+msgid "Humidor without cigar capacity (_ch_capacity)."
+msgstr ""
+
+#: src/Catalog/Check.php:100
+msgid "Wood species missing (_ch_wood_species, Lacey Act)."
+msgstr ""
+
+#: src/Catalog/Check.php:103
+msgid "Country of harvest missing (_ch_harvest_country)."
+msgstr ""
+
+#. translators: %s: comma-separated product IDs
+#: src/Catalog/Check.php:133
+#, php-format
+msgid "SKU is used by products %s."
+msgstr ""
+
+#: src/Catalog/Check.php:147
+msgid "Store weight unit is not lbs (ADR 0003 stores pounds; the CSV template header is \"Weight (lbs)\")."
+msgstr ""
+
+#: src/Catalog/Check.php:155
+msgid "Store dimension unit is not in (ADR 0003 stores inches; the CSV template headers are \"Length (in)\" etc.)."
+msgstr ""
+
+#: src/Catalog/Check.php:174
+msgid "No SKU."
+msgstr ""
+
+#: src/Catalog/Check.php:179
+msgid "SKU does not follow CH-{TYPE}-{CAPACITY}-{WOOD}-{FINISH}."
+msgstr ""
+
+#: src/Catalog/Check.php:182
+msgid "Sample product on production."
+msgstr ""
+
+#: src/Catalog/Check.php:198
+msgid "No shipping weight."
+msgstr ""
+
+#: src/Catalog/Check.php:201
+msgid "No package dimensions."
+msgstr ""
+
+#. translators: %s: comma-separated category slugs
+#: src/Catalog/Check.php:256
+#, php-format
+msgid "Category slugs clash: %s (URLs must be unique across the tree)."
+msgstr ""
+
+#. translators: %s: comma-separated category slugs
+#: src/Catalog/Check.php:267
+#, php-format
+msgid "Two categories share a name: %s."
+msgstr ""
+
+#: src/Catalog/Csv.php:76 src/Catalog/Csv.php:88 src/Catalog/DataModel.php:251
+msgid "Occasions"
+msgstr "Dịp tặng"
+
+#: src/Catalog/DataModel.php:242
+msgctxt "taxonomy general name"
+msgid "Occasions"
+msgstr "Dịp tặng"
+
+#: src/Catalog/DataModel.php:243
+msgctxt "taxonomy singular name"
+msgid "Occasion"
+msgstr "Dịp tặng"
+
+#: src/Catalog/DataModel.php:244
+msgid "Search occasions"
+msgstr "Tìm dịp tặng"
+
+#: src/Catalog/DataModel.php:245
+msgid "All occasions"
+msgstr "Tất cả dịp tặng"
+
+#: src/Catalog/DataModel.php:246
+msgid "Edit occasion"
+msgstr "Sửa dịp tặng"
+
+#: src/Catalog/DataModel.php:247
+msgid "Update occasion"
+msgstr "Cập nhật dịp tặng"
+
+#: src/Catalog/DataModel.php:248
+msgid "Add new occasion"
+msgstr "Thêm dịp tặng mới"
+
+#: src/Catalog/DataModel.php:249
+msgid "New occasion name"
+msgstr "Tên dịp tặng mới"
+
+#: src/Catalog/DataModel.php:250
+msgid "No occasions found"
+msgstr "Không tìm thấy dịp tặng nào"
+
+#: src/Catalog/DataModel.php:252
+msgid "Back to occasions"
+msgstr "Quay lại danh sách dịp tặng"
+
+#: src/Catalog/DataModel.php:254
+msgid "Gift occasions used for merchandising (Father's Day, Groomsmen, Corporate, ...)."
+msgstr "Các dịp tặng quà dùng để sắp xếp và trưng bày sản phẩm (Ngày của Cha, quà tặng phù rể, quà doanh nghiệp, ...)."
+
+#: src/Catalog/DataModel.php:472
+msgid "Specifications"
+msgstr "Thông số kỹ thuật"
+
+#: src/Catalog/DataModel.php:488
+msgid "Cigar capacity"
+msgstr "Sức chứa xì gà"
+
+#: src/Catalog/DataModel.php:489
+msgid "Number of 50 ring gauge cigars the humidor holds. Required for every humidor."
+msgstr "Số điếu xì gà ring gauge 50 mà humidor chứa được. Bắt buộc với mọi humidor."
+
+#: src/Catalog/DataModel.php:492
+msgid "Max cigar length (in)"
+msgstr "Chiều dài xì gà tối đa (in)"
+
+#: src/Catalog/DataModel.php:493
+msgid "Longest cigar that fits, in inches. Shown as inches and centimetres."
+msgstr "Điếu xì gà dài nhất đặt vừa, tính bằng inch. Hiển thị cả inch và centimet."
+
+#: src/Catalog/DataModel.php:496
+msgid "Max ring gauge"
+msgstr "Ring gauge tối đa"
+
+#: src/Catalog/DataModel.php:497
+msgid "Largest ring gauge that fits in a slot or tray."
+msgstr "Ring gauge lớn nhất đặt vừa một ngăn hoặc khay."
+
+#: src/Catalog/DataModel.php:500
+msgid "Interior length (in)"
+msgstr "Chiều dài bên trong (in)"
+
+#: src/Catalog/DataModel.php:501
+msgid "Inside measurement in inches. The exterior size and the shipping weight are the Shipping tab fields."
+msgstr "Kích thước bên trong, tính bằng inch. Kích thước bên ngoài và trọng lượng vận chuyển nằm ở các trường trong tab Vận chuyển."
+
+#: src/Catalog/DataModel.php:504
+msgid "Interior width (in)"
+msgstr "Chiều rộng bên trong (in)"
+
+#: src/Catalog/DataModel.php:505 src/Catalog/DataModel.php:509
+msgid "Inside measurement in inches."
+msgstr "Kích thước bên trong, tính bằng inch."
+
+#: src/Catalog/DataModel.php:508
+msgid "Interior height (in)"
+msgstr "Chiều cao bên trong (in)"
+
+#: src/Catalog/DataModel.php:512
+msgid "Wood species (private)"
+msgstr "Loài gỗ (nội bộ)"
+
+#: src/Catalog/DataModel.php:513
+msgid "One line per wood including lining and veneer: \"Part: Genus species, Country\", for example \"Exterior: Juglans nigra, United States\". Lacey Act declaration data; never shown to customers."
+msgstr "Mỗi loại gỗ một dòng, gồm cả lớp lót và lớp veneer: \"Bộ phận: Chi loài, Quốc gia\", ví dụ \"Exterior: Juglans nigra, United States\". Đây là dữ liệu khai báo theo Lacey Act; không bao giờ hiển thị cho khách hàng."
+
+#: src/Catalog/DataModel.php:516
+msgid "Country of harvest (private)"
+msgstr "Quốc gia khai thác gỗ (nội bộ)"
+
+#: src/Catalog/DataModel.php:517
+msgid "Where the wood was harvested (not where the piece was made). Separate several countries with a semicolon."
+msgstr "Nơi gỗ được khai thác (không phải nơi sản xuất sản phẩm). Nhiều quốc gia thì ngăn cách bằng dấu chấm phẩy."
+
+#: src/Catalog/DataModel.php:520
+msgid "Contains composite wood (private)"
+msgstr "Có gỗ công nghiệp (nội bộ)"
+
+#: src/Catalog/DataModel.php:521
+msgid "Plywood, MDF or particleboard anywhere in the piece: TSCA Title VI formaldehyde rules apply."
+msgstr "Có ván ép, MDF hoặc ván dăm ở bất kỳ bộ phận nào của sản phẩm: áp dụng quy định formaldehyde TSCA Title VI."
+
+#: src/Catalog/DataModel.php:524
+msgid "HTS code (private)"
+msgstr "Mã HTS (nội bộ)"
+
+#: src/Catalog/DataModel.php:525
+msgid "US Harmonized Tariff Schedule code, digits and dots, for example 4420.90.6500. Confirmed by the customs broker."
+msgstr "Mã HTS (Biểu thuế hài hòa của Hoa Kỳ), gồm chữ số và dấu chấm, ví dụ 4420.90.6500. Do đại lý hải quan xác nhận."
+
+#: src/Catalog/DataModel.php:528
+msgid "California Prop 65 warning"
+msgstr "Cảnh báo Prop 65 của California"
+
+#: src/Catalog/DataModel.php:529
+msgid "Off by default (D-08). When on, the standard Prop 65 warning is shown below the price on the product page."
+msgstr "Mặc định tắt (D-08). Khi bật, cảnh báo Prop 65 tiêu chuẩn được hiển thị bên dưới giá trên trang sản phẩm."
+
+#: src/Catalog/DataModel.php:548
+msgid "Exact values for the spec table, in inches. Filterable properties (wood, lining, humidification, finish, ...) are global attributes on the Attributes tab. Only attributes that change the SKU (finish, size) are used for variations; everything else stays a plain attribute."
+msgstr "Giá trị chính xác cho bảng thông số, tính bằng inch. Các thuộc tính dùng để lọc (gỗ, lớp lót, hệ thống giữ ẩm, lớp hoàn thiện, ...) là thuộc tính toàn cục trong tab Thuộc tính. Chỉ những thuộc tính làm thay đổi SKU (lớp hoàn thiện, kích cỡ) mới dùng làm biến thể; mọi thuộc tính khác chỉ là thuộc tính thông thường."
+
+#: src/Catalog/DataModel.php:558
+msgid "Compliance (private): import paperwork for the customs broker. Never shown on the storefront."
+msgstr "Tuân thủ (nội bộ): hồ sơ nhập khẩu cho đại lý hải quan. Không bao giờ hiển thị trên cửa hàng."
+
+#: src/Catalog/DataModel.php:750
+msgid "wood dust"
+msgstr ""
+
+#: src/Catalog/DataModel.php:754
+msgid "WARNING:"
+msgstr ""
+
+#. translators: 1: chemical name(s), 2: link to www.P65Warnings.ca.gov
+#: src/Catalog/DataModel.php:757
+#, php-format
+msgid "This product can expose you to chemicals including %1$s, which is known to the State of California to cause cancer. For more information go to %2$s."
+msgstr ""
+
+#. translators: %s: the SKU
+#: src/Catalog/Sku.php:97
+#, php-format
+msgid "SKU \"%s\" does not follow the scheme CH-{TYPE}-{CAPACITY}-{WOOD}-{FINISH}, for example CH-DESK-050-WAL-MATTE (types DESK, CAB, TRAV, BOX, ACC, GIFT; capacity three digits; wood and finish three to five capital letters)."
+msgstr "SKU \"%s\" không theo quy ước CH-{TYPE}-{CAPACITY}-{WOOD}-{FINISH}, ví dụ CH-DESK-050-WAL-MATTE (loại: DESK, CAB, TRAV, BOX, ACC, GIFT; sức chứa gồm ba chữ số; gỗ và lớp hoàn thiện gồm ba đến năm chữ cái viết hoa)."
+
+#. translators: %s: the SKU
+#: src/Catalog/Sku.php:104
+#, php-format
+msgid "SKU \"%s\" is already used by another product or variation."
+msgstr "SKU \"%s\" đã được dùng cho sản phẩm hoặc biến thể khác."
+
+#. translators: %s: product name
+#: src/Catalog/SpecTable.php:88
+#, php-format
+msgid "Specifications of %s"
+msgstr ""
+
+#: src/Catalog/SpecTable.php:114
+msgid "Capacity"
+msgstr ""
+
+#. translators: %s: number of cigars
+#: src/Catalog/SpecTable.php:116
+#, php-format
+msgid "%s cigar"
+msgid_plural "%s cigars"
+msgstr[0] ""
+
+#: src/Catalog/SpecTable.php:123
+msgid "Fits up to"
+msgstr ""
+
+#: src/Catalog/SpecTable.php:136
+msgid "Exterior dimensions (L × W × H)"
+msgstr ""
+
+#: src/Catalog/SpecTable.php:148
+msgid "Interior dimensions (L × W × H)"
+msgstr ""
+
+#: src/Catalog/SpecTable.php:157
+msgid "Weight"
+msgstr ""
+
+#. translators: 1: inches, 2: centimetres
+#: src/Catalog/SpecTable.php:188
+#, php-format
+msgid "%1$s in (%2$s cm)"
+msgstr ""
+
+#. translators: 1: length in inches, 2: width in inches, 3: height in inches, 4: length in cm, 5: width in cm, 6: height in cm
+#: src/Catalog/SpecTable.php:208
+#, php-format
+msgid "%1$s × %2$s × %3$s in (%4$s × %5$s × %6$s cm)"
+msgstr ""
+
+#. translators: 1: pounds, 2: kilograms
+#: src/Catalog/SpecTable.php:227
+#, php-format
+msgid "%1$s lb (%2$s kg)"
+msgstr ""
+
+#. translators: 1: length with both units, 2: ring gauge
+#: src/Catalog/SpecTable.php:243
+#, php-format
+msgid "%1$s long, ring gauge %2$d"
+msgstr ""
+
+#. translators: %s: length with both units
+#: src/Catalog/SpecTable.php:247
+#, php-format
+msgid "%s long"
+msgstr ""
+
+#. translators: %d: ring gauge
+#: src/Catalog/SpecTable.php:251
+#, php-format
+msgid "Ring gauge %d"
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:108
+msgid "Payment check."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:109
+msgid "Your payment is being confirmed. We start packing as soon as it is, and email you if we need anything from you."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:114
+msgid "Your order is on backorder. We ship it as soon as it is back in stock and email you the expected ship date; if that date does not suit you, you can cancel for a full refund."
+msgstr ""
+
+#. translators: %s: business days, for example "1–2 business days"
+#: src/Checkout/OrderNextSteps.php:117
+#, php-format
+msgid "In-stock items leave our US warehouse in Houston, Texas within %s. Items on backorder follow as soon as they are back in stock; we email you their expected ship date, and you can cancel them for a full refund."
+msgstr ""
+
+#. translators: %s: business days, for example "1–2 business days"
+#: src/Checkout/OrderNextSteps.php:120
+#, php-format
+msgid "We pack your order and hand it to the carrier within %s from our US warehouse in Houston, Texas."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:124
+msgid "Packing and shipping."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:128
+msgid "When your order ships, you receive an email with the tracking number."
+msgstr ""
+
+#. translators: %s: link to the orders list in the customer's account
+#: src/Checkout/OrderNextSteps.php:132
+#, php-format
+msgid "You can also follow it under %s in your account."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:133
+msgid "Orders"
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:138
+msgid "Tracking."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:143
+msgid "reply to your confirmation email"
+msgstr ""
+
+#. translators: %s: support email address as a link
+#: src/Checkout/OrderNextSteps.php:147
+#, php-format
+msgid "write to %s"
+msgstr ""
+
+#. translators: %s: link to the contact page
+#: src/Checkout/OrderNextSteps.php:155
+#, php-format
+msgid "use the %s"
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:156
+msgid "contact page"
+msgstr ""
+
+#. translators: %s: phone number as a link
+#: src/Checkout/OrderNextSteps.php:161
+#, php-format
+msgid "call %s"
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:165
+msgid "or"
+msgstr ""
+
+#. translators: %s: order number
+#: src/Checkout/OrderNextSteps.php:168
+#, php-format
+msgid "Please quote order number %s."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:170
+msgid "Please quote your order number."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:174
+msgid "Questions."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:180
+msgid "New humidor? Season it before the first use: place a humidifier or seasoning pack inside, close the lid and check the hygrometer daily. When it holds a steady 65 to 72 percent, usually after two to five days, it is ready for cigars. Do not wipe the cedar with water."
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:183
+msgid "Care and seasoning guide"
+msgstr ""
+
+#: src/Checkout/OrderNextSteps.php:211
+msgid "Backordered"
+msgstr ""
+
+#: src/Contact/ContactForm.php:200 src/Contact/ContactForm.php:295
+msgid "Please enter your name."
+msgstr ""
+
+#: src/Contact/ContactForm.php:203 src/Contact/ContactForm.php:297
+#: src/Signups/Signups.php:178 src/Signups/Signups.php:249
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/Contact/ContactForm.php:206 src/Contact/ContactForm.php:299
+msgid "Please enter a message (up to 5,000 characters)."
+msgstr ""
+
+#: src/Contact/ContactForm.php:210 src/Contact/ContactForm.php:301
+msgid "Too many messages. Please try again in a minute."
+msgstr ""
+
+#: src/Contact/ContactForm.php:213 src/Contact/ContactForm.php:303
+#: src/Signups/Signups.php:185 src/Signups/Signups.php:253
+msgid "We could not verify that you are human. Please try again."
+msgstr ""
+
+#. translators: %s: sender name
+#: src/Contact/ContactForm.php:218
+#, php-format
+msgid "Contact from %s"
+msgstr ""
+
+#: src/Contact/ContactForm.php:226
+msgid "Name"
+msgstr ""
+
+#: src/Contact/ContactForm.php:227 src/Signups/Signups.php:302
+msgid "Email"
+msgstr ""
+
+#: src/Contact/ContactForm.php:228
+msgid "Order number"
+msgstr ""
+
+#: src/Contact/ContactForm.php:229
+msgid "Sent from"
+msgstr ""
+
+#: src/Contact/ContactForm.php:242 src/Contact/ContactForm.php:305
+msgid "Your message could not be sent. Please email us directly."
+msgstr ""
+
+#: src/Contact/ContactForm.php:293
+msgid "Thank you. We have your message and reply within one business day."
+msgstr ""
+
+#: src/Contact/ContactForm.php:334 src/Contact/ContactForm.php:371
+msgid "You do not have permission to edit the contact form."
+msgstr "Bạn không có quyền chỉnh sửa biểu mẫu liên hệ."
+
+#: src/Contact/ContactForm.php:342
+msgid "Contact form settings saved."
+msgstr "Đã lưu cài đặt biểu mẫu liên hệ."
+
+#: src/Contact/ContactForm.php:344
+msgid "Messages from the contact form are emailed to this address with the visitor as Reply-To. Nothing is stored on the site."
+msgstr "Tin nhắn từ biểu mẫu liên hệ được gửi email đến địa chỉ này, với người gửi là Reply-To. Không có gì được lưu trên website."
+
+#: src/Contact/ContactForm.php:350
+msgid "Recipient"
+msgstr "Người nhận"
+
+#: src/Contact/ContactForm.php:354
+msgid "Subject prefix"
+msgstr "Tiền tố tiêu đề"
+
+#: src/Contact/ContactForm.php:358
+msgid "Save contact form settings"
+msgstr "Lưu cài đặt biểu mẫu liên hệ"
+
+#: src/Security/Hardening.php:162
+msgid "The username, email address or password is incorrect."
+msgstr ""
+
+#: src/Security/TwoFactorRequired.php:239
+msgid "The Two Factor plugin is not active, so two-factor authentication cannot be required for store managers. Deploy the release again, which activates it."
+msgstr "Plugin Two Factor chưa được kích hoạt nên chưa thể bắt buộc xác thực hai yếu tố cho quản lý cửa hàng. Hãy triển khai lại bản phát hành để kích hoạt plugin này."
+
+#. translators: %s: date and time in the site timezone.
+#: src/Security/TwoFactorRequired.php:252
+#, php-format
+msgid "Two-factor authentication is required for your account. Set it up before %s; after that, only your profile is available until you do."
+msgstr "Tài khoản của bạn bắt buộc phải bật xác thực hai yếu tố. Hãy thiết lập trước %s; sau thời điểm đó, bạn chỉ vào được trang hồ sơ cá nhân cho đến khi thiết lập xong."
+
+#: src/Security/TwoFactorRequired.php:257
+msgid "Set up two-factor now"
+msgstr "Thiết lập xác thực hai yếu tố ngay"
+
+#: src/Security/TwoFactorRequired.php:262
+msgid "Your store access is paused until you set up two-factor authentication below: at \"Authenticator App\", scan the QR code with your phone and enter the six digits, then generate recovery codes and keep them safe."
+msgstr "Quyền truy cập cửa hàng của bạn đang tạm dừng cho đến khi bạn thiết lập xác thực hai yếu tố bên dưới: tại mục \"Authenticator App\", quét mã QR bằng điện thoại và nhập sáu chữ số, sau đó tạo mã khôi phục và cất giữ cẩn thận."
+
+#. translators: %d: number of business days
+#: src/Shipping/ShipTime.php:102
+#, php-format
+msgid "%d business day"
+msgid_plural "%d business days"
+msgstr[0] ""
+
+#. translators: 1: fewest business days, 2: most business days
+#: src/Shipping/ShipTime.php:105
+#, php-format
+msgid "%1$d–%2$d business days"
+msgstr ""
+
+#. translators: %s: business days, for example "1–2 business days"
+#: src/Shipping/ShipTime.php:146
+#, php-format
+msgid "In-stock items ship in %s from our US warehouse in Houston, Texas."
+msgstr ""
+
+#. translators: %s: business days, for example "1–2 business days"
+#: src/Shipping/ShipTime.php:151
+#, php-format
+msgid "Ships in %s from our US warehouse in Houston, Texas."
+msgstr ""
+
+#. translators: %s: business days, for example "1–2 business days"
+#: src/Shipping/ShipTime.php:154
+#, php-format
+msgid "In-stock options ship in %s from our US warehouse in Houston, Texas."
+msgstr ""
+
+#. translators: %s: business days, for example "1–2 business days"
+#: src/Shipping/ShipTime.php:182
+#, php-format
+msgid "Ships in %s"
+msgstr ""
+
+#: src/Shipping/ShipTime.php:203
+msgid "Business days from the order to the hand-off to the carrier, for items in stock. Shown on product pages, under each item in the cart, the checkout and the mini cart, and on the order-received page. Keep it true: before orders will leave later (holidays, stock, a delay), change it here first, and tell customers whose orders are already late (Mail Order Rule; see the manager guide)."
+msgstr "Số ngày làm việc từ lúc đặt hàng đến lúc giao cho hãng vận chuyển, với sản phẩm còn hàng. Được hiển thị trên trang sản phẩm, dưới từng sản phẩm trong giỏ hàng, trang thanh toán và giỏ hàng nhỏ, cũng như trên trang xác nhận đơn hàng. Hãy giữ cho con số này đúng sự thật: trước khi đơn hàng sẽ đi muộn hơn (ngày lễ, hết hàng, chậm trễ), hãy đổi con số ở đây trước, và báo cho những khách có đơn đã bị trễ (Mail Order Rule; xem hướng dẫn quản lý)."
+
+#: src/Shipping/ShipTime.php:207
+msgid "Ships in at least"
+msgstr "Gửi hàng sớm nhất sau"
+
+#: src/Shipping/ShipTime.php:212
+msgid "business days"
+msgstr "ngày làm việc"
+
+#: src/Shipping/ShipTime.php:220
+msgid "Ships in at most"
+msgstr "Gửi hàng muộn nhất sau"
+
+#: src/Shipping/ShipTime.php:225
+msgid "business days (the same number as above shows a single day count)"
+msgstr "ngày làm việc (nhập cùng số với ô trên để chỉ hiển thị một con số)"
+
+#. translators: placeholders {site_title} and {order_number} stay as written
+#: src/Shipping/Tracking.php:132
+msgid "Your {site_title} order {order_number} has shipped"
+msgstr ""
+
+#. translators: placeholders {site_title} and {order_number} stay as written
+#: src/Shipping/Tracking.php:134
+msgid "Part of your {site_title} order {order_number} has shipped"
+msgstr ""
+
+#. translators: placeholders {site_title} and {order_number} stay as written
+#: src/Shipping/Tracking.php:136
+msgid "The rest of your {site_title} order {order_number} has shipped"
+msgstr ""
+
+#: src/Shipping/Tracking.php:154
+msgid "Your order is on its way"
+msgstr ""
+
+#: src/Shipping/Tracking.php:155
+msgid "Part of your order is on its way"
+msgstr ""
+
+#: src/Shipping/Tracking.php:156
+msgid "The rest of your order is on its way"
+msgstr ""
+
+#: src/Shipping/Tracking.php:170
+msgid "Good news: your order has left our US warehouse."
+msgstr ""
+
+#: src/Shipping/Tracking.php:171
+msgid "Good news: part of your order has left our US warehouse. The rest follows in a separate package, and we email you again when it ships."
+msgstr ""
+
+#: src/Shipping/Tracking.php:172
+msgid "Good news: the rest of your order has left our US warehouse."
+msgstr ""
+
+#: src/Shipping/Tracking.php:176
+msgid "You can follow the package with the tracking details below."
+msgstr ""
+
+#: src/Shipping/Tracking.php:245
+msgid "Every item has shipped, so the order is complete. The customer had the shipping email; the \"Completed order\" email is not sent for shipped orders."
+msgstr "Mọi sản phẩm đã được gửi đi nên đơn hàng hoàn tất. Khách hàng đã nhận email giao hàng; email \"Đơn hàng đã hoàn thành\" không được gửi cho các đơn đã giao hàng."
+
+#: src/Shipping/Tracking.php:272
+msgid "It has shipped."
+msgstr ""
+
+#: src/Shipping/Tracking.php:275
+msgid "Part of it has shipped."
+msgstr ""
+
+#: src/Signups/Signups.php:182 src/Signups/Signups.php:251
+msgid "Too many attempts. Please try again in a minute."
+msgstr ""
+
+#: src/Signups/Signups.php:235
+msgid "Thank you. We will email you when the store opens."
+msgstr ""
+
+#: src/Signups/Signups.php:267 src/Signups/Signups.php:268
+msgid "Signups"
+msgstr "Đăng ký nhận tin"
+
+#: src/Signups/Signups.php:282
+msgid "You do not have permission to view signups."
+msgstr "Bạn không có quyền xem danh sách đăng ký."
+
+#: src/Signups/Signups.php:289
+msgid "Email signups"
+msgstr "Đăng ký nhận email"
+
+#. translators: %s: number of signups
+#: src/Signups/Signups.php:294
+#, php-format
+msgid "%s signup so far."
+msgid_plural "%s signups so far."
+msgstr[0] "Đã có %s lượt đăng ký."
+
+#: src/Signups/Signups.php:298
+msgid "Download CSV"
+msgstr "Tải xuống CSV"
+
+#: src/Signups/Signups.php:300
+msgid "Collected by the coming-soon page and the newsletter form. Personal data: handle according to the privacy policy; export only into the email platform."
+msgstr "Thu thập từ trang sắp ra mắt và biểu mẫu bản tin. Đây là dữ liệu cá nhân: xử lý theo chính sách quyền riêng tư và chỉ xuất sang nền tảng email."
+
+#: src/Signups/Signups.php:302
+msgid "Signed up (UTC)"
+msgstr "Thời điểm đăng ký (UTC)"
+
+#: src/Signups/Signups.php:302
+msgid "Source"
+msgstr "Nguồn"
+
+#: src/Signups/Signups.php:305
+msgid "No signups yet."
+msgstr "Chưa có lượt đăng ký nào."
+
+#: src/Signups/Signups.php:323
+msgid "You do not have permission to export signups."
+msgstr "Bạn không có quyền xuất danh sách đăng ký."
+
+#: src/Storefront/AnnouncementBar.php:146
+#: src/Storefront/AnnouncementBar.php:195
+msgid "You do not have permission to edit the announcement bar."
+msgstr "Bạn không có quyền chỉnh sửa thanh thông báo."
+
+#: src/Storefront/AnnouncementBar.php:154
+msgid "Announcement bar saved."
+msgstr "Đã lưu thanh thông báo."
+
+#: src/Storefront/AnnouncementBar.php:156
+msgid "One line shown at the top of every page: a promotion, a shipping message or a holiday cut-off. Leave the dates empty to show it until you turn it off."
+msgstr "Một dòng hiển thị ở đầu mọi trang: khuyến mãi, thông báo vận chuyển hoặc hạn chốt đơn dịp lễ. Để trống các ngày để thanh luôn hiển thị cho đến khi bạn tắt."
+
+#: src/Storefront/AnnouncementBar.php:162
+msgid "Show the bar"
+msgstr "Hiển thị thanh"
+
+#: src/Storefront/AnnouncementBar.php:163
+msgid "Enabled"
+msgstr "Bật"
+
+#: src/Storefront/AnnouncementBar.php:166
+msgid "Text"
+msgstr "Nội dung"
+
+#: src/Storefront/AnnouncementBar.php:167
+msgid "Up to 160 characters, plain text."
+msgstr "Tối đa 160 ký tự, văn bản thuần."
+
+#: src/Storefront/AnnouncementBar.php:170
+msgid "Link (optional)"
+msgstr "Liên kết (không bắt buộc)"
+
+#: src/Storefront/AnnouncementBar.php:174
+msgid "Start (optional)"
+msgstr "Bắt đầu (không bắt buộc)"
+
+#. translators: %s: timezone
+#: src/Storefront/AnnouncementBar.php:175
+#, php-format
+msgid "Site timezone: %s"
+msgstr "Múi giờ của website: %s"
+
+#: src/Storefront/AnnouncementBar.php:178
+msgid "End (optional)"
+msgstr "Kết thúc (không bắt buộc)"
+
+#: src/Storefront/AnnouncementBar.php:182
+msgid "Save announcement bar"
+msgstr "Lưu thanh thông báo"
+
+#: templates/emails/email-fulfillment-details.php:29
+#: templates/emails/plain/email-fulfillment-details.php:27
+msgid "Carrier:"
+msgstr ""
+
+#: templates/emails/email-fulfillment-details.php:32
+#: templates/emails/plain/email-fulfillment-details.php:30
+msgid "Tracking number:"
+msgstr ""
+
+#: templates/emails/email-fulfillment-details.php:42
+msgid "Track your package"
+msgstr ""
+
+#: templates/emails/email-fulfillment-details.php:46
+#: templates/emails/plain/email-fulfillment-details.php:36
+msgid "This package has no tracking number. If you have a question about its delivery, reply to this email."
+msgstr ""
+
+#. translators: %s: link to the order in the customer's account
+#: templates/emails/email-fulfillment-details.php:54
+#, php-format
+msgid "You can also follow your order in %s."
+msgstr ""
+
+#: templates/emails/email-fulfillment-details.php:55
+msgid "your account"
+msgstr ""
+
+#: templates/emails/email-fulfillment-details.php:67
+#: templates/emails/plain/email-fulfillment-details.php:48
+msgid "In this package"
+msgstr ""
+
+#: templates/emails/email-fulfillment-details.php:67
+#: templates/emails/plain/email-fulfillment-details.php:48
+msgid "Removed shipment"
+msgstr ""
+
+#. translators: %s: order number
+#: templates/emails/email-fulfillment-details.php:71
+#: templates/emails/plain/email-fulfillment-details.php:52
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: templates/emails/plain/email-fulfillment-details.php:33
+msgid "Track your package:"
+msgstr ""
+
+#: templates/emails/plain/email-fulfillment-details.php:40
+msgid "You can also follow your order in your account:"
+msgstr ""

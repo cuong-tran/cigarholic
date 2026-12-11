@@ -2,7 +2,7 @@
 
 Where the Cigarholic build is today. A fresh agent reads `CLAUDE.md` (which imports `AGENTS.md`), this file, then `docs/HANDOVER.md`. Kept short on purpose: history lives in `docs/history/`, the work in `docs/PLAN.md`, the owner's list in `docs/OWNER-ACTIONS.md`.
 
-Last updated: 2026-11-13, Turn 12: **project revision.** Every document was read and the code, infrastructure and tests audited; the architecture stays (ADR 0010); the documents were restructured and 22 features added. No code, configuration or server changed in this turn.
+Last updated: 2026-12-11: **ORD-17 (WP admin in Vietnamese, per user) is in a pull request, not merged.** Earlier: 2026-11-13, Turn 12: **project revision.** Every document was read and the code, infrastructure and tests audited; the architecture stays (ADR 0010); the documents were restructured and 22 features added. No code, configuration or server changed in this turn.
 
 ## Where we are
 
@@ -12,7 +12,7 @@ Last updated: 2026-11-13, Turn 12: **project revision.** Every document was read
 | Production | `https://cigarholic.com`, release 6, tag **`v0.4.0`** (`19533a9`, 2026-11-06). Coming-soon page with email signup for every visitor; WordPress 7.1.4, WooCommerce 11.2.2, 11 plugins active, HPOS on, object cache on, two-factor required for administrators and shop managers. No products. `www`, `max2lab.com` and `http://` redirect to the apex; Let's Encrypt certificate to 2027-01-31 |
 | Staging | `https://staging.cigarholic.com`, `main` at #75 (`19325f3`, deploy run 42218595711 on 2026-11-06). Everything on production plus tracking numbers and the shipping email (SHP-04), the sample photos, and two-factor not required. Basic auth, `noindex`, coming soon on, seven `SAMPLE-` products |
 | Waiting for a tag | **`v0.5.0`** (OWNER-ACTIONS A11): SHP-04 and the sample photos to production. Not urgent |
-| In progress | Nothing in flight. First package: `docs/PLAN.md` WP-01 |
+| In progress | ORD-17 (WP-31): WP admin in Vietnamese per user, PR open for review (owner request; storefront and customer emails stay English). Not on staging or production yet. First open package otherwise: `docs/PLAN.md` WP-01 |
 | Open PRs | Dependabot #76 (npm tooling, CI red: stylelint peer conflict), #77 (WooCommerce stubs, green), #79 (WooCommerce 11.3.0 with Stripe and PayPal updates, CI red: five shipping-email tests; an `x.0` release, not to be merged). Handled by WP-02 |
 | Blocked on the owner | B2 backups, B3 monitoring, B1 Postmark, B6 Turnstile (all four are M1b); B4 and B5 payment test credentials (M2); B9 and B12 catalog; A12 repository protection; B14 where the stock is |
 
@@ -29,7 +29,11 @@ Found by the review of 2026-11-13 (`docs/ARCHITECTURE.md` section 7). None has c
 
 ## Tests, latest totals
 
-On `main` (CI run of #75, and Turn 10 in the sandbox): `composer check` and `npm run lint` clean; PHPUnit **123 tests, 1,453 assertions**; Playwright **35 of 35**; infrastructure tests green. Turn 12 changed documents only; what was run is in `docs/history/test-log.md`. What the suite does not cover is in `docs/TESTING.md` section 5: of the twelve required matrix rows, one is covered, eight are partial, three are not covered.
+On `main` (CI run of #75, and Turn 10 in the sandbox): `composer check` and `npm run lint` clean; PHPUnit **123 tests, 1,453 assertions**; Playwright **35 of 35**; infrastructure tests green. The ORD-17 branch, run on a Mac without Docker (local MariaDB and PHP's built-in server): PHPUnit **132 tests, 1,499 assertions**, Playwright 2 new tests green, the rest of the chromium project green except four that need Nginx or Mailpit (`docs/history/test-log.md`); CI on the PR is the reference. Turn 12 changed documents only; what was run is in `docs/history/test-log.md`. What the suite does not cover is in `docs/TESTING.md` section 5: of the twelve required matrix rows, one is covered, eight are partial, three are not covered.
+
+## What changed in the ORD-17 session (2026-12-11)
+
+- ORD-17 (WP-31): Tiếng Việt selectable per user in WP admin; packs pinned in `composer.lock`; `cigarholic-core` admin strings translated (`languages/`, `scripts/i18n.sh`); provisioning step `02-admin-language`; PHPUnit `AdminVietnameseTest` and Playwright `admin-language.spec.js`; DEC-42; manager guide section; scope row in `docs/FEATURES.md`. The PR is open; `docs/history/merged-prs.md` gets its row when it merges.
 
 ## What changed in Turn 12
 

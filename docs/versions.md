@@ -13,6 +13,7 @@ What runs where, and when it was last tested together. Same PHP minor on CI, sta
 | Nginx | 1.28 (image 1.28.3-alpine; Ubuntu 26.04 archive 1.28.3) | `docker-compose.yml`, `docker/nginx`, `infra/` | 2026-10-30 (runtime) | |
 | Node (tooling) | 22 | `.nvmrc` | 2026-10-30 | eslint 9.39, stylelint 16.26 in `package-lock.json` |
 | Playwright | 1.63.0 | `package-lock.json` | 2026-10-31 (smoke suite green in the sandbox) | Pinned to the sandbox image's Chromium 1243; CI installs Chromium with `playwright install` |
+| Vietnamese language packs (WP admin, per user) | core 7.1.4; WooCommerce 11.2.2; FluentSMTP 2.4.5; SEOPress 10.4; Two Factor 0.17.0; Modern Image Formats 2.7.1 | `composer.lock` (`koodimonni-language/core-vi`, `koodimonni-plugin-language/*-vi`; `koodimonni/composer-dropin-installer` 1.4) | 2026-12-11 (PHPUnit and Playwright on a local stack; not yet on Compose or staging) | Packs follow the version of what they translate: bump them in the same Composer PR as the plugin. Three come from `downloads.wordpress.org/translation/plugin/<slug>/<version>/vi.zip` through `package` repositories in `composer.json`; Two Factor's pack is partial (21 strings) |
 | three.js | 0.187.0 | `package-lock.json` (dev only) | 2026-11-06 | Renders the sample photos (`scripts/sample-photos/`) in headless Chromium; never shipped to the site |
 | Composer | 2.8.12 | sandbox image, `docker/php/Dockerfile` | 2026-10-30 | |
 | Mailpit | v1.32.0 | `docker-compose.yml`, `docker/php/Dockerfile` (sendmail shim) | 2026-10-30 (runtime) | Development only |
