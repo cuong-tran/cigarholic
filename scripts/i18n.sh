@@ -28,7 +28,7 @@ trap 'rm -rf "$tmp"' EXIT
 # expose them to xgettext as ordinary calls.
 php scripts/i18n-blocks.php "$plugin" > "$tmp/block-json-strings.php"
 
-KEYWORDS=(--keyword=__ --keyword=_e --keyword=_x:1,2c --keyword=_n:1,2 --keyword=esc_html__ --keyword=esc_attr__ --keyword=esc_html_e --keyword=esc_attr_e)
+KEYWORDS=(--keyword=__ --keyword=_e '--keyword=_x:1,2c' '--keyword=_n:1,2' --keyword=esc_html__ --keyword=esc_attr__ --keyword=esc_html_e --keyword=esc_attr_e)
 COMMON=(--from-code=UTF-8 --add-comments=translators --no-wrap --sort-by-file --package-name=cigarholic-core --copyright-holder='HuyLinh LLC' --msgid-bugs-address='')
 (
   cd "$plugin"

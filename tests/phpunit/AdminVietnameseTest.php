@@ -9,6 +9,9 @@
 
 namespace Cigarholic\Tests;
 
+// These tests translate WordPress core and WooCommerce strings on purpose, so the text domain is not always cigarholic.
+// phpcs:disable WordPress.WP.I18n.MissingArgDomain, WordPress.WP.I18n.TextDomainMismatch
+
 use Cigarholic\Core\Plugin;
 use Cigarholic\Core\Provision\Runner;
 use WC_Order;
@@ -127,6 +130,7 @@ final class AdminVietnameseTest extends WP_UnitTestCase {
 		$this->assertIsArray( $tabs );
 		$labels = wp_list_pluck( $tabs, 'label' );
 		$this->assertContains( 'Thông số kỹ thuật', $labels );
+		/* translators: %s: number of signups. */
 		$this->assertSame( 'Đã có 3 lượt đăng ký.', sprintf( _n( '%s signup so far.', '%s signups so far.', 3, 'cigarholic' ), '3' ) );
 	}
 
