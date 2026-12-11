@@ -29,7 +29,7 @@ Found by the review of 2026-11-13 (`docs/ARCHITECTURE.md` section 7). None has c
 
 ## Tests, latest totals
 
-On `main` (CI run of #75, and Turn 10 in the sandbox): `composer check` and `npm run lint` clean; PHPUnit **123 tests, 1,453 assertions**; Playwright **35 of 35**; infrastructure tests green. The ORD-17 branch, run on a Mac without Docker (local MariaDB and PHP's built-in server): PHPUnit **133 tests, 1,646 assertions**, Playwright 2 new tests green, the rest of the chromium project green except four that need Nginx or Mailpit (`docs/history/test-log.md`); CI on the PR is the reference. Turn 12 changed documents only; what was run is in `docs/history/test-log.md`. What the suite does not cover is in `docs/TESTING.md` section 5: of the twelve required matrix rows, one is covered, eight are partial, three are not covered.
+On `main` (CI run of #75, and Turn 10 in the sandbox): `composer check` and `npm run lint` clean; PHPUnit **123 tests, 1,453 assertions**; Playwright **35 of 35**; infrastructure tests green. The ORD-17 branch, run on a Mac without Docker (local MariaDB and PHP's built-in server): PHPUnit **133 tests, 1,646 assertions**, Playwright 2 new tests green, the rest of the chromium project green except four that need Nginx or Mailpit (`docs/history/test-log.md`); CI on the PR (run 48796106650, head 5741b01, all five jobs green) shows PHPUnit **133 tests, 1,646 assertions** and Playwright **37 of 37**. Turn 12 changed documents only; what was run is in `docs/history/test-log.md`. What the suite does not cover is in `docs/TESTING.md` section 5: of the twelve required matrix rows, one is covered, eight are partial, three are not covered.
 
 ## What changed in the ORD-17 session (2026-12-11)
 
