@@ -13,6 +13,15 @@ async function setProfileLanguage( page, locale ) {
 	await expect( page.locator( '#message.updated, #message.notice-success' ).first() ).toBeVisible();
 }
 
+async function expectEnglishForVisitor( request, path ) {
+	// The `request` fixture is a fresh context with the configured baseURL and no cookies.
+	const response = await request.get( path );
+	expect( response.status(), path ).toBeLessThan( 400 );
+	const html = await response.text();
+	expect( html, `${ path } is English` ).toMatch( /<html[^>]*lang="en-US"/ );
+	expect( html.replace( /<(script|style)[\s\S]*?<\/\1>/gi, '' ), `${ path } has no Vietnamese` ).not.toMatch( VIETNAMESE );
+}
+
 test.describe( 'admin language', () => {
 	test.afterEach( async ( { page } ) => {
 		// Never leave the shared development admin in Vietnamese for the other specs.
@@ -45,7 +54,7 @@ test.describe( 'admin language', () => {
 		await expect( page.locator( '#adminmenu' ) ).not.toContainText( 'Đơn hàng' );
 	} );
 
-	test( 'the storefront stays English for a Vietnamese staff member and for a logged-out visitor', async ( { page, request } ) => {
+	test( 'the storefront stays English for a Vietnamese staff member', async ( { page, request } ) => {
 		await login( page );
 		const nonce = ( await ( await page.request.get( '/wp/wp-admin/admin-ajax.php?action=rest-nonce' ) ).text() ).trim();
 		const headers = { 'X-WP-Nonce': nonce };
@@ -74,15 +83,16 @@ test.describe( 'admin language', () => {
 		}
 		await expect( page.locator( 'main' ) ).toContainText( 'What happens next' );
 
-		// Back to the account's default, then a logged-out visitor.
+		// Back to the account's default, then the same order-received page as a logged-out visitor.
 		await setProfileLanguage( page, 'site-default' );
-		// The `request` fixture is a fresh context with the configured baseURL and no cookies.
-		for ( const path of [ '/', '/cart/', '/checkout/', '/my-account/', '/shop/', orderReceived ] ) {
-			const response = await request.get( path );
-			expect( response.status(), path ).toBeLessThan( 400 );
-			const html = await response.text();
-			expect( html, `${ path } is English` ).toMatch( /<html[^>]*lang="en-US"/ );
-			expect( html.replace( /<(script|style)[\s\S]*?<\/\1>/gi, '' ), `${ path } has no Vietnamese` ).not.toMatch( VIETNAMESE );
-		}
+		await expectEnglishForVisitor( request, orderReceived );
 	} );
+} );
+
+// Outside the describe above on purpose: no login, no profile reset, and it runs even when the catalog is empty
+// (the staff test skips then).
+test( 'a logged-out visitor gets English pages whatever the staff chose', async ( { request } ) => {
+	for ( const path of [ '/', '/cart/', '/checkout/', '/my-account/', '/shop/' ] ) {
+		await expectEnglishForVisitor( request, path );
+	}
 } );

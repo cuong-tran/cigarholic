@@ -61,7 +61,7 @@ jobs:
         run: composer phpstan
 
       - name: Install gettext (xgettext, msgmerge, msgfmt, msgunfmt for scripts/i18n.sh)
-        run: sudo apt-get install --yes --no-install-recommends gettext
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends gettext
 
       - name: Translations are current (cigarholic-core .pot, .mo, JSON; no overlap with the theme)
         run: scripts/i18n.sh --check

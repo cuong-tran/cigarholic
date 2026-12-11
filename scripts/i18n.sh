@@ -15,6 +15,9 @@ cd "$(dirname "$0")/.."
 plugin=web/app/mu-plugins/cigarholic-core
 out="$plugin/languages"
 check=0
+for tool in xgettext msgmerge msgfmt msgunfmt php; do
+  command -v "$tool" > /dev/null || { echo "scripts/i18n.sh needs $tool (GNU gettext: brew install gettext or apt install gettext)" >&2; exit 1; }
+done
 [[ "${1:-}" == "--check" ]] && check=1
 if [[ $check -eq 1 ]]; then
   out="$(mktemp -d)"
