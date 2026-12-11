@@ -1,0 +1,27 @@
+{
+    "translation-revision-date": "1970-01-01 00:00:00+0000",
+    "generator": "cigarholic scripts/i18n-json.php",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "vi",
+                "plural-forms": "nplurals=1; plural=0;"
+            },
+            "Contact form": [
+                "Biểu mẫu liên hệ"
+            ],
+            "Heading": [
+                "Tiêu đề"
+            ],
+            "Button label": [
+                "Nhãn nút"
+            ],
+            "Ask for an order number": [
+                "Hỏi mã đơn hàng"
+            ]
+        }
+    },
+    "source": "blocks/contact-form/editor.js"
+}

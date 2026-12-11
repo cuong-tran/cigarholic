@@ -2,6 +2,27 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Tests executed in the ORD-17 session (2026-12-11: WP admin in Vietnamese, local Mac without Docker)
+
+Host: macOS, PHP 8.6.0 (the project targets 8.3 to 8.5; WooCommerce 11.2.2 raises `is_a()` deprecations on 8.6, hidden by a local mu-plugin that is gitignored), MariaDB 13.1 installed with Homebrew and run from a scratch directory, PHP's built-in server with four workers, WP-CLI 3.0.1, Playwright Chromium 153. There is no Docker on this Mac, so `make up`, `make test` and `make e2e` were not used; the same suites were run against that stack.
+
+- **Executed and passed:**
+  - **CI on PR #90 (run 48796106650, head 5741b01): all five jobs green** (shell and workflow lint, JS and CSS lint, PHP 8.3, PHP 8.5, Runtime PHP 8.5.12 with PHPUnit 133 tests / 1,646 assertions and Playwright 37 passed). Earlier heads failed on a PHPCS warning in the new test (fixed with a reasoned ignore), the missing `xgettext` on the runner (gettext is now installed in the step) and the `.pot` source-reference wrapping that differs between gettext versions (the check ignores `#:` lines).
+  - `composer check` (validate, lint of 119 files, PHPCS, PHPStan on 81 files) and `npm run lint`.
+  - PHPUnit, whole suite: **133 tests, 1,646 assertions, OK** (123 before, 10 new in `AdminVietnameseTest`, after the review of PR #90: storefront-leak fix, premises asserted in every test).
+  - Mutation checks by hand, each failed as it should and was reverted: language packs moved away from `web/app/languages` (3 failures; the others fail on their premise too); `cigarholic-core/languages` moved away (3 failures); `add_filter( 'woocommerce_email_setup_locale', '__return_false' )` added (the customer's processing email and the shipping email come out Vietnamese: 2 failures); site language set to `vi` (`wp option update WPLANG vi`): the anonymous-visitor Playwright test fails on `lang="en-US"`.
+  - Playwright on the local stack, chromium project: `admin-language.spec.js` (2), `coming-soon.spec.js`, `brand.spec.js`, `seo.spec.js`, `robots.spec.js`, `ship-time.spec.js` and the rest: 27 passed in the full run; `admin-language.spec.js` and `coming-soon.spec.js` passed again, twice, on a rerun with four server workers.
+  - Real install: `wp core install`, `wp cigarholic provision` (99 changes, second run 0, step `02-admin-language` logs "ok"), `wp cigarholic seed`, `WPLANG` empty; a screenshot of the product screen in Vietnamese (`docs/history/ORD-17-admin-vietnamese.png`).
+  - `composer install --no-dev` in a clean directory from the committed lock file: the pinned packs land in `web/app/languages` (core files, and `plugins/` with WooCommerce, SEOPress, Two Factor, FluentSMTP, Modern Image Formats).
+  - Review-round mutation checks, each failed as it should and was reverted: packs moved away (9 of 10 tests fail, all but the theme-overlap test); `msgctxt "product data tab"` removed from the `.po` (`test_no_theme_string_is_translated` and `scripts/i18n-check-theme.php` fail); "Track your package" translated (`test_customer_facing_strings_have_no_vietnamese` fails); `woocommerce_email_setup_locale` returning false (both customer email tests fail); `WPLANG=vi` and a front-end `locale` filter following the logged-in user (the storefront Playwright spec fails).
+  - `scripts/i18n.sh --check` (`.pot`, `.po`, `.mo`, JSON are current; no committed file is orphaned; no string is shared with the theme; now also a CI step), `msgfmt --check` on the `.po`.
+- **Executed and failed:**
+  - First full Playwright run: `admin-language.spec.js` timed out on its first request because PHP's built-in server was single-threaded; passed with `PHP_CLI_SERVER_WORKERS=4`. Not a product defect.
+  - Playwright `admin-urls.spec.js` (2 tests: the `/wp-admin/` redirect and 301s need Nginx), `storefront.spec.js` "checkout with Cash on delivery produces an order and an email" and `tracking.spec.js` "manager ships an order" (both read Mailpit): fail on this stack for lack of Nginx and Mailpit, not because of the change. CI runs them on the real Compose stack.
+  - During development, `ProvisionTest::test_all_steps_apply_once` failed after the new test class ran first (the global rewrite object kept `/%postname%/` after the transaction rolled back); fixed in the new test's `tear_down`, not by touching `ProvisionTest`.
+- **Could not run here:** the Compose stack, Nginx, Mailpit and Valkey; the staging and production servers; PHP 8.3 and 8.5 (only 8.6 is installed); the Mobile Playwright project; CI (it starts with the PR).
+- **Not implemented:** translations of the theme (`web/app/themes/cigarholic`: pattern titles, template part names) and of the WP-CLI output; Vietnamese for the six plugins that have no pack (listed in `docs/plugins.md`); a Vietnamese `wp i18n make-json` (`scripts/i18n-json.php` does the same job without WP-CLI's i18n package).
+
 ## Tests executed in Turn 12 (2026-11-13: project revision, documents only)
 
 - **Executed and passed:**

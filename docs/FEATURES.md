@@ -72,7 +72,7 @@ A customer in the US can find a humidor, read its full specs, pay by card / Appl
 7. **Operations:** order handling, branded emails, Shop Manager role, manager handbook (ORD).
 8. **Content, SEO & compliance:** core pages and policies, SEO basics, sales tax, accessibility, privacy (CNT, SEO, CMP).
 
-P0 has 93 items, but it's lighter than it looks: 37 are built-in WordPress/WooCommerce settings (Core/Config), 25 are content, ops or SaaS setup, 8 are plugin installs, and 23 need custom code.
+P0 has 94 items, but it's lighter than it looks: 37 are built-in WordPress/WooCommerce settings (Core/Config), 25 are content, ops or SaaS setup, 8 are plugin installs, and 24 need custom code.
 
 ### Go-live checklist (all must pass on production)
 
@@ -268,6 +268,7 @@ The working copy, with the steps and the evidence for each line, is `docs/CHECKL
 | ORD-14 | Accounting sync (QuickBooks / Xero) | P3 | Plugin | |
 | ORD-15 | Delay notice: the manager sets a new ship date on an order and the customer gets an email with the new date and a link to accept it or cancel for a full refund | P1 | Custom | The FTC Mail Order Rule process of CMP-05, which is done by hand-written email at launch. Added 2026-11-13 |
 | ORD-16 | Cancellation request by the customer from the order page while the order has not shipped | P2 | Custom | Added 2026-11-13 |
+| ORD-17 | WP admin available in Vietnamese, per user (Users → Profile → Language → Tiếng Việt) | P0 | Config + Custom | Added 2026-12-11, owner request; storefront and customer emails stay English. The site language stays `en_US`; language packs are pinned Composer packages; `cigarholic-core` admin strings are translated |
 
 ### 4.9 Customer accounts (ACC)
 
@@ -491,7 +492,7 @@ Gaps on the reference site we can beat: no visible reviews, no delivery-time est
 | CHK – Cart & checkout | 7 | 1 | 4 | 1 | 0 | 13 |
 | PAY – Payments | 7 | 2 | 2 | 1 | 0 | 12 |
 | SHP – Shipping & fulfillment | 6 | 5 | 2 | 1 | 1 | 15 |
-| ORD – Order management & admin | 7 | 6 | 2 | 1 | 0 | 16 |
+| ORD – Order management & admin | 8 | 6 | 2 | 1 | 0 | 17 |
 | ACC – Customer accounts | 1 | 1 | 0 | 1 | 1 | 4 |
 | CNT – Content & brand | 5 | 4 | 3 | 2 | 0 | 14 |
 | SEO – SEO | 5 | 3 | 3 | 1 | 0 | 12 |
@@ -502,7 +503,7 @@ Gaps on the reference site we can beat: no visible reviews, no delivery-time est
 | INV – Inventory integration | 1 | 0 | 1 | 3 | 1 | 6 |
 | SHO – Shopify sync | 1 | 1 | 0 | 1 | 1 | 4 |
 | CHN – Other channels | 0 | 0 | 0 | 0 | 2 | 2 |
-| **Total** | **93** | **49** | **37** | **32** | **8** | **219** |
+| **Total** | **94** | **49** | **37** | **32** | **8** | **220** |
 
 ---
 
@@ -512,6 +513,7 @@ Every change to scope or priority, newest first. IDs are never renumbered or reu
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-11 | **Added ORD-17** (P0, Config + Custom): WP admin available in Vietnamese, per user. Totals 219 → 220, P0 93 → 94 | Owner request: the owner and the store manager work in Vietnamese. The storefront and every customer email stay English (the site language stays `en_US`; DEC-42) |
 | 2026-11-13 | **Added 22 features** (project revision after the architecture review, ADR 0010). P0: FND-16, FND-17, OPS-15, OPS-16, CHK-13, PAY-11, SHP-15, CNT-14, CMP-12. P1: FND-18, FND-19, OPS-17, OPS-18, PAY-12, ORD-15, SEO-11, MKT-16, CMP-13, CMP-14. P2: OPS-19, ORD-16, SEO-12. Totals 197 → 219, P0 84 → 93 | The review found launch risks no feature covered (scheduled jobs, card testing, secrets in a public repository, server access, damage claims, policy facts stated in several places) and follow-ups that the first weeks of running the site made concrete |
 | 2026-11-13 | Added decision D-11 (cigars in photos) and three go-live checklist lines (no sample data, OPS-15/OPS-16, FND-16) | The sample photos avoid cigars while the launch plan's photo brief allows them; the checklist lines make existing rules checkable |
 | 2026-11-13 | Notes only, no scope change: FND-02 (Compose, not DDEV), FND-13 (running since 2026-10-31), OPS-02 (live without Cloudflare), SHP-04 (WooCommerce Order Fulfillments, no plugin), CNT-03 (custom, no plugin) | The How column is a suggestion; the notes record what was built |

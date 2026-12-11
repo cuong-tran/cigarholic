@@ -25,6 +25,8 @@ define( 'ABSPATH', $cigarholic_root . '/web/wp/' );
 define( 'WP_CONTENT_DIR', $cigarholic_root . '/web/app' );
 define( 'WP_CONTENT_URL', 'http://localhost:8080/app' );
 define( 'WP_DEFAULT_THEME', 'cigarholic' );
+// Where Bedrock puts the Composer-pinned language packs (ORD-17); wp-phpunit would otherwise point at its own fixtures.
+define( 'WP_LANG_DIR', $cigarholic_root . '/web/app/languages' );
 
 define( 'DB_NAME', cigarholic_test_env( 'WP_TESTS_DB_NAME', 'cigarholic_test' ) );
 define( 'DB_USER', cigarholic_test_env( 'WP_TESTS_DB_USER', 'cigarholic' ) );

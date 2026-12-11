@@ -117,6 +117,7 @@ Expected on `main` today: static checks clean, PHPUnit 123 tests, Playwright 35 
 - An uninstalled WordPress must never be reachable: on a new site, deploy and install back to back; the web installer is denied for good.
 - The log's secret filter masks every occurrence of a secret's value, including "22" (the SSH port) inside other numbers.
 - A theme file saved in the Site Editor wins over the theme. Provisioning step 85 warns in the deploy log; resetting one on production is the owner's call.
+- The Vietnamese language packs (ORD-17) are pinned by version without a checksum, because translate.wordpress.org rebuilds the zips; a pack rebuilt upstream can differ between two installs of the same lock file (DEC-42).
 - Sourcery comments on every PR with a quota notice; it needs no answer.
 
 ## 7. Runbook sentences that do not match the code yet

@@ -12,11 +12,71 @@
         "wpackagist-plugin/*",
         "wpackagist-theme/*"
       ]
+    },
+    {
+      "type": "composer",
+      "url": "https://wp-languages.github.io",
+      "only": [
+        "koodimonni-language/*",
+        "koodimonni-plugin-language/*"
+      ]
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "koodimonni-plugin-language/two-factor-vi",
+        "version": "0.17.0",
+        "type": "wordpress-language",
+        "dist": {
+          "type": "zip",
+          "url": "https://downloads.wordpress.org/translation/plugin/two-factor/0.17.0/vi.zip"
+        },
+        "require": {
+          "koodimonni/composer-dropin-installer": ">=0.2.3"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "koodimonni-plugin-language/wp-seopress-vi",
+        "version": "10.4",
+        "type": "wordpress-language",
+        "dist": {
+          "type": "zip",
+          "url": "https://downloads.wordpress.org/translation/plugin/wp-seopress/10.4/vi.zip"
+        },
+        "require": {
+          "koodimonni/composer-dropin-installer": ">=0.2.3"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "koodimonni-plugin-language/fluent-smtp-vi",
+        "version": "2.4.5",
+        "type": "wordpress-language",
+        "dist": {
+          "type": "zip",
+          "url": "https://downloads.wordpress.org/translation/plugin/fluent-smtp/2.4.5/vi.zip"
+        },
+        "require": {
+          "koodimonni/composer-dropin-installer": ">=0.2.3"
+        }
+      }
     }
   ],
   "require": {
     "php": ">=8.3",
     "composer/installers": "^2.3",
+    "koodimonni-language/core-vi": "7.1.4",
+    "koodimonni-plugin-language/fluent-smtp-vi": "2.4.5",
+    "koodimonni-plugin-language/two-factor-vi": "0.17.0",
+    "koodimonni-plugin-language/webp-uploads-vi": "2.7.1",
+    "koodimonni-plugin-language/woocommerce-vi": "11.2.2",
+    "koodimonni-plugin-language/wp-seopress-vi": "10.4",
+    "koodimonni/composer-dropin-installer": "1.4",
     "oscarotero/env": "^2.1",
     "roots/wordpress": "7.1.4",
     "roots/wp-config": "1.0.0",
@@ -52,7 +112,8 @@
     "allow-plugins": {
       "composer/installers": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "roots/wordpress-core-installer": true
+      "roots/wordpress-core-installer": true,
+      "koodimonni/composer-dropin-installer": true
     },
     "optimize-autoloader": true,
     "platform": {
@@ -85,7 +146,15 @@
         "type:wordpress-theme"
       ]
     },
-    "wordpress-install-dir": "web/wp"
+    "wordpress-install-dir": "web/wp",
+    "dropin-paths": {
+      "web/app/languages/": [
+        "vendor:koodimonni-language"
+      ],
+      "web/app/languages/plugins/": [
+        "vendor:koodimonni-plugin-language"
+      ]
+    }
   },
   "scripts": {
     "tools": "bash scripts/tools.sh",
