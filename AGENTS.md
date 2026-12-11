@@ -37,7 +37,7 @@ composer lint | phpcs | phpcbf | phpstan | test
 make up                     # Compose stack up, WordPress installed, provisioned, seeded (scripts/runtime-up.sh)
 make seed | make provision | make down | make wp ARGS="option get blogname"
 make test                   # PHPUnit inside the PHP container
-scripts/i18n.sh              # rebuild cigarholic-core's .pot, vi .po/.mo and block-editor JSON (needs gettext); --check verifies the .pot is current
+scripts/i18n.sh             # rebuild cigarholic-core's .pot, vi .po/.mo and block-editor JSON (needs gettext); --check verifies .pot, .po, .mo and JSON are current and share no string with the theme
 make e2e                    # Playwright smoke suite against the Compose stack (ARGS="--project=chromium" to narrow)
 ```
 

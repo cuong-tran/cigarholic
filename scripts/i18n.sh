@@ -3,7 +3,8 @@
 # against it, the compiled .mo and the JSON files WordPress loads for block editor scripts.
 #
 # Usage: scripts/i18n.sh          regenerate everything under web/app/mu-plugins/cigarholic-core/languages/
-#        scripts/i18n.sh --check  regenerate into a temp dir and fail when the committed files are stale
+#        scripts/i18n.sh --check  regenerate into a temp dir and fail when a committed .pot, .mo or JSON file is stale or
+#                                 orphaned, or when a translated string is also used by the theme (CI runs this)
 #
 # Needs GNU gettext (xgettext, msgmerge, msgfmt: `brew install gettext` or `apt install gettext`) and php.
 # The .po files are edited by hand; only the strings that staff see in WP admin are translated, customer-facing
@@ -51,11 +52,27 @@ for po in "$out"/cigarholic-*.po; do
   php scripts/i18n-json.php "$po"
 done
 
+# No translated string may also be used by the theme (same text domain): see the script.
+theme_status=0
+php scripts/i18n-check-theme.php "$out" || theme_status=1
+
 if [[ $check -eq 1 ]]; then
-  status=0
+  status=$theme_status
   for f in "$out"/*; do
-    diff -q "$f" "$plugin/languages/$(basename "$f")" > /dev/null 2>&1 || { echo "stale: languages/$(basename "$f") (run scripts/i18n.sh)" >&2; status=1; }
+    same=0
+    if [[ "$f" == *.mo ]]; then
+      # Compiled catalogs differ in layout between gettext versions: compare what they contain.
+      diff -q <(msgunfmt "$f" 2> /dev/null) <(msgunfmt "$plugin/languages/$(basename "$f")" 2> /dev/null) > /dev/null && same=1
+    else
+      diff -q "$f" "$plugin/languages/$(basename "$f")" > /dev/null 2>&1 && same=1
+    fi
+    [[ $same -eq 1 ]] || { echo "stale: languages/$(basename "$f") (run scripts/i18n.sh)" >&2; status=1; }
+  done
+  # Committed files that the rebuild no longer produces (for example the JSON of a block that was removed).
+  for f in "$plugin"/languages/*; do
+    [[ -e "$out/$(basename "$f")" ]] || { echo "stale: languages/$(basename "$f") is no longer generated" >&2; status=1; }
   done
   rm -rf "$out"
   exit $status
 fi
+exit $theme_status

@@ -131,9 +131,9 @@ While the store is in coming soon, visitors and search engines see only the laun
 
 WP admin (the screens you manage the store in) can be shown in Vietnamese. It is a setting of your own account: it changes nothing for anyone else, and it never changes what customers see. The shop, the checkout and every email to a customer stay in English.
 
-1. Open **Users → Profile** (in English; **Người dùng → Hồ sơ** once it is Vietnamese).
+1. Open **Users → Profile** (in English; **Tài khoản → Hồ sơ** once it is Vietnamese).
 2. At **Language** (**Ngôn ngữ**), choose **Tiếng Việt** and click **Update Profile** (**Cập nhật hồ sơ**). The page reloads in Vietnamese.
-3. To go back, choose **Site Default** (**Mặc định của trang**) or **English (United States)** in the same place and save.
+3. To go back, choose **Site Default** (**Trang web mặc định**) or **English (United States)** in the same place and save.
 
 What to expect:
 
@@ -142,6 +142,7 @@ What to expect:
 - Product terms such as SKU, humidor, Prop 65 and HTS stay as they are.
 - The "New order" email that WooCommerce sends to the store (not to the customer) is written in your language when you are the one who changes an order's status in WP admin, and in English when a customer places the order.
 - Text you type (product names, descriptions, pages, order notes you write) stays exactly as you typed it, in either language.
+- Texts that WordPress or WooCommerce fill in while your screen is Vietnamese are saved in Vietnamese, and customers will see them. Examples: a new Free shipping method titled "Miễn phí vận chuyển", inserted patterns and blocks, pages created by WooCommerce tools. Switch your profile to English before you create shipping methods or pages, insert patterns or edit templates, and afterwards check that every customer-visible title is in English.
 
 If a word in Vietnamese is unclear or wrong, tell the owner which screen it is on; the store's own texts are in `web/app/mu-plugins/cigarholic-core/languages/` and can be corrected in one place.
 

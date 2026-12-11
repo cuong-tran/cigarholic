@@ -373,6 +373,7 @@ msgid "Gift occasions used for merchandising (Father's Day, Groomsmen, Corporate
 msgstr ""
 
 #: src/Catalog/DataModel.php:472
+msgctxt "product data tab"
 msgid "Specifications"
 msgstr ""
 

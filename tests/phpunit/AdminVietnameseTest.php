@@ -93,6 +93,9 @@ final class AdminVietnameseTest extends WP_UnitTestCase {
 		wp_set_current_user( $this->staff_id );
 		set_current_screen( 'dashboard' );
 		$this->reload_translations();
+		// Premise of every test that calls this: Vietnamese really is active (fails when the packs are missing).
+		$this->assertSame( 'Vận chuyển', __( 'Shipping', 'woocommerce' ), 'premise: the WooCommerce Vietnamese pack is loaded for the staff member' );
+		$this->assertSame( 'Hồ sơ', __( 'Profile' ), 'premise: the WordPress Vietnamese pack is loaded for the staff member' );
 	}
 
 	/**
@@ -117,7 +120,8 @@ final class AdminVietnameseTest extends WP_UnitTestCase {
 		$this->assertSame( 'Bài viết', __( 'Posts' ), 'WordPress core' );
 		$this->assertSame( 'Cài đặt', __( 'Settings', 'woocommerce' ), 'WooCommerce' );
 		$this->assertSame( 'Vận chuyển', __( 'Shipping', 'woocommerce' ), 'WooCommerce' );
-		$this->assertSame( 'Thông số kỹ thuật', __( 'Specifications', 'cigarholic' ), 'cigarholic-core' );
+		$this->assertSame( 'Thông số kỹ thuật', _x( 'Specifications', 'product data tab', 'cigarholic' ), 'cigarholic-core' );
+		$this->assertSame( 'Specifications', __( 'Specifications', 'cigarholic' ), 'the theme\'s heading (no context) is never translated' );
 		$this->assertSame( 'Thanh thông báo', __( 'Announcement bar', 'cigarholic' ), 'cigarholic-core' );
 	}
 
@@ -148,13 +152,65 @@ final class AdminVietnameseTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Strings written for customers are not translated, even where a Vietnamese user triggers them.
+	 * Strings written for customers (and everything the theme prints) have no Vietnamese in the catalog, and
+	 * resolve to English for a Vietnamese user.
 	 */
 	public function test_customer_facing_strings_have_no_vietnamese(): void {
 		$this->enter_admin();
-		$this->assertSame( 'Thank you. We will email you when the store opens.', __( 'Thank you. We will email you when the store opens.', 'cigarholic' ) );
-		$this->assertSame( 'Track your package', __( 'Track your package', 'cigarholic' ) );
-		$this->assertSame( 'What happens next', __( 'What happens next', 'cigarholic' ) );
+		$customer = array(
+			'Thank you. We will email you when the store opens.',
+			'Track your package',
+			'What happens next',
+			'Your {site_title} order {order_number} has shipped',
+			'Please enter a valid email address.',
+		);
+		foreach ( $customer as $msgid ) {
+			$this->assertSame( $msgid, __( $msgid, 'cigarholic' ), $msgid ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
+		}
+
+		$po = $this->catalog();
+		foreach ( $customer as $msgid ) {
+			$entry = $po->entries[ $msgid ] ?? null;
+			$this->assertTrue( null === $entry || '' === ( $entry->translations[0] ?? '' ), "customer string is translated in the catalog: $msgid" );
+		}
+	}
+
+	/**
+	 * Nothing the theme prints (patterns, templates) has a Vietnamese translation in the cigarholic-core catalog:
+	 * both use the `cigarholic` text domain, and a Vietnamese staff member who saves a template in the Site Editor
+	 * would otherwise freeze the translation into what customers see.
+	 */
+	public function test_no_theme_string_is_translated(): void {
+		$theme = array();
+		$files = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( get_theme_root() . '/cigarholic', \FilesystemIterator::SKIP_DOTS ) );
+		foreach ( $files as $file ) {
+			if ( 'php' !== $file->getExtension() ) {
+				continue;
+			}
+			preg_match_all( "/\b(?:__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*'((?:[^'\\\\]|\\\\.)*)'\s*,\s*'cigarholic'/", (string) file_get_contents( $file->getPathname() ), $m );
+			foreach ( $m[1] as $msgid ) {
+				$theme[] = stripcslashes( $msgid );
+			}
+		}
+		$this->assertContains( 'Specifications', $theme, 'premise: the scan finds the theme\'s strings' );
+
+		$po = $this->catalog();
+		foreach ( array_unique( $theme ) as $msgid ) {
+			$entry = $po->entries[ $msgid ] ?? null; // Entries with a context are keyed "context\x04msgid", so they never match.
+			$this->assertTrue( null === $entry || '' === ( $entry->translations[0] ?? '' ), "the theme string is translated in cigarholic-vi.po: $msgid" );
+		}
+	}
+
+	/**
+	 * The Vietnamese catalog of cigarholic-core, read from the .po.
+	 *
+	 * @return \PO
+	 */
+	private function catalog(): \PO {
+		require_once ABSPATH . WPINC . '/pomo/po.php';
+		$po = new \PO();
+		$this->assertTrue( $po->import_from_file( Plugin::instance()->dir() . '/languages/cigarholic-vi.po' ) );
+		return $po;
 	}
 
 	/**
@@ -273,14 +329,11 @@ final class AdminVietnameseTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * A logged-out visitor's request is English and the storefront blocks and the coming-soon page print no Vietnamese.
+	 * Renders the storefront blocks and returns their text, as the current request would print it.
+	 *
+	 * @return string
 	 */
-	public function test_storefront_and_coming_soon_print_no_vietnamese(): void {
-		wp_set_current_user( 0 );
-		set_current_screen( 'front' );
-		$this->reload_translations();
-		$this->assertSame( 'en_US', determine_locale() );
-
+	private function storefront_text(): string {
 		$product = new WC_Product_Simple();
 		$product->set_name( 'Storefront English test humidor' );
 		$product->set_regular_price( '150' );
@@ -293,8 +346,29 @@ final class AdminVietnameseTest extends WP_UnitTestCase {
 		$GLOBALS['post'] = get_post( $product->get_id() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		$html            = do_blocks( $markup );
 		$this->assertStringContainsString( 'cigarholic-signup', $html, 'the signup form (coming-soon page) rendered' );
-		$this->assertDoesNotMatchRegularExpression( self::VIETNAMESE, wp_strip_all_tags( $html ) );
 		$this->assertStringNotContainsString( 'lang="vi', $html );
+		return wp_strip_all_tags( $html );
+	}
+
+	/**
+	 * The storefront blocks and the coming-soon signup print no Vietnamese for a logged-out visitor, and the
+	 * Vietnamese staff member sees the same English on the front end (outside the admin the site language rules).
+	 */
+	public function test_storefront_and_coming_soon_print_no_vietnamese(): void {
+		$this->enter_admin(); // Premise: Vietnamese is active for this user in the admin.
+
+		// The same staff member on the front end.
+		set_current_screen( 'front' );
+		$this->reload_translations();
+		$this->assertSame( 'en_US', determine_locale() );
+		$this->assertSame( 'Shipping', __( 'Shipping', 'woocommerce' ), 'staff see WooCommerce in English on the front end' );
+		$this->assertDoesNotMatchRegularExpression( self::VIETNAMESE, $this->storefront_text(), 'logged-in staff, front end' );
+
+		// A logged-out visitor.
+		wp_set_current_user( 0 );
+		$this->reload_translations();
+		$this->assertSame( 'en_US', determine_locale() );
+		$this->assertDoesNotMatchRegularExpression( self::VIETNAMESE, $this->storefront_text(), 'logged-out visitor' );
 	}
 
 	/**

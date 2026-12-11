@@ -60,6 +60,9 @@ jobs:
       - name: PHPStan
         run: composer phpstan
 
+      - name: Translations are current (cigarholic-core .pot, .mo, JSON; no overlap with the theme)
+        run: scripts/i18n.sh --check
+
       - name: Composer audit
         run: composer audit --no-interaction
 

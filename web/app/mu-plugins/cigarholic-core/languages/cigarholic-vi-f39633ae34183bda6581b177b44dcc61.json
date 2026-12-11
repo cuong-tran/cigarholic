@@ -10,7 +10,7 @@
                 "plural-forms": "nplurals=1; plural=0;"
             },
             "Order next steps: on the order-received page this card follows the order (ship time from WooCommerce > Settings > Shipping, backorders, account link, order number, seasoning tip for humidors). Unpaid orders show nothing.": [
-                "Các bước tiếp theo của đơn hàng: trên trang xác nhận đơn hàng, thẻ này theo nội dung đơn (thời gian gửi hàng từ WooCommerce > Cài đặt > Vận chuyển, đặt trước, liên kết tài khoản, mã đơn hàng, mẹo ủ humidor). Đơn chưa thanh toán không hiển thị gì."
+                "Các bước tiếp theo của đơn hàng: trên trang xác nhận đơn hàng, thẻ này theo nội dung đơn (thời gian gửi hàng từ WooCommerce > Cài đặt > Vận chuyển, chờ hàng, liên kết tài khoản, mã đơn hàng, mẹo dưỡng ẩm (seasoning) humidor). Đơn chưa thanh toán không hiển thị gì."
             ]
         }
     },

@@ -469,7 +469,7 @@ final class DataModel implements Feature {
 	 */
 	public function add_product_data_tab( array $tabs ): array {
 		$tabs['cigarholic_specs'] = array(
-			'label'    => __( 'Specifications', 'cigarholic' ),
+			'label'    => _x( 'Specifications', 'product data tab', 'cigarholic' ),
 			'target'   => 'cigarholic_specs_data',
 			'class'    => array(),
 			'priority' => 25,

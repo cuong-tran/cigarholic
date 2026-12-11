@@ -16,9 +16,7 @@ async function setProfileLanguage( page, locale ) {
 test.describe( 'admin language', () => {
 	test.afterEach( async ( { page } ) => {
 		// Never leave the shared development admin in Vietnamese for the other specs.
-		if ( page.url().includes( '/wp-admin/' ) ) {
-			await setProfileLanguage( page, 'site-default' ).catch( () => {} );
-		}
+		await setProfileLanguage( page, 'site-default' ).catch( () => {} );
 	} );
 
 	test( 'an admin switches the profile language to Tiếng Việt and back', async ( { page } ) => {
@@ -47,8 +45,39 @@ test.describe( 'admin language', () => {
 		await expect( page.locator( '#adminmenu' ) ).not.toContainText( 'Đơn hàng' );
 	} );
 
-	test( 'a logged-out visitor gets English pages whatever the staff chose', async ( { request } ) => {
-		for ( const path of [ '/', '/cart/', '/checkout/', '/my-account/', '/shop/' ] ) {
+	test( 'the storefront stays English for a Vietnamese staff member and for a logged-out visitor', async ( { page, request } ) => {
+		await login( page );
+		const nonce = ( await ( await page.request.get( '/wp/wp-admin/admin-ajax.php?action=rest-nonce' ) ).text() ).trim();
+		const headers = { 'X-WP-Nonce': nonce };
+		const products = await ( await page.request.get( '/wp-json/wc/v3/products?per_page=1&type=simple&status=publish', { headers } ) ).json();
+		test.skip( ! Array.isArray( products ) || products.length === 0, 'no products in the catalog yet' );
+		const address = { first_name: 'Test', last_name: 'Buyer', address_1: '100 Congress Ave', city: 'Austin', state: 'TX', postcode: '78701', country: 'US' };
+		const created = await page.request.post( '/wp-json/wc/v3/orders', {
+			headers,
+			data: { status: 'processing', billing: { ...address, email: 'language-test@example.test', phone: '5125550100' }, shipping: address, line_items: [ { product_id: products[ 0 ].id, quantity: 1 } ] },
+		} );
+		expect( created.status() ).toBe( 201 );
+		const order = await created.json();
+		const orderReceived = `/checkout/order-received/${ order.id }/?key=${ order.order_key }`;
+
+		// Premise: this staff member's admin is Vietnamese.
+		await setProfileLanguage( page, 'vi' );
+		await page.goto( '/wp/wp-admin/' );
+		await expect( page.locator( '#adminmenu' ) ).toContainText( 'Đơn hàng' );
+
+		// The same staff member, signed in, on the store front and on the order-received page.
+		for ( const path of [ '/', '/shop/', '/cart/', orderReceived ] ) {
+			await page.goto( path );
+			await expect( page.locator( 'html' ), path ).toHaveAttribute( 'lang', 'en-US' );
+			const text = await page.locator( 'main' ).innerText(); // the admin bar is outside <main>
+			expect( text, `${ path } as Vietnamese staff has no Vietnamese` ).not.toMatch( VIETNAMESE );
+		}
+		await expect( page.locator( 'main' ) ).toContainText( 'What happens next' );
+
+		// Back to the account's default, then a logged-out visitor.
+		await setProfileLanguage( page, 'site-default' );
+		// The `request` fixture is a fresh context with the configured baseURL and no cookies.
+		for ( const path of [ '/', '/cart/', '/checkout/', '/my-account/', '/shop/', orderReceived ] ) {
 			const response = await request.get( path );
 			expect( response.status(), path ).toBeLessThan( 400 );
 			const html = await response.text();

@@ -13,7 +13,7 @@
                 "Thời gian gửi hàng"
             ],
             "Shows the ship-time promise set under WooCommerce > Settings > Shipping. Nothing renders for a product on backorder or out of stock.": [
-                "Hiển thị cam kết thời gian gửi hàng đặt trong WooCommerce > Cài đặt > Vận chuyển. Không hiển thị gì với sản phẩm đang đặt trước hoặc hết hàng."
+                "Hiển thị cam kết thời gian gửi hàng đặt trong WooCommerce > Cài đặt > Vận chuyển. Không hiển thị gì với sản phẩm đang chờ hàng hoặc hết hàng."
             ]
         }
     },

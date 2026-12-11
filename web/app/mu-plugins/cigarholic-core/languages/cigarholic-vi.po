@@ -61,7 +61,7 @@ msgstr "Bảng thông số kỹ thuật"
 
 #: blocks/block.json
 msgid "The \"What happens next\" card for the order-received page, written from the order: ship time, backorders, tracking email, account link, support contact with the order number, and the seasoning tip for humidors. Renders nothing for an unpaid order."
-msgstr "Thẻ \"Điều gì xảy ra tiếp theo\" cho trang xác nhận đơn hàng, được viết theo đơn hàng: thời gian gửi hàng, đặt trước khi hết hàng, email theo dõi vận đơn, liên kết tài khoản, liên hệ hỗ trợ kèm mã đơn hàng và mẹo ủ (season) humidor. Không hiển thị gì với đơn chưa thanh toán."
+msgstr "Thẻ \"What happens next\" cho trang xác nhận đơn hàng, được viết theo đơn hàng: thời gian gửi hàng, đơn chờ hàng, email theo dõi vận đơn, liên kết tài khoản, liên hệ hỗ trợ kèm mã đơn hàng và mẹo dưỡng ẩm (seasoning) humidor. Không hiển thị gì với đơn chưa thanh toán."
 
 #: blocks/block.json
 msgid "The current product's specifications from the catalog data model: capacity, cigar fit, exterior and interior dimensions, weight and every visible attribute, in inches and centimetres, pounds and kilograms. Renders nothing when the product has no data."
@@ -73,7 +73,7 @@ msgstr "Thông báo toàn website do quản lý chỉnh trong WooCommerce > Than
 
 #: blocks/block.json
 msgid "The store's ship-time promise from WooCommerce > Settings > Shipping. On a product: \"Ships in 1–2 business days from our US warehouse in Houston, Texas.\", nothing while the product is on backorder or out of stock. Elsewhere: the same promise for in-stock items."
-msgstr "Cam kết thời gian gửi hàng của cửa hàng, lấy từ WooCommerce > Cài đặt > Vận chuyển. Trên trang sản phẩm: \"Ships in 1–2 business days from our US warehouse in Houston, Texas.\"; không hiển thị gì khi sản phẩm đang đặt trước hoặc hết hàng. Ở nơi khác: cùng cam kết đó cho sản phẩm còn hàng."
+msgstr "Cam kết thời gian gửi hàng của cửa hàng, lấy từ WooCommerce > Cài đặt > Vận chuyển. Trên trang sản phẩm: \"Ships in 1–2 business days from our US warehouse in Houston, Texas.\"; không hiển thị gì khi sản phẩm đang chờ hàng hoặc hết hàng. Ở nơi khác: cùng cam kết đó cho sản phẩm còn hàng."
 
 #: blocks/block.json
 msgid "announcement"
@@ -209,7 +209,7 @@ msgstr ""
 
 #: blocks/order-next-steps/editor.js:19
 msgid "Order next steps: on the order-received page this card follows the order (ship time from WooCommerce > Settings > Shipping, backorders, account link, order number, seasoning tip for humidors). Unpaid orders show nothing."
-msgstr "Các bước tiếp theo của đơn hàng: trên trang xác nhận đơn hàng, thẻ này theo nội dung đơn (thời gian gửi hàng từ WooCommerce > Cài đặt > Vận chuyển, đặt trước, liên kết tài khoản, mã đơn hàng, mẹo ủ humidor). Đơn chưa thanh toán không hiển thị gì."
+msgstr "Các bước tiếp theo của đơn hàng: trên trang xác nhận đơn hàng, thẻ này theo nội dung đơn (thời gian gửi hàng từ WooCommerce > Cài đặt > Vận chuyển, chờ hàng, liên kết tài khoản, mã đơn hàng, mẹo dưỡng ẩm (seasoning) humidor). Đơn chưa thanh toán không hiển thị gì."
 
 #: blocks/order-next-steps/render.php:26 src/Email/NextSteps.php:89
 msgid "What happens next"
@@ -217,7 +217,7 @@ msgstr ""
 
 #: blocks/ship-time/editor.js:19
 msgid "Shows the ship-time promise set under WooCommerce > Settings > Shipping. Nothing renders for a product on backorder or out of stock."
-msgstr "Hiển thị cam kết thời gian gửi hàng đặt trong WooCommerce > Cài đặt > Vận chuyển. Không hiển thị gì với sản phẩm đang đặt trước hoặc hết hàng."
+msgstr "Hiển thị cam kết thời gian gửi hàng đặt trong WooCommerce > Cài đặt > Vận chuyển. Không hiển thị gì với sản phẩm đang chờ hàng hoặc hết hàng."
 
 #: blocks/signup-form/editor.js:24
 msgid "Signup form"
@@ -364,6 +364,7 @@ msgid "Gift occasions used for merchandising (Father's Day, Groomsmen, Corporate
 msgstr "Các dịp tặng quà dùng để sắp xếp và trưng bày sản phẩm (Ngày của Cha, quà tặng phù rể, quà doanh nghiệp, ...)."
 
 #: src/Catalog/DataModel.php:472
+msgctxt "product data tab"
 msgid "Specifications"
 msgstr "Thông số kỹ thuật"
 
@@ -417,7 +418,7 @@ msgstr "Loài gỗ (nội bộ)"
 
 #: src/Catalog/DataModel.php:513
 msgid "One line per wood including lining and veneer: \"Part: Genus species, Country\", for example \"Exterior: Juglans nigra, United States\". Lacey Act declaration data; never shown to customers."
-msgstr "Mỗi loại gỗ một dòng, gồm cả lớp lót và lớp veneer: \"Bộ phận: Chi loài, Quốc gia\", ví dụ \"Exterior: Juglans nigra, United States\". Đây là dữ liệu khai báo theo Lacey Act; không bao giờ hiển thị cho khách hàng."
+msgstr "Mỗi loại gỗ một dòng, gồm cả lớp lót và lớp veneer: \"Bộ phận: Chi và loài (tên khoa học), Quốc gia\", ví dụ \"Exterior: Juglans nigra, United States\". Đây là dữ liệu khai báo theo Lacey Act; không bao giờ hiển thị cho khách hàng."
 
 #: src/Catalog/DataModel.php:516
 msgid "Country of harvest (private)"
@@ -718,7 +719,7 @@ msgstr "Đã lưu cài đặt biểu mẫu liên hệ."
 
 #: src/Contact/ContactForm.php:344
 msgid "Messages from the contact form are emailed to this address with the visitor as Reply-To. Nothing is stored on the site."
-msgstr "Tin nhắn từ biểu mẫu liên hệ được gửi email đến địa chỉ này, với người gửi là Reply-To. Không có gì được lưu trên website."
+msgstr "Tin nhắn từ biểu mẫu liên hệ được gửi email đến địa chỉ này, với địa chỉ trả lời (Reply-To) là email của người gửi. Không có gì được lưu trên website."
 
 #: src/Contact/ContactForm.php:350
 msgid "Recipient"
@@ -752,7 +753,7 @@ msgstr "Thiết lập xác thực hai yếu tố ngay"
 
 #: src/Security/TwoFactorRequired.php:262
 msgid "Your store access is paused until you set up two-factor authentication below: at \"Authenticator App\", scan the QR code with your phone and enter the six digits, then generate recovery codes and keep them safe."
-msgstr "Quyền truy cập cửa hàng của bạn đang tạm dừng cho đến khi bạn thiết lập xác thực hai yếu tố bên dưới: tại mục \"Authenticator App\", quét mã QR bằng điện thoại và nhập sáu chữ số, sau đó tạo mã khôi phục và cất giữ cẩn thận."
+msgstr "Quyền truy cập cửa hàng của bạn đang bị tạm khóa cho đến khi bạn thiết lập xác thực hai yếu tố bên dưới: tại mục \"Authenticator App\", quét mã QR bằng điện thoại và nhập sáu chữ số, sau đó tạo mã khôi phục và cất giữ cẩn thận."
 
 #. translators: %d: number of business days
 #: src/Shipping/ShipTime.php:102
@@ -793,7 +794,7 @@ msgstr ""
 
 #: src/Shipping/ShipTime.php:203
 msgid "Business days from the order to the hand-off to the carrier, for items in stock. Shown on product pages, under each item in the cart, the checkout and the mini cart, and on the order-received page. Keep it true: before orders will leave later (holidays, stock, a delay), change it here first, and tell customers whose orders are already late (Mail Order Rule; see the manager guide)."
-msgstr "Số ngày làm việc từ lúc đặt hàng đến lúc giao cho hãng vận chuyển, với sản phẩm còn hàng. Được hiển thị trên trang sản phẩm, dưới từng sản phẩm trong giỏ hàng, trang thanh toán và giỏ hàng nhỏ, cũng như trên trang xác nhận đơn hàng. Hãy giữ cho con số này đúng sự thật: trước khi đơn hàng sẽ đi muộn hơn (ngày lễ, hết hàng, chậm trễ), hãy đổi con số ở đây trước, và báo cho những khách có đơn đã bị trễ (Mail Order Rule; xem hướng dẫn quản lý)."
+msgstr "Số ngày làm việc từ lúc đặt hàng đến lúc giao cho hãng vận chuyển, với sản phẩm còn hàng. Được hiển thị trên trang sản phẩm, dưới từng sản phẩm trong giỏ hàng, trang thanh toán và giỏ hàng mini, cũng như trên trang xác nhận đơn hàng. Hãy giữ cho con số này đúng sự thật. Nếu đơn hàng sắp phải gửi muộn hơn (ngày lễ, hết hàng, sự cố), hãy sửa số ở đây trước, rồi báo cho khách có đơn đã bị trễ (Mail Order Rule; xem hướng dẫn quản lý)."
 
 #: src/Shipping/ShipTime.php:207
 msgid "Ships in at least"
@@ -805,7 +806,7 @@ msgstr "ngày làm việc"
 
 #: src/Shipping/ShipTime.php:220
 msgid "Ships in at most"
-msgstr "Gửi hàng muộn nhất sau"
+msgstr "Gửi hàng chậm nhất trong vòng"
 
 #: src/Shipping/ShipTime.php:225
 msgid "business days (the same number as above shows a single day count)"
@@ -876,7 +877,7 @@ msgstr ""
 
 #: src/Signups/Signups.php:267 src/Signups/Signups.php:268
 msgid "Signups"
-msgstr "Đăng ký nhận tin"
+msgstr "Đăng ký email"
 
 #: src/Signups/Signups.php:282
 msgid "You do not have permission to view signups."
@@ -884,7 +885,7 @@ msgstr "Bạn không có quyền xem danh sách đăng ký."
 
 #: src/Signups/Signups.php:289
 msgid "Email signups"
-msgstr "Đăng ký nhận email"
+msgstr "Danh sách đăng ký email"
 
 #. translators: %s: number of signups
 #: src/Signups/Signups.php:294
