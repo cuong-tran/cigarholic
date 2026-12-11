@@ -187,7 +187,7 @@ final class AdminVietnameseTest extends WP_UnitTestCase {
 			if ( 'php' !== $file->getExtension() ) {
 				continue;
 			}
-			preg_match_all( "/\b(?:__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*'((?:[^'\\\\]|\\\\.)*)'\s*,\s*'cigarholic'/", (string) file_get_contents( $file->getPathname() ), $m );
+			preg_match_all( "/\b(?:__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*'((?:[^'\\\\]|\\\\.)*)'\s*,\s*'cigarholic'/", (string) file_get_contents( $file->getPathname() ), $m ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads a local theme file, not a URL.
 			foreach ( $m[1] as $msgid ) {
 				$theme[] = stripcslashes( $msgid );
 			}
