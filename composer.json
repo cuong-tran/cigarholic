@@ -70,7 +70,7 @@
   "require": {
     "php": ">=8.3",
     "composer/installers": "^2.4",
-    "koodimonni-language/core-vi": "7.1.4",
+    "koodimonni-language/core-vi": "7.1.5",
     "koodimonni-plugin-language/fluent-smtp-vi": "2.4.5",
     "koodimonni-plugin-language/two-factor-vi": "0.17.0",
     "koodimonni-plugin-language/webp-uploads-vi": "2.7.1",

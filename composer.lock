@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e5e7589ff8b828a1cac8dff8a339c050",
+    "content-hash": "acafd093b1a1a1128b1c1fa4cce84ac5",
     "packages": [
         {
             "name": "composer/installers",
@@ -145,8 +145,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T08:57:49+00:00",
-            "published-time": "2026-12-14T08:58:49+00:00"
+            "time": "2026-12-14T08:57:49+00:00"
         },
         {
             "name": "graham-campbell/result-type",
@@ -212,10 +211,10 @@
         },
         {
             "name": "koodimonni-language/core-vi",
-            "version": "7.1.4",
+            "version": "7.1.5",
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/translation/core/7.1.4/vi.zip"
+                "url": "https://downloads.wordpress.org/translation/core/7.1.5/vi.zip"
             },
             "require": {
                 "koodimonni/composer-dropin-installer": ">=0.2.3"
@@ -349,8 +348,7 @@
                 "issues": "https://github.com/Koodimonni/Composer-Dropin-Installer/issues",
                 "source": "https://github.com/Koodimonni/Composer-Dropin-Installer/tree/1.4"
             },
-            "time": "2022-02-02T11:42:57+00:00",
-            "published-time": "2022-02-10T19:25:48+00:00"
+            "time": "2022-02-02T11:42:57+00:00"
         },
         {
             "name": "oscarotero/env",
@@ -1043,8 +1041,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T00:53:11+00:00",
-            "published-time": "2026-11-23T00:53:39+00:00"
+            "time": "2026-11-23T00:53:11+00:00"
         },
         {
             "name": "wpackagist-plugin/complianz-gdpr",
@@ -2237,5 +2234,5 @@
     "platform-overrides": {
         "php": "8.3.6"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
