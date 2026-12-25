@@ -70,7 +70,7 @@
   "require": {
     "php": ">=8.3",
     "composer/installers": "^2.4",
-    "koodimonni-language/core-vi": "7.1.4",
+    "koodimonni-language/core-vi": "7.1.5",
     "koodimonni-plugin-language/fluent-smtp-vi": "2.4.5",
     "koodimonni-plugin-language/two-factor-vi": "0.17.0",
     "koodimonni-plugin-language/webp-uploads-vi": "2.7.1",
@@ -78,7 +78,7 @@
     "koodimonni-plugin-language/wp-seopress-vi": "10.4",
     "koodimonni/composer-dropin-installer": "1.4",
     "oscarotero/env": "^2.1",
-    "roots/wordpress": "7.1.4",
+    "roots/wordpress": "7.1.5",
     "roots/wp-config": "1.0.0",
     "vlucas/phpdotenv": "^5.8",
     "wpackagist-plugin/complianz-gdpr": "7.5.7",

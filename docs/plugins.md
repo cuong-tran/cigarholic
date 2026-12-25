@@ -47,7 +47,7 @@ Language packs are Composer packages (`koodimonni-language/core-vi`, `koodimonni
 
 | Plugin | Vietnamese pack | Notes |
 |---|---|---|
-| WordPress core 7.1.4 | yes, complete | `koodimonni-language/core-vi` |
+| WordPress core 7.1.5 | yes, complete | `koodimonni-language/core-vi` |
 | WooCommerce 11.2.2 | yes, complete (one string untranslated) | |
 | SEOPress 10.4 | yes | |
 | FluentSMTP 2.4.5 | yes | |
