@@ -127,6 +127,25 @@ Site-wide SEOPress settings (**SEO → Titles & Metas**, **XML - HTML Sitemap** 
 
 While the store is in coming soon, visitors and search engines see only the launch page, so none of this shows in Google before launch.
 
+## Using WP admin in Vietnamese
+
+WP admin (the screens you manage the store in) can be shown in Vietnamese. It is a setting of your own account: it changes nothing for anyone else, and it never changes what customers see. The shop, the checkout and every email to a customer stay in English.
+
+1. Open **Users → Profile** (in English; **Tài khoản → Hồ sơ** once it is Vietnamese).
+2. At **Language** (**Ngôn ngữ**), choose **Tiếng Việt** and click **Update Profile** (**Cập nhật hồ sơ**). The page reloads in Vietnamese.
+3. To go back, choose **Site Default** (**Trang web mặc định**) or **English (United States)** in the same place and save.
+
+What to expect:
+
+- WordPress, WooCommerce, the product "Specifications" tab, the settings of the announcement bar, ship time and the contact form, and the email signups list are in Vietnamese. FluentSMTP, SEOPress and Two Factor are mostly in Vietnamese; Two Factor only in part.
+- Some plugin screens stay in English because those plugins have no Vietnamese translation: Complianz (cookie notice), Redis Object Cache, Stripe, PayPal, Stripe Tax and Google Analytics for WooCommerce.
+- Product terms such as SKU, humidor, Prop 65 and HTS stay as they are.
+- The "New order" email that WooCommerce sends to the store (not to the customer) is written in your language when you are the one who changes an order's status in WP admin, and in English when a customer places the order.
+- Text you type (product names, descriptions, pages, order notes you write) stays exactly as you typed it, in either language.
+- Texts that WordPress or WooCommerce fill in while your screen is Vietnamese are saved in Vietnamese, and customers will see them. Examples: a new Free shipping method titled "Miễn phí vận chuyển", inserted patterns and blocks, pages created by WooCommerce tools. Switch your profile to English before you create shipping methods or pages, insert patterns or edit templates, and afterwards check that every customer-visible title is in English.
+
+If a word in Vietnamese is unclear or wrong, tell the owner which screen it is on; the store's own texts are in `web/app/mu-plugins/cigarholic-core/languages/` and can be corrected in one place.
+
 ## Coming next in this guide
 
 Add or edit a product, change a price, run a sale, process an order, refund, edit pages.

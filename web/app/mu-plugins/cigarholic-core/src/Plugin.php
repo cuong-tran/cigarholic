@@ -146,7 +146,13 @@ final class Plugin {
 	}
 
 	/**
-	 * Loads translations from cigarholic-core/languages.
+	 * Registers cigarholic-core/languages as the place of the `cigarholic` text domain (ORD-17).
+	 *
+	 * A mu-plugin has no entry under WP_LANG_DIR/plugins, so the path is registered explicitly. WordPress then
+	 * loads cigarholic-<locale>.mo, and the JSON files of the block editor scripts, just in time for the locale it
+	 * determines at that moment: the site locale on the storefront (en_US, so no file), the user's own language
+	 * in WP admin. This runs on `init` priority 0, after the theme registered its own languages directory for
+	 * the same domain (after_setup_theme), so this one wins.
 	 *
 	 * @return void
 	 */

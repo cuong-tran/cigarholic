@@ -40,3 +40,25 @@ Versions are pinned in `composer.lock`; `docs/versions.md` has the tested dates.
 | Action Scheduler (standalone) | Bundled with WooCommerce; used by `cigarholic-core` |
 | Contact form plugins | Contact form with Turnstile is written in `cigarholic-core` (CNT-03) |
 | Page builders | Out of scope (docs/FEATURES.md section 4.19) |
+
+## Vietnamese in WP admin (ORD-17, DEC-42)
+
+Language packs are Composer packages (`koodimonni-language/core-vi`, `koodimonni-plugin-language/<slug>-vi`), not plugins: they add no active plugin and nothing runs at request time beyond WordPress loading `web/app/languages/`. Each staff member picks Tiếng Việt in their profile; the site language stays `en_US`.
+
+| Plugin | Vietnamese pack | Notes |
+|---|---|---|
+| WordPress core 7.1.4 | yes, complete | `koodimonni-language/core-vi` |
+| WooCommerce 11.2.2 | yes, complete (one string untranslated) | |
+| SEOPress 10.4 | yes | |
+| FluentSMTP 2.4.5 | yes | |
+| Modern Image Formats 2.7.1 | yes | |
+| Two Factor 0.17.0 | **partial**: 21 strings, last updated 2022 | Most of its screens stay English |
+| Redis Object Cache 3.0.0 | **none** on translate.wordpress.org | English |
+| Complianz 7.5.7 | **none** | English |
+| WooCommerce Stripe Gateway 11.1.1 | **none** | English |
+| WooCommerce PayPal Payments 4.2.0 | **none** | English |
+| Stripe Tax for WooCommerce 2.2.0 | **none** | English |
+| Google Analytics for WooCommerce 2.4.4 | **none** | English |
+
+Checked 2026-12-11 against `api.wordpress.org/translations/plugins/1.0/` for each installed version. When a plugin is bumped in `composer.json`, bump its pack in the same PR (`scripts/i18n.sh` is only for `cigarholic-core`).
+

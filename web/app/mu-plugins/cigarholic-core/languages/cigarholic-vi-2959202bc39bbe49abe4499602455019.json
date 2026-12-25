@@ -1,0 +1,30 @@
+{
+    "translation-revision-date": "1970-01-01 00:00:00+0000",
+    "generator": "cigarholic scripts/i18n-json.php",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "vi",
+                "plural-forms": "nplurals=1; plural=0;"
+            },
+            "Heading": [
+                "Tiêu đề"
+            ],
+            "Button label": [
+                "Nhãn nút"
+            ],
+            "Signup form": [
+                "Biểu mẫu đăng ký"
+            ],
+            "Source (reporting key)": [
+                "Nguồn (khóa báo cáo)"
+            ],
+            "Lowercase letters, digits and hyphens, for example coming-soon or footer.": [
+                "Chữ thường, chữ số và dấu gạch ngang, ví dụ coming-soon hoặc footer."
+            ]
+        }
+    },
+    "source": "blocks/signup-form/editor.js"
+}

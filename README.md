@@ -48,7 +48,7 @@ runs what CI runs: lint, coding standard and static analysis; PHPUnit inside the
 | [`docs/HANDOVER.md`](docs/HANDOVER.md) | How to start and end a session, how to check production, what trips people up |
 | [`docs/PLAN.md`](docs/PLAN.md) | The next work packages, in order, with what "done" means |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Milestones, dates and what each depends on |
-| [`docs/FEATURES.md`](docs/FEATURES.md) | The scope of record: 219 features with stable IDs and priorities |
+| [`docs/FEATURES.md`](docs/FEATURES.md) | The scope of record: 220 features with stable IDs and priorities |
 | [`docs/OWNER-ACTIONS.md`](docs/OWNER-ACTIONS.md) | What the project needs from the owner |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the store works and is put together; the review findings |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/adr/`](docs/adr/) | Every decision and its reason |

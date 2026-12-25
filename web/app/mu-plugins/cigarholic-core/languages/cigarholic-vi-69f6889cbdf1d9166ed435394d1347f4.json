@@ -1,0 +1,21 @@
+{
+    "translation-revision-date": "1970-01-01 00:00:00+0000",
+    "generator": "cigarholic scripts/i18n-json.php",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "vi",
+                "plural-forms": "nplurals=1; plural=0;"
+            },
+            "Specification table": [
+                "Bảng thông số kỹ thuật"
+            ],
+            "On the product page this block lists the product’s specifications (capacity, cigar fit, exterior and interior dimensions, weight and attributes) in inches and centimetres, pounds and kilograms. It renders nothing for a product without data.": [
+                "Trên trang sản phẩm, khối này liệt kê thông số của sản phẩm (sức chứa, cỡ xì gà đặt vừa, kích thước bên ngoài và bên trong, trọng lượng và thuộc tính) theo inch và centimet, pound và kilôgam. Không hiển thị gì với sản phẩm chưa có dữ liệu."
+            ]
+        }
+    },
+    "source": "blocks/spec-table/editor.js"
+}
