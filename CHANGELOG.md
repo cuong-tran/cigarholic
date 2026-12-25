@@ -6,7 +6,7 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [0.5.0] - 2026-12-25
 
-Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The code to tag is `1b6c5f6` (on staging, release 28; every later commit on `main` changes documents only). Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
+Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The code to tag is `1b6c5f6` (on staging, release 28; the commits on `main` after it, up to this release preparation, change documents only). Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
 
 **The deploy** runs provisioning itself; no manual step before it. From the staging runs, expect step 50 to switch Order Fulfillments on and step 70 to enable its three shipping emails. No database update is expected from the WooCommerce version (unchanged, 11.2.2).
 
@@ -20,7 +20,7 @@ Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese a
 
 **Not tested or incomplete:**
 
-- The staging smoke test behind the login (home, product, cart, checkout, WP admin) has not been run: it needs the staging credentials, which only the owner holds. Outside and server checks passed.
+- The staging smoke test behind the login (home, product, cart, checkout, WP admin) has not been run: it needs the staging credentials, which the agent sessions do not have. Outside and server checks passed.
 - Nobody has checked the Vietnamese screens on staging.
 - Customers receive the shipping email only once transactional mail works (owner item B1).
 
@@ -46,7 +46,7 @@ Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese a
 ### Added
 
 - ORD-17: **WP admin in Vietnamese, per user** (owner request). Each staff member can pick Tiếng Việt under Users → Profile → Language; the site language stays English, so the storefront, checkout, structured data and every customer email are unchanged (DEC-42).
-  - **Language packs are pinned Composer dependencies**, not downloaded at deploy time: WordPress core 7.1.4, WooCommerce 11.2.2, FluentSMTP 2.4.5, SEOPress 10.4, Two Factor 0.17.0 (a partial pack) and Modern Image Formats 2.7.1, installed into `web/app/languages` (gitignored) by `koodimonni/composer-dropin-installer`. Redis Object Cache, Complianz, WooCommerce Stripe Gateway, WooCommerce PayPal Payments, Stripe Tax and Google Analytics for WooCommerce have no Vietnamese pack and stay English in the admin (`docs/plugins.md`).
+  - **Language packs are pinned Composer dependencies**, not downloaded at deploy time: WordPress core 7.1.5 (7.1.4 until FND-13), WooCommerce 11.2.2, FluentSMTP 2.4.5, SEOPress 10.4, Two Factor 0.17.0 (a partial pack) and Modern Image Formats 2.7.1, installed into `web/app/languages` (gitignored) by `koodimonni/composer-dropin-installer`. Redis Object Cache, Complianz, WooCommerce Stripe Gateway, WooCommerce PayPal Payments, Stripe Tax and Google Analytics for WooCommerce have no Vietnamese pack and stay English in the admin (`docs/plugins.md`).
   - **`cigarholic-core` admin strings in Vietnamese** (`languages/cigarholic.pot`, `cigarholic-vi.po`, `.mo` and the JSON files of the block editor scripts; `scripts/i18n.sh` rebuilds them): product data tab, compliance fields, Occasions, settings screens, notices and the block editor labels. Customer-facing strings are deliberately not translated.
   - Provisioning step `02-admin-language` reports whether the pack is installed; it changes nothing and never sets a user's language.
   - Tests: PHPUnit `AdminVietnameseTest` (10 tests, each asserting its premise; includes a check that no theme string is translated: core, WooCommerce and `cigarholic-core` strings resolve in Vietnamese for a Vietnamese user; the customer's processing and shipping emails and the storefront blocks stay English; provisioning leaves languages alone and is idempotent); Playwright `admin-language.spec.js` (switch to Tiếng Việt and back; anonymous pages are English).
