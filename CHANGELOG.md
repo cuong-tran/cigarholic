@@ -4,9 +4,29 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The code to tag is `1b6c5f6` (on staging, release 28; every later commit on `main` changes documents only). Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
+
+**The deploy** runs provisioning itself; no manual step before it. From the staging runs, expect step 50 to switch Order Fulfillments on and step 70 to enable its three shipping emails. No database update is expected from the WooCommerce version (unchanged, 11.2.2).
+
+**Checked before the tag** (`docs/CHECKLIST.md` section 2; details in `docs/history/`):
+
+- CI green on `1b6c5f6`, including both runtime jobs (run 51784037475); `composer audit` clean.
+- `1b6c5f6` is on staging (run 51784037500). A provisioning dry run there would apply 0 changes (run 51799746127).
+- HPOS: on staging, `wp wc hpos compatibility-info` lists 5 compatible plugins, 0 incompatible, 0 uncertain (run 51799797750).
+- No stray generated file, vendor directory or upload in the file names changed since `v0.4.0`.
+- No `x.0` release of WordPress (7.1.5) or WooCommerce (11.2.2) in `composer.lock`.
+
+**Not tested or incomplete:**
+
+- The staging smoke test behind the login (home, product, cart, checkout, WP admin) has not been run: it needs the staging credentials, which only the owner holds. Outside and server checks passed.
+- Nobody has checked the Vietnamese screens on staging.
+- Customers receive the shipping email only once transactional mail works (owner item B1).
+
 ### Security
 
-- FND-13: **WordPress 7.1.4 → 7.1.5**, a [security release](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) (2026-11-18). The Vietnamese core pack moves to 7.1.5 with it. Replaces Dependabot #82. Production keeps 7.1.4 until the owner approves a tag.
+- FND-13: **WordPress 7.1.4 → 7.1.5**, a [security release](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) (2026-11-18). The Vietnamese core pack moves to 7.1.5 with it. Replaces Dependabot #82. Production gets it with this release.
 - FND-13: **`composer audit` is clean again.** `composer/installers` 2.3.0 → 2.4.0 (GHSA-cq4x-wmwc-7frq, high: a package could install itself outside its intended directory) and `vlucas/phpdotenv` 5.8.0 → 5.8.1 (GHSA-v37r-475v-c294 and GHSA-3jfq-76j9-qmgg, low: CPU use). Only these two packages moved in `composer.lock`; install paths for plugins, the mu-plugin and `web/app/languages` were compared before and after in a clean `composer install --no-dev` and are identical. Replaces Dependabot #84 and #92.
 
 ### Documentation
