@@ -2,6 +2,13 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Tests executed for the WordPress 7.1.5 security update (2026-12-25, FND-13, local Mac without Docker)
+
+- **Executed and passed:** `composer check` (validate, lint, PHPCS, PHPStan) and `npm run lint` on PHP 8.6; `composer audit` (no advisories); `scripts/i18n.sh --check`; `composer install` from the new lock file puts core 7.1.5 in `web/wp` and the Vietnamese core pack in `web/app/languages`. Releases checked against wordpress.org (`version-check`, `stable-check`, the 7.1.5 announcement): 7.1.5 is the newest 7.1.x.
+- **Executed and failed:** `make up` (Docker is not installed on this Mac).
+- **Could not run here:** `make test` and `make e2e`, including `AdminVietnameseTest` and `admin-language.spec.js`; the CI runtime job on the pull request runs both suites. Staging and production.
+- **Not implemented:** nothing.
+
 ## Tests executed in the ORD-17 session (2026-12-11: WP admin in Vietnamese, local Mac without Docker)
 
 Host: macOS, PHP 8.6.0 (the project targets 8.3 to 8.5; WooCommerce 11.2.2 raises `is_a()` deprecations on 8.6, hidden by a local mu-plugin that is gitignored), MariaDB 13.1 installed with Homebrew and run from a scratch directory, PHP's built-in server with four workers, WP-CLI 3.0.1, Playwright Chromium 153. There is no Docker on this Mac, so `make up`, `make test` and `make e2e` were not used; the same suites were run against that stack.

@@ -26,6 +26,7 @@ Found by the review of 2026-11-13 (`docs/ARCHITECTURE.md` section 7). None has c
 4. **Scheduled jobs are not driven by anything** but chance page views (WP-03).
 5. **Mail cannot be delivered**, and supplying the Postmark token alone will not change that (WP-06, B1). A contact message would be lost; the contact page is still a draft, but its REST route is live.
 6. **The public signup and contact routes can be flooded**: the rate limit trusts a header the client sets, and Turnstile is not configured (WP-05, B6).
+7. **Production runs WordPress 7.1.4, which lacks the [7.1.5 security fixes](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/)** (2026-11-18; one is an unauthenticated privilege escalation that could lead to remote code execution). The update is on `main` once its pull request merges, staging gets it then, and production only with a tag the owner approves.
 
 ## Tests, latest totals
 
