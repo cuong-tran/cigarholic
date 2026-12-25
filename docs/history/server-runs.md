@@ -4,7 +4,7 @@ Every workflow run that touched the VPS, in order, with its result. Moved here f
 
 ## Runs since Phase 1 (from 2026-10-31)
 
-All runs of `infra-provision.yml` on the Hostinger VPS (`srv2109040`, Ubuntu 26.04.1, 4 vCPU class, 15 GB RAM, 193 GB disk), as root over the pinned host key:
+All runs of `infra-provision.yml` on the VPS (Hostinger, Ubuntu 26.04.1, 4 vCPU class, 15 GB RAM, 193 GB disk), as root over the pinned host key:
 
 | Run | Action | Result |
 |---|---|---|

@@ -17,6 +17,7 @@ Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese a
 - HPOS: on staging, `wp wc hpos compatibility-info` lists 5 compatible plugins, 0 incompatible, 0 uncertain (run 51799797750).
 - No stray generated file, vendor directory or upload in the file names changed since `v0.4.0`.
 - No `x.0` release of WordPress (7.1.5) or WooCommerce (11.2.2) in `composer.lock`.
+- Independent security review of `v0.4.0..046e736` (2026-12-25, read-only): no credentials found in the added lines or commit patches, and no finding in the custom code that blocks the tag. Method and limits in `docs/history/test-log.md`.
 
 **Not tested or incomplete:**
 
