@@ -6,6 +6,8 @@ What runs where, and when it was last tested together. Same PHP minor on CI, sta
 |---|---|---|---|---|
 | WordPress | 7.1.4 | `composer.lock` (`roots/wordpress`) | 2026-10-30 (install) | 7.2 is in beta; wait for 7.2.1 |
 | WooCommerce | 11.2.2 | `composer.lock` | 2026-11-05 (upgrade from 11.2.1 on the Compose stack, CI runtime job) | Fix release (Store API checkout and cart validation, REST API keys only on REST requests, CSV importer column mapping). One DB update, `wc_update_1122_remove_objects_from_default_attributes`: strips PHP objects from `_default_attributes` postmeta; plain string defaults stay |
+| `composer/installers` | 2.4.0 | `composer.json` (`^2.4`), `composer.lock` | 2026-12-25 (clean `composer install --no-dev`: plugins, mu-plugin and `web/app/languages` land exactly as with 2.3.0; CI) | Fixes GHSA-cq4x-wmwc-7frq (high): a package could install itself outside its directory through path separators or `..` in `extra.installer-name`. Also adds Backdrop types and drops REDAXO types, neither used here |
+| `vlucas/phpdotenv` | 5.8.1 | `composer.json` (`^5.8`), `composer.lock` | 2026-12-25 (CI) | Fixes GHSA-v37r-475v-c294 and GHSA-3jfq-76j9-qmgg (low, CPU use on nested variables and multiline values) |
 | PHP (VPS, Compose, CI) | 8.5 (image `php:8.5.12-fpm-trixie`; Ubuntu 26.04 archive 8.5.4) | `docker-compose.yml`, `docker/php/Dockerfile`, `infra/` | 2026-10-30 (runtime) | Same minor everywhere; gate before M2, fallback 8.4 via ondrej PPA (ADR 0001). WP-CLI 2.12's own libraries emit 8.5 deprecations |
 | PHP (sandbox host, lint only) | 8.3.6 | `composer.json` platform | 2026-10-30 | Code stays 8.3-compatible |
 | MariaDB | 11.8 (image 11.8.9; Ubuntu 26.04 archive 11.8.6) | `docker-compose.yml`, `infra/` | 2026-10-30 (runtime) | |
