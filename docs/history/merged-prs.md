@@ -62,3 +62,5 @@ Every PR squash-merged to `main` with CI green, in order. Moved here from `docs/
 | #72, #74 | docs | Turn 9 and Turn 10 handoffs |
 | #75 | OPS-07 | Two-factor not required on staging (`CIGARHOLIC_FEATURES=two-factor:off` written by the staging deploy) |
 | #90 | ORD-17 | WP admin in Vietnamese, per user (DEC-42): language packs pinned in Composer, `cigarholic-core` admin strings, provisioning step `02-admin-language`, `scripts/i18n.sh --check` in CI. Merged by the owner 2026-12-25 (`6f81428`) |
+| #94 | FND-13 | `composer/installers` 2.4.0 and `vlucas/phpdotenv` 5.8.1: `composer audit` clean again (`c1abfc0`, 2026-12-25) |
+| #97 | FND-13 | WordPress 7.1.5 security release with `koodimonni-language/core-vi` 7.1.5 (`1b6c5f6`, 2026-12-25) |
