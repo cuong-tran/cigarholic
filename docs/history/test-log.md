@@ -2,6 +2,13 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Tests executed after the 2026-12-25 merges (FND-13: #94, #97, on `main` and staging)
+
+- **Executed and passed:** CI on `main` at `c1abfc0` (run 51777589204) and at `1b6c5f6` (run 51784037475); on the latter PHPUnit 133 tests, 1,646 assertions and Playwright 38 of 38 on PHP 8.5.12 and on 8.4.19. Staging deploys 51777589126 and 51784037500: health HTTP 200, provisioning 0 changes.
+- **Executed and failed:** nothing.
+- **Could not run here:** the staging pages and WP admin were not opened (no staging credentials in this session); production was not touched.
+- **Not implemented:** nothing.
+
 ## Tests executed for the WordPress 7.1.5 security update (2026-12-25, FND-13, local Mac without Docker)
 
 - **Executed and passed:** `composer check` (validate, lint, PHPCS, PHPStan) and `npm run lint` on PHP 8.6; `composer audit` (no advisories); `scripts/i18n.sh --check`; `composer install` from the new lock file puts core 7.1.5 in `web/wp` and the Vietnamese core pack in `web/app/languages`. Releases checked against wordpress.org (`version-check`, `stable-check`, the 7.1.5 announcement): 7.1.5 is the newest 7.1.x.
