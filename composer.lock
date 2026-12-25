@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "43fe27c47f4bd3147def12886f25a3c1",
+    "content-hash": "d68ab483b2d1af35e3a80279c8b136bb",
     "packages": [
         {
             "name": "composer/installers",
@@ -145,8 +145,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T08:57:49+00:00",
-            "published-time": "2026-12-14T08:58:49+00:00"
+            "time": "2026-12-14T08:57:49+00:00"
         },
         {
             "name": "graham-campbell/result-type",
@@ -274,10 +273,10 @@
         },
         {
             "name": "koodimonni-plugin-language/woocommerce-vi",
-            "version": "11.2.2",
+            "version": "11.4.1",
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/translation/plugin/woocommerce/11.2.2/vi.zip"
+                "url": "https://downloads.wordpress.org/translation/plugin/woocommerce/11.4.1/vi.zip"
             },
             "require": {
                 "koodimonni/composer-dropin-installer": ">=0.2.3"
@@ -349,8 +348,7 @@
                 "issues": "https://github.com/Koodimonni/Composer-Dropin-Installer/issues",
                 "source": "https://github.com/Koodimonni/Composer-Dropin-Installer/tree/1.4"
             },
-            "time": "2022-02-02T11:42:57+00:00",
-            "published-time": "2022-02-10T19:25:48+00:00"
+            "time": "2022-02-02T11:42:57+00:00"
         },
         {
             "name": "oscarotero/env",
@@ -523,8 +521,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-03-22T13:26:54+00:00",
-            "published-time": "2026-11-18T17:14:22+00:00"
+            "time": "2026-03-22T13:26:54+00:00"
         },
         {
             "name": "roots/wordpress-core-installer",
@@ -591,8 +588,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-03-22T03:17:23+00:00",
-            "published-time": "2026-03-22T03:22:05+00:00"
+            "time": "2026-03-22T03:17:23+00:00"
         },
         {
             "name": "roots/wordpress-no-content",
@@ -663,8 +659,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-11-18T17:13:39+00:00",
-            "published-time": "2026-11-18T17:13:48+00:00"
+            "time": "2026-11-18T17:13:39+00:00"
         },
         {
             "name": "roots/wp-config",
@@ -1046,8 +1041,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T00:53:11+00:00",
-            "published-time": "2026-11-23T00:53:39+00:00"
+            "time": "2026-11-23T00:53:11+00:00"
         },
         {
             "name": "wpackagist-plugin/complianz-gdpr",
@@ -2240,5 +2234,5 @@
     "platform-overrides": {
         "php": "8.3.6"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }

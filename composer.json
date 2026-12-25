@@ -74,7 +74,7 @@
     "koodimonni-plugin-language/fluent-smtp-vi": "2.4.5",
     "koodimonni-plugin-language/two-factor-vi": "0.17.0",
     "koodimonni-plugin-language/webp-uploads-vi": "2.7.1",
-    "koodimonni-plugin-language/woocommerce-vi": "11.2.2",
+    "koodimonni-plugin-language/woocommerce-vi": "11.4.1",
     "koodimonni-plugin-language/wp-seopress-vi": "10.4",
     "koodimonni/composer-dropin-installer": "1.4",
     "oscarotero/env": "^2.1",
