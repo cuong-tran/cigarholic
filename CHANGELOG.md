@@ -4,6 +4,11 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Security
+
+- FND-13: **WordPress 7.1.4 → 7.1.5**, a [security release](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) (2026-11-18). The Vietnamese core pack moves to 7.1.5 with it. Replaces Dependabot #82. Production keeps 7.1.4 until the owner approves a tag.
+- FND-13: **`composer audit` is clean again.** `composer/installers` 2.3.0 → 2.4.0 (GHSA-cq4x-wmwc-7frq, high: a package could install itself outside its intended directory) and `vlucas/phpdotenv` 5.8.0 → 5.8.1 (GHSA-v37r-475v-c294 and GHSA-3jfq-76j9-qmgg, low: CPU use). Only these two packages moved in `composer.lock`; install paths for plugins, the mu-plugin and `web/app/languages` were compared before and after in a clean `composer install --no-dev` and are identical. Replaces Dependabot #84 and #92.
+
 ### Documentation
 
 - **Project revision (2026-11-13).** Every document was read and the custom plugin, theme, provisioning, infrastructure, workflows and tests were audited. No code, setting or server changed.
