@@ -2,6 +2,41 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Independent security review for `v0.5.0` (2026-12-25, FND-04; independent Opus sub-agent, read-only)
+
+Range: `v0.4.0` (`19533a9`) .. `origin/main` (`046e736`): 12 commits, 104 files, +7,895 / -521.
+
+- **Executed and passed:**
+  - **Secret scan:** no credentials found. Regex patterns over all added lines and every commit's patch (gitleaks and trufflehog are not installed), `strings` on the 17 added binaries. Only fake or test values and the public support address are present.
+  - **Security read of the custom code in the range** (`Shipping\Tracking` and its email templates, Seed, Features, Plugin, DataModel, provisioning steps 02, 50 and 70, theme patterns, i18n scripts, `ci.yml`, and the permission check of WooCommerce's Order Fulfillments REST route): no finding that blocks the tag. The added PHP has no new request input, raw SQL, AJAX or REST registration or exec.
+  - **Composer:** the locked commits and hashes of `composer/installers` 2.4.0, `vlucas/phpdotenv` 5.8.1, `composer-dropin-installer` 1.4 and WordPress 7.1.5 match upstream. The dropin installer was scanned, not fully audited.
+  - Pre-existing issues re-confirmed and unchanged by this tag: WP-01, WP-05, WP-13.
+- **Executed and failed:** nothing.
+- **Could not run here / not examined:** the live servers, the production `.env`, GitHub settings, the contents of the language pack zips, third-party plugin code beyond the WooCommerce parts named, the sample-photo development scripts line by line; no dynamic testing.
+- **Not implemented:** a scanner in CI (WP-04).
+
+## Release checks for `v0.5.0` (2026-12-25, FND-04; staging at `1b6c5f6`)
+
+- **Executed and passed:**
+  - Outside staging, without credentials: `/`, `/shop/`, `/wp/wp-admin/`, `/robots.txt` and `/wp-json/` answer 401; `/xmlrpc.php` 403; `http://` 301 to `https://`; HSTS and `X-Robots-Tag: noindex, nofollow, noarchive` are sent.
+  - On the server, read only: the runs of 2026-12-25 in `docs/history/server-runs.md`, including the provisioning dry run (0 changes).
+  - HPOS, plugin by plugin (source of the installed versions, then `wp wc hpos compatibility-info` on staging):
+
+    | Plugin | Declares `custom_order_tables` | Listed on staging |
+    |---|---|---|
+    | WooCommerce 11.2.2 | provides HPOS | not listed (the platform) |
+    | WooCommerce Stripe Gateway 11.1.1 | yes | compatible |
+    | WooCommerce PayPal Payments 4.2.0 | yes | compatible |
+    | Stripe Tax 2.2.0 | yes | compatible |
+    | Google Analytics for WooCommerce 2.4.4 | yes | compatible |
+    | SEOPress 10.4 | yes | compatible |
+    | Complianz 7.5.7, FluentSMTP 2.4.5, Redis Object Cache 3.0.0, Two Factor 0.17.0, Modern Image Formats 2.7.1 | no | not listed: WooCommerce does not treat them as WooCommerce plugins |
+    | `cigarholic-core` (must-use) | yes (`Plugin.php`) | not listed (must-use) |
+
+- **Executed and failed:** nothing.
+- **Could not run here:** the staging smoke test behind the login (`docs/CHECKLIST.md` section 2; store-level checks in `docs/runbooks/health-check.md`) and the Vietnamese screens: they need the staging basic-auth and WordPress credentials. The owner or manager does them in a browser (A11). Production was not touched.
+- **Not implemented:** an automated smoke test against staging (WP-09).
+
 ## Tests executed after the 2026-12-25 merges (FND-13: #94, #97, on `main` and staging)
 
 - **Executed and passed:** CI on `main` at `c1abfc0` (run 51777589204) and at `1b6c5f6` (run 51784037475); on the latter PHPUnit 133 tests, 1,646 assertions and Playwright 38 of 38 on PHP 8.5.12 and on 8.4.19. Staging deploys 51777589126 and 51784037500: health HTTP 200, provisioning 0 changes.

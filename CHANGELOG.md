@@ -4,9 +4,30 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The code to tag is `1b6c5f6` (on staging, release 28; the commits on `main` after it, up to this release preparation, change documents only). Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
+
+**The deploy** runs provisioning itself; no manual step before it. From the staging runs, expect step 50 to switch Order Fulfillments on and step 70 to enable its three shipping emails. No database update is expected from the WooCommerce version (unchanged, 11.2.2).
+
+**Checked before the tag** (`docs/CHECKLIST.md` section 2; details in `docs/history/`):
+
+- CI green on `1b6c5f6`, including both runtime jobs (run 51784037475); `composer audit` clean.
+- `1b6c5f6` is on staging (run 51784037500). A provisioning dry run there would apply 0 changes (run 51799746127).
+- HPOS: on staging, `wp wc hpos compatibility-info` lists 5 compatible plugins, 0 incompatible, 0 uncertain (run 51799797750).
+- No stray generated file, vendor directory or upload in the file names changed since `v0.4.0`.
+- No `x.0` release of WordPress (7.1.5) or WooCommerce (11.2.2) in `composer.lock`.
+- Independent security review of `v0.4.0..046e736` (2026-12-25, read-only): no credentials found in the added lines or commit patches, and no finding in the custom code that blocks the tag. Method and limits in `docs/history/test-log.md`.
+
+**Not tested or incomplete:**
+
+- The staging smoke test behind the login (home, product, cart, checkout, WP admin) has not been run: it needs the staging credentials, which the agent sessions do not have. Outside and server checks passed.
+- Nobody has checked the Vietnamese screens on staging.
+- Customers receive the shipping email only once transactional mail works (owner item B1).
+
 ### Security
 
-- FND-13: **WordPress 7.1.4 → 7.1.5**, a [security release](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) (2026-11-18). The Vietnamese core pack moves to 7.1.5 with it. Replaces Dependabot #82. Production keeps 7.1.4 until the owner approves a tag.
+- FND-13: **WordPress 7.1.4 → 7.1.5**, a [security release](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) (2026-11-18). The Vietnamese core pack moves to 7.1.5 with it. Replaces Dependabot #82. Production gets it with this release.
 - FND-13: **`composer audit` is clean again.** `composer/installers` 2.3.0 → 2.4.0 (GHSA-cq4x-wmwc-7frq, high: a package could install itself outside its intended directory) and `vlucas/phpdotenv` 5.8.0 → 5.8.1 (GHSA-v37r-475v-c294 and GHSA-3jfq-76j9-qmgg, low: CPU use). Only these two packages moved in `composer.lock`; install paths for plugins, the mu-plugin and `web/app/languages` were compared before and after in a clean `composer install --no-dev` and are identical. Replaces Dependabot #84 and #92.
 
 ### Documentation
@@ -26,7 +47,7 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 ### Added
 
 - ORD-17: **WP admin in Vietnamese, per user** (owner request). Each staff member can pick Tiếng Việt under Users → Profile → Language; the site language stays English, so the storefront, checkout, structured data and every customer email are unchanged (DEC-42).
-  - **Language packs are pinned Composer dependencies**, not downloaded at deploy time: WordPress core 7.1.4, WooCommerce 11.2.2, FluentSMTP 2.4.5, SEOPress 10.4, Two Factor 0.17.0 (a partial pack) and Modern Image Formats 2.7.1, installed into `web/app/languages` (gitignored) by `koodimonni/composer-dropin-installer`. Redis Object Cache, Complianz, WooCommerce Stripe Gateway, WooCommerce PayPal Payments, Stripe Tax and Google Analytics for WooCommerce have no Vietnamese pack and stay English in the admin (`docs/plugins.md`).
+  - **Language packs are pinned Composer dependencies**, not downloaded at deploy time: WordPress core 7.1.5 (7.1.4 until FND-13), WooCommerce 11.2.2, FluentSMTP 2.4.5, SEOPress 10.4, Two Factor 0.17.0 (a partial pack) and Modern Image Formats 2.7.1, installed into `web/app/languages` (gitignored) by `koodimonni/composer-dropin-installer`. Redis Object Cache, Complianz, WooCommerce Stripe Gateway, WooCommerce PayPal Payments, Stripe Tax and Google Analytics for WooCommerce have no Vietnamese pack and stay English in the admin (`docs/plugins.md`).
   - **`cigarholic-core` admin strings in Vietnamese** (`languages/cigarholic.pot`, `cigarholic-vi.po`, `.mo` and the JSON files of the block editor scripts; `scripts/i18n.sh` rebuilds them): product data tab, compliance fields, Occasions, settings screens, notices and the block editor labels. Customer-facing strings are deliberately not translated.
   - Provisioning step `02-admin-language` reports whether the pack is installed; it changes nothing and never sets a user's language.
   - Tests: PHPUnit `AdminVietnameseTest` (10 tests, each asserting its premise; includes a check that no theme string is translated: core, WooCommerce and `cigarholic-core` strings resolve in Vietnamese for a Vietnamese user; the customer's processing and shipping emails and the storefront blocks stay English; provisioning leaves languages alone and is idempotent); Playwright `admin-language.spec.js` (switch to Tiếng Việt and back; anonymous pages are English).

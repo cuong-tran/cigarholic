@@ -4,7 +4,7 @@ Every workflow run that touched the VPS, in order, with its result. Moved here f
 
 ## Runs since Phase 1 (from 2026-10-31)
 
-All runs of `infra-provision.yml` on the Hostinger VPS (`srv2109040`, Ubuntu 26.04.1, 4 vCPU class, 15 GB RAM, 193 GB disk), as root over the pinned host key:
+All runs of `infra-provision.yml` on the VPS (Hostinger, Ubuntu 26.04.1, 4 vCPU class, 15 GB RAM, 193 GB disk), as root over the pinned host key:
 
 | Run | Action | Result |
 |---|---|---|
@@ -68,6 +68,10 @@ All runs of `infra-provision.yml` on the Hostinger VPS (`srv2109040`, Ubuntu 26.
 | 51764861787 (2026-12-25) | deploy staging (merge of #90) | Release 26 (`6f81428`): `composer install --no-dev` installed `composer-dropin-installer` 1.4 and the six Vietnamese packs (core 7.1.4, WooCommerce 11.2.2, SEOPress 10.4, FluentSMTP 2.4.5, Two Factor 0.17.0, Modern Image Formats 2.7.1); provisioning `02-admin-language` "ok: Vietnamese is selectable under Users > Profile > Language", `WPLANG` ok, 1 change (`woocommerce_coming_soon`); health HTTP 200; no error lines (one "plugin already active" warning and WP-CLI's PHP deprecation notices) |
 | 51777589126 (2026-12-25) | deploy staging (merge of #94) | Release 27 (`c1abfc0`): `composer/installers` 2.4.0 and `vlucas/phpdotenv` 5.8.1 installed, WordPress still 7.1.4, provisioning 0 changes, health HTTP 200 |
 | 51784037500 (2026-12-25) | deploy staging (merge of #97) | Release 28 (`1b6c5f6`): `composer install` installed WordPress 7.1.5 and `core-vi` 7.1.5; database already at version 61833; provisioning 0 changes; health HTTP 200; no error lines (one "plugin already active" warning) |
+| 51799637742, 51799690985 (2026-12-25) | `wp-cli.yml` staging, read only: `core version`, `plugin list` | 7.1.5; 11 plugins active (WooCommerce 11.2.2) and `cigarholic-core` as must-use |
+| 51799746127 (2026-12-25) | `wp-cli.yml` staging `cigarholic provision --dry-run` | 0 changes would be applied; no warning lines |
+| 51799797750, 51799843103 (2026-12-25) | `wp-cli.yml` staging `wc hpos compatibility-info`, `wc hpos status` | 5 compatible plugins, 0 incompatible, 0 uncertain; HPOS on, 0 unsynced orders |
+| 51799981395, 51800060339, 51800113449 (2026-12-25) | `wp-cli.yml` staging `core verify-checksums`, `redis status`, `cron event list` | Checksums verify; object cache connected; every listed cron event is due "now", as expected while nothing drives scheduled jobs (WP-03) |
 
 Verified from the sandbox afterwards: `https://staging.cigarholic.com/` 401 + HSTS + `noindex`; `https://cigarholic.com/` 404 (no release yet) with the Let's Encrypt chain; `www`, `max2lab.com`, `www.max2lab.com` and `http://` each 301 to `https://cigarholic.com/...` in one hop; `xmlrpc.php` 403. The server `.env` files hold random database credentials and salts; application keys arrive through `env-upsert.sh` on each deploy and are empty until the owner sets the secrets. `SSH_USER` stays `root` until the first deploys are verified, then `disable-root-login` (OWNER-ACTIONS A1).
 
