@@ -50,7 +50,7 @@ by hand, change the template in `infra/` and re-run.
 | --- | --- | --- |
 | `cigarholic-backup.service` failed with exit 2 | B2 credentials not on the server yet | run `backup-restore.yml` → `backup-production` once as root (writes `/etc/cigarholic/backup.env`) |
 | `upload verification failed` | B2 key restricted to another bucket, wrong endpoint | check `B2_S3_ENDPOINT` matches the bucket's region; key must have list/read/write on the bucket |
-| `status` shows `PAUSED` for a site's scheduled jobs | `cron.paused`: a restore of the other site's backup (stays paused on purpose), a failed restore, or set by hand. `cron.deploying`: a deploy is running or was cut off | for `cron.paused`, check the queue, webhooks, mail settings and that no live payment key is left, then remove it on the server; for `cron.deploying`, deploy again |
+| `status` shows `PAUSED` for a site's scheduled jobs | `cron.paused`: a restore of the other site's backup (stays paused on purpose), a failed restore, or set by hand. `cron.deploying`: a deploy is running, was cut off, or failed with a WooCommerce database update still queued | for `cron.paused`, check the queue, webhooks, mail settings and that no live payment key is left, then remove it on the server; for `cron.deploying`, deploy again |
 | Restore drill: images missing on staging | `RESTORE_SKIP_UPLOADS=1`, or the uploads tar was large and the run timed out | re-run `restore-production-to-staging`; the workflow has a 90-minute limit |
 | Restore drill: staging charges real cards | live keys restored with the database | `restore.sh` deletes them and forces test mode; verify under WooCommerce → Payments before testing |
 
