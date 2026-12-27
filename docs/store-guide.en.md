@@ -387,7 +387,7 @@ Use sharp pictures; we recommend at least 1600 pixels on the long side. No cigar
 3. To run a sale for a fixed period, click **Schedule** beside the sale price, pick start and end dates (store time), and save.
 4. To end a sale early, empty **Sale price** (and click **Cancel schedule** if set), then update.
 
-Scheduled starts and ends run on the site's scheduled tasks. The server timer that makes them punctual is **not active yet**, so check on the day that the sale started and stopped.
+Scheduled starts and ends run on the site's scheduled tasks. The server timer that makes them punctual runs on staging but is **not installed on the live site yet**, so check on the day that the sale started and stopped.
 
 ### 2.13 Visibility
 
@@ -1016,7 +1016,7 @@ Ask for photos of the parcel, the packaging and the damage, and keep the packagi
 
 The store does things later: cancels unpaid orders, sends some emails, starts and ends sales. **WooCommerce → Status → Scheduled Actions** shows them. A few pending entries are normal. Many **Failed**, or old **Pending** ones past their time, means something is wrong: tell a developer.
 
-The server timer that runs these on the minute is **not active yet** on the live site, so timed actions there can be late or not run at all.
+A server timer runs these every minute on staging. It is **not installed on the live site yet**, so timed actions there can be late or not run at all.
 
 ### 15.3 Logs
 

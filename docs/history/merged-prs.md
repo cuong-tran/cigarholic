@@ -68,3 +68,4 @@ Every PR squash-merged to `main` with CI green, in order. Moved here from `docs/
 | #98 | FND-04 | `v0.5.0` release preparation: changelog section, A11, release checks and the independent security review record (`83543a3`, 2026-12-27; documents only) |
 | #99 | OPS-07 | Two-factor off on production until launch (DEC-43); staging deploy run 52135383602, release 29 (`f24c71b`, 2026-12-27) |
 | #100 | FND-04 | Names `f24c71b` as the commit to tag for `v0.5.0` (`a16e4aa`, 2026-12-27; documents only) |
+| #101 | OPS-15 | Scheduled jobs from a systemd timer per site, `DISABLE_WP_CRON`, deploy and restore pauses, stricter restore clean-up (`c46d96d`, 2026-12-27; staging deploy run 52140820605, release 30) |

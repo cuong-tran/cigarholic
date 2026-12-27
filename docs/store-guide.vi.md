@@ -387,7 +387,7 @@ Dùng ảnh sắc nét; nên để cạnh dài từ 1600 pixel. Không có xì g
 3. Muốn giảm giá trong một khoảng thời gian, bấm **Lên lịch** (Schedule) cạnh giá khuyến mãi, chọn ngày bắt đầu và kết thúc (giờ cửa hàng), rồi lưu.
 4. Muốn kết thúc sớm, xóa trống **Giá khuyến mãi** (và bấm **Hủy lên lịch** nếu có), rồi cập nhật.
 
-Việc bắt đầu và kết thúc theo lịch chạy bằng tác vụ định kỳ của website. Bộ hẹn giờ trên máy chủ giúp chạy đúng giờ **chưa hoạt động**, nên đến ngày hãy tự kiểm tra giảm giá đã bắt đầu và đã dừng.
+Việc bắt đầu và kết thúc theo lịch chạy bằng tác vụ định kỳ của website. Bộ hẹn giờ trên máy chủ giúp chạy đúng giờ đã chạy trên staging nhưng **chưa được cài trên website chính thức**, nên đến ngày hãy tự kiểm tra giảm giá đã bắt đầu và đã dừng.
 
 ### 2.13 Chế độ hiển thị
 
@@ -1016,7 +1016,7 @@ Xin ảnh kiện, bao bì và chỗ hỏng, và nhắc khách giữ bao bì. Xem
 
 Cửa hàng hẹn giờ chạy một số việc: hủy đơn chưa trả, gửi vài email, bắt đầu và kết thúc giảm giá. **WooCommerce → Trạng thái → Hành động theo lịch trình** liệt kê chúng. Vài việc đang chờ là bình thường. Nhiều việc **thất bại**, hoặc việc chờ đã quá giờ, nghĩa là có vấn đề: báo lập trình viên.
 
-Bộ hẹn giờ trên máy chủ để chạy chúng đúng phút **chưa hoạt động** trên website chính thức, nên việc theo giờ ở đó có thể trễ hoặc không chạy.
+Trên staging, một bộ hẹn giờ trên máy chủ chạy các việc này mỗi phút. Website chính thức **chưa được cài** bộ hẹn giờ, nên việc theo giờ ở đó có thể trễ hoặc không chạy.
 
 ### 15.3 Nhật ký
 
