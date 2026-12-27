@@ -2,6 +2,15 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Production release `v0.5.0` (2026-12-27, FND-04; `f24c71b`, run 52139828563)
+
+- **Executed and passed:**
+  - Deploy log read: pre-deploy snapshot taken, no database update, provisioning 4 changes, theme templates come from the theme, health HTTP 200.
+  - Outside, without credentials: home, `/shop/`, `/cart/`, `/my-account/` and `/checkout/` show the coming-soon page with the signup form; WordPress 7.1.5 in asset versions; `/xmlrpc.php` and `install.php` 403; `/?author=1` 404; `www`, `max2lab.com` and `http://` 301 to the apex; HSTS sent.
+- **Executed and failed:** nothing.
+- **Could not run here:** anything behind the production login (no credentials); no `wp-cli.yml` run on production.
+- **Not implemented:** an automated smoke test (WP-09).
+
 ## Checks on the commit to tag for `v0.5.0` (2026-12-27, FND-04; `f24c71b`)
 
 - **Executed and passed:**

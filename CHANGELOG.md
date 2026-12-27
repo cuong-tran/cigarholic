@@ -4,9 +4,9 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-25
+## [0.5.0] - 2026-12-27
 
-Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The commit to tag is `f24c71bc1999a6978789366aa80664f80fcdf5cb` (#99, on staging as release 29; later commits are not part of this release). Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
+Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. Tagged at `f24c71b` on the owner's instruction and deployed to production on 2026-12-27 (release 7, run 52139828563, approved by the owner).
 
 **The deploy** runs provisioning itself; no manual step before it. From the staging runs, expect step 50 to switch Order Fulfillments on and step 70 to enable its three shipping emails. No database update is expected from the WooCommerce version (unchanged, 11.2.2).
 

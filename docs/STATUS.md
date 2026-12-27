@@ -2,16 +2,16 @@
 
 Where the Cigarholic build is today. A fresh agent reads `CLAUDE.md` (which imports `AGENTS.md`), this file, then `docs/HANDOVER.md`. Kept short on purpose: history lives in `docs/history/`, the work in `docs/PLAN.md`, the owner's list in `docs/OWNER-ACTIONS.md`.
 
-Last updated: 2026-12-27: **two-factor is switched off for production during development (DEC-43); it takes effect with the next tag and blocks the launch until it is on again.** Earlier: 2026-12-25: **ORD-17 (WP admin in Vietnamese, per user, #90), the `composer audit` fixes (#94) and the WordPress 7.1.5 security update (#97) are merged and on staging, not on production.** Earlier: 2026-11-13, Turn 12: **project revision.** Every document was read and the code, infrastructure and tests audited; the architecture stays (ADR 0010); the documents were restructured and 22 features added. No code, configuration or server changed in this turn.
+Last updated: 2026-12-27: **`v0.5.0` is live on production** (WordPress 7.1.5). Two-factor is now off there during development (DEC-43) and blocks the launch until it is on again. Earlier: 2026-12-25: **ORD-17 (WP admin in Vietnamese, per user, #90), the `composer audit` fixes (#94) and the WordPress 7.1.5 security update (#97) are merged and on staging, not on production.** Earlier: 2026-11-13, Turn 12: **project revision.** Every document was read and the code, infrastructure and tests audited; the architecture stays (ADR 0010); the documents were restructured and 22 features added. No code, configuration or server changed in this turn.
 
 ## Where we are
 
 | | |
 |---|---|
 | Milestone | **M1 "Coming soon live" reached 2026-11-03.** Next: **M1b "Safe to keep live"** (backups, monitoring, mail, form protection, scheduled jobs, approval gaps), then M2 "Store works on staging" (waits for payment test credentials). `docs/ROADMAP.md` |
-| Production | `https://cigarholic.com`, release 6, tag **`v0.4.0`** (`19533a9`, 2026-11-06). Coming-soon page with email signup for every visitor; WordPress 7.1.4, WooCommerce 11.2.2, 11 plugins active, HPOS on, object cache on, two-factor required for administrators and shop managers until the next production deploy (DEC-43). No products. `www`, `max2lab.com` and `http://` redirect to the apex; Let's Encrypt certificate to 2027-01-31 |
+| Production | `https://cigarholic.com`, release 7, tag **`v0.5.0`** (`f24c71b`, 2026-12-27, deploy run 52139828563, health HTTP 200). Coming-soon page with email signup for every visitor; WordPress 7.1.5, WooCommerce 11.2.2, HPOS on, object cache on. Carries tracking numbers and the shipping email (SHP-04), the sample photos (visible to logged-in staff only), Vietnamese in WP admin (ORD-17); two-factor not required (DEC-43). No products. `www`, `max2lab.com` and `http://` redirect to the apex; Let's Encrypt certificate to 2027-01-31 |
 | Staging | `https://staging.cigarholic.com`, `main` at #99 (`f24c71b`, release 29, deploy run 52135383602 on 2026-12-27, health HTTP 200), WordPress 7.1.5. Everything on production plus tracking numbers and the shipping email (SHP-04), the sample photos, Vietnamese selectable in WP admin (ORD-17), and two-factor not required. Basic auth, `noindex`, coming soon on, seven `SAMPLE-` products (products as last checked before the 2026-12-25 deploys) |
-| Waiting for a tag | **`v0.5.0`** at `f24c71b` (OWNER-ACTIONS A11): SHP-04, the sample photos, ORD-17, two-factor off and the FND-13 updates to production, including the WordPress security release (risk 7). `CHANGELOG.md` 0.5.0 lists what was checked and what was not: the logged-in staging smoke test is still open |
+| Waiting for a tag | Nothing |
 | In progress | Nothing in flight. First open package: `docs/PLAN.md` WP-01 |
 | Open PRs | Dependabot #76 (npm tooling), #89 (dev tooling), #91 (WooCommerce and plugins), #96 (WooCommerce's Vietnamese pack 11.4.1). Handled by WP-02 |
 | Blocked on the owner | B2 backups, B3 monitoring, B1 Postmark, B6 Turnstile (all four are M1b); B4 and B5 payment test credentials (M2); B9 and B12 catalog; A12 repository protection; B14 where the stock is |
@@ -26,8 +26,7 @@ Found by the review of 2026-11-13 (`docs/ARCHITECTURE.md` section 7). None has c
 4. **Scheduled jobs are not driven by anything** but chance page views (WP-03).
 5. **Mail cannot be delivered**, and supplying the Postmark token alone will not change that (WP-06, B1). A contact message would be lost; the contact page is still a draft, but its REST route is live.
 6. **The public signup and contact routes can be flooded**: the rate limit trusts a header the client sets, and Turnstile is not configured (WP-05, B6).
-7. **Production runs WordPress 7.1.4; [7.1.5](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) is a security release** (2026-11-18). The update is on `main` (#97) and on staging; production gets it only with a tag the owner approves.
-8. **Two-factor is switched off for production during development** (owner decision, DEC-43), from the next production deploy. It must be on again before launch (`docs/CHECKLIST.md` section 3, OWNER-ACTIONS C6).
+7. **Two-factor is switched off for production during development** (owner decision, DEC-43), since `v0.5.0`. It must be on again before launch (`docs/CHECKLIST.md` section 3, OWNER-ACTIONS C6).
 
 ## Tests, latest totals
 
