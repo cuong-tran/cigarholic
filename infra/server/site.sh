@@ -13,7 +13,8 @@
 # Creates: system user cigarholic-<site>, /var/www/<site>/{releases,shared,current} owned by the
 # deploy user, shared/.env from .env.example (random DB password and salts; only if missing),
 # MariaDB database and user, PHP-FPM pool, Nginx vhost from infra/server/nginx/*.tpl, TLS (Let's
-# Encrypt HTTP-01 when the hostname resolves to this server, else a self-signed placeholder).
+# Encrypt HTTP-01 when the hostname resolves to this server, else a self-signed placeholder),
+# and the systemd timer that runs the site's scheduled jobs every minute (OPS-15).
 # WordPress itself is installed by the deploy workflow; `wp` is never run here.
 set -euo pipefail
 
@@ -315,7 +316,19 @@ else
 fi
 
 # =================================================================================================
-# 8. fail2ban picks up the new log files; logrotate is global (provision.sh)
+# 8. Scheduled jobs from the system clock (OPS-15): a service and a timer per site, every minute
+# =================================================================================================
+CRON_UNIT="cigarholic-cron-$SITE"
+CRON_CHANGED=0
+render "$SERVER_DIR/systemd/cron.service.tpl" "/etc/systemd/system/$CRON_UNIT.service" && CRON_CHANGED=1
+render "$SERVER_DIR/systemd/cron.timer.tpl" "/etc/systemd/system/$CRON_UNIT.timer" && CRON_CHANGED=1
+if [ "$CRON_CHANGED" = 1 ]; then svc daemon-reload; fi
+svc enable --now "$CRON_UNIT.timer"
+# A timer that was already running keeps its old schedule until restarted.
+if [ "$CRON_CHANGED" = 1 ]; then svc restart "$CRON_UNIT.timer"; fi
+
+# =================================================================================================
+# 9. fail2ban picks up the new log files; logrotate is global (provision.sh)
 # =================================================================================================
 if [ "$HAS_SYSTEMD" = 1 ] && systemctl is-active --quiet fail2ban; then fail2ban-client reload >/dev/null 2>&1 || true; fi
 
@@ -323,4 +336,5 @@ log "done."
 log "  user       $SITE_USER   root $ROOT   db $DB_NAME"
 log "  php-fpm    $PHP_SOCKET"
 log "  nginx      https://$HOST (${REDIRECT_HOSTS[*]:-no redirect hosts})"
+log "  cron       $CRON_UNIT.timer (every minute; journalctl -u $CRON_UNIT)"
 log "  next       deploy workflow (Deployer creates releases/ and current/), then wp core install through wp-cli.yml"

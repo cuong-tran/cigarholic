@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prints the state of the Cigarholic VPS: OS, package versions, services, firewall, disk, memory,
-# certificates and the last deploy and backup of each site (OPS-01). Read-only; runs as root or
+# certificates, and per site the last deploy, backup and scheduled-job run (OPS-01, OPS-15). Read-only; runs as root or
 # as the deploy user (items that need root print n/a).
 set -uo pipefail
 
@@ -11,6 +11,33 @@ ver() { if command -v "$1" >/dev/null 2>&1; then "$@" 2>&1; else echo "-"; fi; }
 
 HAS_SYSTEMD=0
 [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1 && HAS_SYSTEMD=1
+
+# Scheduled jobs of one site (OPS-15): the timer, the last run of its service, and how many Action
+# Scheduler actions are more than five minutes past due (the timer fires every minute, so those are
+# stuck). Counting needs WordPress: it runs as the site's user when this script is root, never as root.
+scheduled_jobs() {
+  local site=$1 root=$2 unit="cigarholic-cron-$1" last result count
+  local cmd=(wp --path="$root/current/web/wp" action-scheduler action list --status=pending "--date=5 minutes ago" --per_page=-1 --format=count)
+  if [ "$HAS_SYSTEMD" = 1 ]; then
+    last=$(systemctl show "$unit.service" -p ExecMainExitTimestamp --value 2>/dev/null)
+    result=$(systemctl show "$unit.service" -p Result --value 2>/dev/null)
+    printf '    cron timer %s / %s\n' "$(systemctl is-active "$unit.timer" 2>/dev/null)" "$(systemctl is-enabled "$unit.timer" 2>/dev/null)"
+    if [ -n "$last" ]; then echo "    last run   $last (result $result)"; else echo "    last run   never, or running now"; fi
+  else
+    echo "    cron timer n/a (no systemd)"
+  fi
+  [ ! -e "$root/shared/cron.paused" ] || echo "    PAUSED     shared/cron.paused exists (a restore, or set by hand): no jobs run"
+  [ ! -e "$root/shared/cron.deploying" ] || echo "    PAUSED     shared/cron.deploying exists (a deploy is running, failed or was cut off): no jobs run"
+  [ -e "$root/current/web/wp/wp-load.php" ] || return 0
+  case "$(id -un)" in
+    root) cmd=(runuser -u "cigarholic-$site" -- "${cmd[@]}") ;;
+    deploy) ;;
+    *) echo "    past due   n/a (needs root or deploy)"; return 0 ;;
+  esac
+  # stdin closed: this script may itself arrive on stdin (ssh ... bash -s), and WP-CLI must not eat it.
+  count=$(cd "$root/current" && timeout 60 "${cmd[@]}" </dev/null 2>/dev/null | grep -E '^[0-9]+$' | tail -n1)
+  echo "    past due   ${count:-n/a (WordPress did not answer)} Action Scheduler actions (over 5 minutes)"
+}
 
 section "Host"
 grep -E '^PRETTY_NAME=' /etc/os-release | cut -d= -f2 | tr -d '"'
@@ -93,6 +120,7 @@ for root in /var/www/staging /var/www/production; do
   [ -f "$root/shared/backups/last-backup.txt" ] && echo "    last B2    $(cat "$root/shared/backups/last-backup.txt")"
   echo "    uploads    $(du -sh "$root/shared/web/app/uploads" 2>/dev/null | awk '{print $1}')"
   echo "    php errors $(wc -l <"$root/shared/logs/php-error.log" 2>/dev/null || echo 0) lines"
+  scheduled_jobs "$site" "$root"
 done
 
 section "Database"
