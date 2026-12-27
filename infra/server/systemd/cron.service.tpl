@@ -9,6 +9,8 @@ After=network-online.target mariadb.service valkey-server.service
 Wants=network-online.target
 # Skipped, not failed, until the first deploy has created current/.
 ConditionPathExists=@@ROOT@@/current/web/wp/wp-load.php
+# Skipped while a restore is rewriting the database: infra/backup/restore.sh creates and removes this file.
+ConditionPathExists=!@@ROOT@@/shared/cron.paused
 
 [Service]
 Type=oneshot

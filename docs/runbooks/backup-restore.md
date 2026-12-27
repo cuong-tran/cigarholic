@@ -46,6 +46,11 @@ from `woocommerce_stripe_settings`, PayPal `sandbox_on` with live credentials de
 `woocommerce-ppcp-settings`, `wp cigarholic provision`, cache flush. Afterwards run
 `health-check.md` against staging and record the drill in `docs/history/server-runs.md`.
 
+The script pauses the target site's scheduled jobs (`shared/cron.paused`, OPS-15) before the import
+and resumes them only when it finishes. A failed restore stays paused: run it again, or remove the
+file once the site holds no live payment keys. After a drill, staging runs whatever the production
+database had queued; webhooks and mail settings from production are not neutralised yet (WP-07).
+
 Restoring into production is refused unless `--i-know-this-overwrites-production` is given and is
 deliberately not offered by the workflow: it is an owner decision, done from the console or a laptop.
 

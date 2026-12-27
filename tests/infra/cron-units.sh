@@ -31,6 +31,7 @@ for SITE in staging production; do
 
   if grep -q '@@' "$service" "$timer"; then fail "unrendered placeholder"; fi
   has "$service" "Type=oneshot"
+  has "$service" "ConditionPathExists=!/var/www/$SITE/shared/cron.paused"
   has "$service" "User=cigarholic-$SITE"
   has "$service" "Group=cigarholic-$SITE"
   has "$service" "ConditionPathExists=/var/www/$SITE/current/web/wp/wp-load.php"
@@ -58,4 +59,13 @@ for SITE in staging production; do
 done
 grep -qF 'render "$SERVER_DIR/systemd/cron.timer.tpl"' "$SERVER_DIR/site.sh" || fail "site.sh does not install the timer"
 grep -qF 'svc enable --now "$CRON_UNIT.timer"' "$SERVER_DIR/site.sh" || fail "site.sh does not enable the timer"
+# A restore pauses the jobs before it imports the database and resumes them only at its end.
+restore="$REPO/infra/backup/restore.sh"
+line_of() { grep -nF -- "$1" "$restore" | head -n1 | cut -d: -f1; }
+pause=$(line_of 'touch "$CRON_PAUSED"'); import=$(line_of 'gunzip -c "$work/db.sql.gz"')
+cleanup=$(line_of 'run_wp cigarholic provision'); resume=$(line_of '"$work/uploads.tar.gz" "$CRON_PAUSED"')
+[ -n "$pause" ] && [ -n "$import" ] && [ -n "$cleanup" ] && [ -n "$resume" ] || fail "restore.sh: pause or resume not found"
+[ "$pause" -lt "$import" ] && [ "$cleanup" -lt "$resume" ] || fail "restore.sh: jobs are not paused around the import"
+grep -qF 'CRON_PAUSED="$ROOT/shared/cron.paused"' "$restore" || fail "restore.sh and the unit name different pause files"
+echo "ok: restore.sh pauses the jobs around the import"
 echo "ALL PASSED"

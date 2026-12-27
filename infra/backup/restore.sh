@@ -85,6 +85,17 @@ fi
 creds=$(mktemp); trap 'rm -f "$creds"' EXIT
 printf '[client]\nuser=%s\npassword=%s\nhost=%s\n' "$DB_USER" "$DB_PASSWORD" "${DB_HOST:-localhost}" >"$creds"; chmod 600 "$creds"
 
+# Pause the site's scheduled jobs (OPS-15): the backup brings the source's queued jobs and, until the
+# clean-up below, its payment keys. The file is removed only when this script gets to the end, so a
+# failed restore stays paused.
+CRON_PAUSED="$ROOT/shared/cron.paused"
+touch "$CRON_PAUSED"
+log "scheduled jobs paused ($CRON_PAUSED); if this restore fails they stay paused until a restore succeeds or the file is removed"
+while [ "$(systemctl is-active "cigarholic-cron-$TARGET.service" 2>/dev/null)" = activating ]; do
+  log "waiting for the running scheduled jobs to finish"
+  sleep 5
+done
+
 log "importing database into $DB_NAME"
 # Drop everything first so tables that no longer exist in the backup do not linger.
 mariadb --defaults-extra-file="$creds" --batch --skip-column-names -e "SELECT table_name FROM information_schema.tables WHERE table_schema='$DB_NAME'" "$DB_NAME" \
@@ -124,5 +135,6 @@ run_wp cache flush >/dev/null 2>&1 || true
 run_wp rewrite flush --hard >/dev/null 2>&1 || true
 if [ "$(id -u)" -eq 0 ]; then /usr/local/sbin/cigarholic-cache-purge "$TARGET" >/dev/null 2>&1 || true; else sudo -n /usr/local/sbin/cigarholic-cache-purge "$TARGET" >/dev/null 2>&1 || true; fi
 
-rm -f "$work/db.sql.gz" "$work/uploads.tar.gz"
+rm -f "$work/db.sql.gz" "$work/uploads.tar.gz" "$CRON_PAUSED"
+log "scheduled jobs resumed"
 log "done: $SOURCE_SITE backup $BACKUP restored into $TARGET ($TARGET_HOME). Check the site, then docs/runbooks/health-check.md."

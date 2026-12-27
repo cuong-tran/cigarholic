@@ -50,6 +50,7 @@ by hand, change the template in `infra/` and re-run.
 | --- | --- | --- |
 | `cigarholic-backup.service` failed with exit 2 | B2 credentials not on the server yet | run `backup-restore.yml` → `backup-production` once as root (writes `/etc/cigarholic/backup.env`) |
 | `upload verification failed` | B2 key restricted to another bucket, wrong endpoint | check `B2_S3_ENDPOINT` matches the bucket's region; key must have list/read/write on the bucket |
+| `status` shows `PAUSED` for a site's scheduled jobs | a restore is running, or failed after it started the import | let it finish, or run the restore again; on the server, remove `shared/cron.paused` only after checking that the site holds no live payment keys |
 | Restore drill: images missing on staging | `RESTORE_SKIP_UPLOADS=1`, or the uploads tar was large and the run timed out | re-run `restore-production-to-staging`; the workflow has a 90-minute limit |
 | Restore drill: staging charges real cards | live keys restored with the database | `restore.sh` deletes them and forces test mode; verify under WooCommerce → Payments before testing |
 

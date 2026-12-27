@@ -26,6 +26,7 @@ scheduled_jobs() {
   else
     echo "    cron timer n/a (no systemd)"
   fi
+  [ ! -e "$root/shared/cron.paused" ] || echo "    PAUSED     shared/cron.paused exists (a restore is running or failed): no jobs run"
   [ -e "$root/current/web/wp/wp-load.php" ] || return 0
   case "$(id -un)" in
     root) cmd=(runuser -u "cigarholic-$site" -- "${cmd[@]}") ;;
