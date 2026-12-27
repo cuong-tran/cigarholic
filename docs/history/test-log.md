@@ -6,6 +6,7 @@ What was executed in each session and what it showed, newest first, in the four 
 
 - **Executed and passed:** `composer check`; `actionlint` apart from one SC2337 warning in an unchanged step; `shellcheck -S warning` on the new and changed files (the newer local shellcheck reports SC2337 in unchanged lines); `tests/infra/cron-units.sh` (with a stand-in for GNU `install -D`, no `systemd-analyze` on macOS); the past-due count command on staging.
 - **Could not run here:** PHPUnit and Playwright (no Docker; CI runs them); the units on a real server.
+- **After review:** the unit test compares the whole unit and checks the order of the deploy, install and restore steps; 13 broken copies each fail it. The restore clean-up and key check ran against a temporary local MariaDB with stubbed WP-CLI (clean run passes; silent failures and a missing table abort).
 - **Not implemented:** nothing of WP-03's code. The server runs and the staging check follow the merge.
 
 ## Owner check of the Vietnamese admin on staging (2026-12-27, ORD-17)

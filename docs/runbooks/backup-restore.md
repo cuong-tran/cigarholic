@@ -46,10 +46,18 @@ from `woocommerce_stripe_settings`, PayPal `sandbox_on` with live credentials de
 `woocommerce-ppcp-settings`, `wp cigarholic provision`, cache flush. Afterwards run
 `health-check.md` against staging and record the drill in `docs/history/server-runs.md`.
 
-The script pauses the target site's scheduled jobs (`shared/cron.paused`, OPS-15) before the import
-and resumes them only when it finishes. A failed restore stays paused: run it again, or remove the
-file once the site holds no live payment keys. After a drill, staging runs whatever the production
-database had queued; webhooks and mail settings from production are not neutralised yet (WP-07).
+The script pauses the target site's scheduled jobs (`shared/cron.paused`, OPS-15) before the import.
+**A restore from the other site, the drill included, leaves them paused**: the database holds
+production's queued jobs, webhooks and mail settings, which nothing neutralises yet (WP-07). After
+checking them, resume on the server as `deploy` or root with `rm /var/www/staging/shared/cron.paused`
+(no workflow does this). A restore of a site's own backup resumes by itself; a failed one stays paused.
+
+For a staging target the script then looks in the database for live Stripe keys (WooCommerce gateway
+and Stripe Tax) and PayPal client secrets, and fails, naming the options, if any is left. It does not
+look for other secrets (mail provider, webhooks, other plugins).
+
+The pause stops the timer. It does not stop Action Scheduler's own queue run, which an admin page
+view can start (on staging that request is refused by basic auth).
 
 Restoring into production is refused unless `--i-know-this-overwrites-production` is given and is
 deliberately not offered by the workflow: it is an owner decision, done from the console or a laptop.
@@ -60,9 +68,12 @@ As `deploy` on the server, after the owner's go:
 
 ```bash
 cd /var/www/production && bash current/infra/backup/snapshot.sh production
+touch shared/cron.paused   # no scheduled jobs while the database is replaced (OPS-15)
+while [ "$(systemctl is-active cigarholic-cron-production.service)" = activating ]; do sleep 5; done
 set -a; . shared/.env; set +a
 gunzip -c shared/backups/pre-deploy-<timestamp>.sql.gz | mariadb -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME"
 wp --path=current/web/wp cache flush && sudo -n /usr/local/sbin/cigarholic-cache-purge production
+rm shared/cron.paused      # only after the cache flush; the restored queue runs from here
 ```
 
 ## Verify

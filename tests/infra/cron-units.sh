@@ -18,7 +18,7 @@ log() { :; }
 # shellcheck disable=SC2034 # read by render()
 { HOST=example.test; PHP_SOCKET=/unused; CERT_DIR=/unused; PM_MAX=1; PM_START=1; PM_MIN_SPARE=1; PM_MAX_SPARE=1; HAS_IPV6=1; }
 
-has() { grep -qxF -- "$2" "$1" || fail "$(basename "$1") lacks the line: $2"; }
+directives() { grep -vE '^(#|$)' "$1"; }
 
 for SITE in staging production; do
   # shellcheck disable=SC2034 # both read by render()
@@ -30,16 +30,37 @@ for SITE in staging production; do
   if render "$SERVER_DIR/systemd/cron.service.tpl" "$service"; then fail "an unchanged unit was rewritten"; fi
 
   if grep -q '@@' "$service" "$timer"; then fail "unrendered placeholder"; fi
-  has "$service" "Type=oneshot"
-  has "$service" "ConditionPathExists=!/var/www/$SITE/shared/cron.paused"
-  has "$service" "User=cigarholic-$SITE"
-  has "$service" "Group=cigarholic-$SITE"
-  has "$service" "ConditionPathExists=/var/www/$SITE/current/web/wp/wp-load.php"
-  has "$service" "ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 0 /run/cigarholic-cron-$SITE/lock /usr/local/bin/wp --path=/var/www/$SITE/current/web/wp cron event run --due-now"
-  has "$service" "RuntimeDirectory=cigarholic-cron-$SITE"
-  has "$service" "TimeoutStartSec=10min"
-  has "$timer" "OnCalendar=*-*-* *:*:00"
-  has "$timer" "WantedBy=timers.target"
+  # The whole unit, comments aside: an added, dropped or changed directive fails here.
+  expected_service="[Unit]
+Description=Cigarholic $SITE scheduled jobs (WP-Cron and Action Scheduler)
+After=network-online.target mariadb.service valkey-server.service
+Wants=network-online.target
+ConditionPathExists=/var/www/$SITE/current/web/wp/wp-load.php
+ConditionPathExists=!/var/www/$SITE/shared/cron.paused
+ConditionPathExists=!/var/www/$SITE/shared/cron.deploying
+[Service]
+Type=oneshot
+User=cigarholic-$SITE
+Group=cigarholic-$SITE
+WorkingDirectory=/var/www/$SITE/current
+Environment=WP_CLI_CACHE_DIR=/tmp/wp-cli-cache
+PrivateTmp=true
+NoNewPrivileges=true
+RuntimeDirectory=cigarholic-cron-$SITE
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 0 /run/cigarholic-cron-$SITE/lock /usr/local/bin/wp --path=web/wp cron event run --due-now
+TimeoutStartSec=10min
+Nice=5
+SyslogIdentifier=cigarholic-cron-$SITE"
+  expected_timer="[Unit]
+Description=Run the Cigarholic $SITE scheduled jobs every minute
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+[Install]
+WantedBy=timers.target"
+  [ "$(directives "$service")" = "$expected_service" ] || fail "$SITE service differs: $(diff <(echo "$expected_service") <(directives "$service"))"
+  [ "$(directives "$timer")" = "$expected_timer" ] || fail "$SITE timer differs: $(diff <(echo "$expected_timer") <(directives "$timer"))"
   other=staging; [ "$SITE" = staging ] && other=production
   if grep -q "$other" "$service" "$timer"; then fail "$SITE units name $other"; fi
   grep -qxF "Config::define( 'DISABLE_WP_CRON', true );" "$REPO/config/environments/$SITE.php" \
@@ -57,15 +78,51 @@ for SITE in staging production; do
     echo "ok: $SITE units pass systemd-analyze verify"
   fi
 done
-grep -qF 'render "$SERVER_DIR/systemd/cron.timer.tpl"' "$SERVER_DIR/site.sh" || fail "site.sh does not install the timer"
-grep -qF 'svc enable --now "$CRON_UNIT.timer"' "$SERVER_DIR/site.sh" || fail "site.sh does not enable the timer"
-# A restore pauses the jobs before it imports the database and resumes them only at its end.
+# line_of <file> <fixed string>: number of the first line holding it; fails when there is none.
+line_of() {
+  local n
+  n=$(grep -nF -- "$2" "$1" | head -n1 | cut -d: -f1) || true
+  [ -n "$n" ] || fail "$(basename "$1") lacks: $2"
+  echo "$n"
+}
+# in_order <file> <string>...: each is there, on a later line than the one before.
+in_order() {
+  local file=$1 last=0 n want
+  shift
+  for want in "$@"; do
+    n=$(line_of "$file" "$want") || { echo "$n"; exit 1; }
+    [ "$n" -gt "$last" ] || fail "$(basename "$file"): out of order: $want"
+    last=$n
+  done
+}
+
+in_order "$SERVER_DIR/site.sh" \
+  'render "$SERVER_DIR/systemd/cron.service.tpl"' \
+  'render "$SERVER_DIR/systemd/cron.timer.tpl"' \
+  'svc daemon-reload; fi' \
+  'svc enable --now "$CRON_UNIT.timer"'
+echo "ok: site.sh installs both units"
+
+# The deploy: guard before anything is built, jobs paused from before the database updates until the
+# new release is live, and resumed when the deploy fails.
+deploy="$REPO/infra/deploy/deploy.php"
+tasks="$work/tasks"
+sed -n "/^task('deploy', \[/,/^\]);/p" "$deploy" >"$tasks"
+in_order "$tasks" "'cigarholic:guard'," "'cigarholic:cron-timer'," "'deploy:prepare'," "'cigarholic:cron:pause'," \
+  "'cigarholic:wp:prepare'," "'deploy:symlink'," "'cigarholic:cron:resume',"
+failed="$work/failed"
+sed -n "/^after('deploy:failed'/,/^});/p" "$deploy" >"$failed"
+line_of "$failed" "invoke('cigarholic:cron:resume')" >/dev/null
+in_order "$deploy" "task('cigarholic:cron:pause'" "touch {{deploy_path}}/shared/cron.deploying" \
+  'is-active cigarholic-cron-{{site}}.service' "task('cigarholic:cron:resume'" "rm -f {{deploy_path}}/shared/cron.deploying"
+echo "ok: deploy.php guards, pauses and resumes the jobs"
+
+# A restore pauses the jobs and waits before it imports, drops cached options, and resumes only a
+# same-site restore, after the check for live payment keys.
 restore="$REPO/infra/backup/restore.sh"
-line_of() { grep -nF -- "$1" "$restore" | head -n1 | cut -d: -f1; }
-pause=$(line_of 'touch "$CRON_PAUSED"'); import=$(line_of 'gunzip -c "$work/db.sql.gz"')
-cleanup=$(line_of 'run_wp cigarholic provision'); resume=$(line_of '"$work/uploads.tar.gz" "$CRON_PAUSED"')
-[ -n "$pause" ] && [ -n "$import" ] && [ -n "$cleanup" ] && [ -n "$resume" ] || fail "restore.sh: pause or resume not found"
-[ "$pause" -lt "$import" ] && [ "$cleanup" -lt "$resume" ] || fail "restore.sh: jobs are not paused around the import"
-grep -qF 'CRON_PAUSED="$ROOT/shared/cron.paused"' "$restore" || fail "restore.sh and the unit name different pause files"
+in_order "$restore" 'CRON_PAUSED="$ROOT/shared/cron.paused"' 'touch "$CRON_PAUSED"' \
+  'is-active "cigarholic-cron-$TARGET.service"' 'gunzip -c "$work/db.sql.gz"' 'run_wp cache flush >/dev/null || die' \
+  'run_wp cigarholic provision' "REGEXP '(sk|rk)_live_" 'if [ "$SOURCE_SITE" = "$TARGET" ]; then' 'rm -f "$CRON_PAUSED"'
+[ "$(grep -c 'rm .*"\$CRON_PAUSED"' "$restore")" = 1 ] || fail "restore.sh removes the pause in more than one place"
 echo "ok: restore.sh pauses the jobs around the import"
 echo "ALL PASSED"

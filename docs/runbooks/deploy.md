@@ -39,7 +39,11 @@ gh workflow run deploy-production.yml -f tag=v1.2.0
 
 A branch name is refused in the workflow and again in the recipe (`cigarholic:guard`).
 
-The recipe also refuses a production deploy while `cigarholic-cron-production.timer` is not active (`cigarholic:cron-timer`, OPS-15): the release switches WordPress's page-view cron off, so the timer must be there first. Run `infra-provision.yml` → `site-production` once, then deploy.
+The recipe also refuses a production deploy while `cigarholic-cron-production.timer` is not active (`cigarholic:cron-timer`, OPS-15): the release switches WordPress's page-view cron off, so the timer must be there first. Run `infra-provision.yml` → `site-production` once, then deploy. The refusal comes before a release is built; the workflow's `.env` upsert runs earlier and has already happened, as with any other failed deploy.
+
+**To stop a site's scheduled jobs, create `/var/www/<site>/shared/cron.paused` and remove it afterwards. Do not stop or disable the timer:** that blocks the next production deploy, the fix included. A deploy warns while the file exists. If the timer is missing or stopped, `site-<site>` installs and starts it again. That action needs `SSH_USER=root`: once root login is off (`disable-root-login`), no workflow can install or repair the timer, only the provider console.
+
+Each deploy also pauses the jobs itself (`shared/cron.deploying`) from before the database updates until the new release is live, so the old code never takes the new release's queued updates. A deploy that is cancelled or cut off can leave that file behind: the next successful deploy removes it.
 
 ## First deploy of a site
 

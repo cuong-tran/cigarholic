@@ -11,6 +11,8 @@ Wants=network-online.target
 ConditionPathExists=@@ROOT@@/current/web/wp/wp-load.php
 # Skipped while a restore is rewriting the database: infra/backup/restore.sh creates and removes this file.
 ConditionPathExists=!@@ROOT@@/shared/cron.paused
+# The same, while a deploy updates the database ahead of the live code (infra/deploy/deploy.php).
+ConditionPathExists=!@@ROOT@@/shared/cron.deploying
 
 [Service]
 Type=oneshot
@@ -25,7 +27,8 @@ NoNewPrivileges=true
 # hand with the same lock file. A run that finds the lock taken ends successfully and does nothing.
 RuntimeDirectory=cigarholic-cron-@@SITE@@
 RuntimeDirectoryPreserve=yes
-ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 0 /run/cigarholic-cron-@@SITE@@/lock /usr/local/bin/wp --path=@@ROOT@@/current/web/wp cron event run --due-now
+# --path is relative to WorkingDirectory, so a run that spans a deploy stays in the release it started in.
+ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 0 /run/cigarholic-cron-@@SITE@@/lock /usr/local/bin/wp --path=web/wp cron event run --due-now
 # A stuck job is stopped here; the next minute starts a new run.
 TimeoutStartSec=10min
 Nice=5

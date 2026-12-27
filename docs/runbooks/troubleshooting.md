@@ -32,7 +32,7 @@ by hand, change the template in `infra/` and re-run.
 | Object cache mixes sites | `WP_REDIS_PREFIX` identical | `.env` has `cigarholic_staging` / `cigarholic_production`; `env-upsert.sh <site> WP_REDIS_PREFIX=...` |
 | Mail not sent on staging | `POSTMARK_SERVER_TOKEN` empty in `.env` | set `STAGING_POSTMARK_SERVER_TOKEN`, re-run the staging deploy (upsert happens first) |
 | "Action Scheduler: past-due actions found", scheduled posts or emails late | the site's timer is not installed or its runs fail | `status` action ("cron timer", "last run", "past due"); `journalctl -u cigarholic-cron-<site> -n 50`; `site-<site>` installs and enables the timer |
-| Production deploy stops with "cigarholic-cron-production.timer is not active" | the timer was never installed, or was stopped | `infra-provision.yml` → `site-production`, then deploy again |
+| Production deploy stops with "cigarholic-cron-production.timer is not active" | the timer was never installed, or was stopped | `infra-provision.yml` → `site-production` (needs `SSH_USER=root`; after `disable-root-login`, the provider console), then deploy again. To stop jobs use `shared/cron.paused`, never the timer |
 | Staging asks for a password on webhooks | path not in the `$cigarholic_staging_auth` map | add the exact path to `cigarholic-common.conf`; Stripe uses `?wc-api=wc_stripe`, PayPal `/wp-json/paypal/v1/incoming` |
 
 ## TLS and DNS
@@ -50,7 +50,7 @@ by hand, change the template in `infra/` and re-run.
 | --- | --- | --- |
 | `cigarholic-backup.service` failed with exit 2 | B2 credentials not on the server yet | run `backup-restore.yml` → `backup-production` once as root (writes `/etc/cigarholic/backup.env`) |
 | `upload verification failed` | B2 key restricted to another bucket, wrong endpoint | check `B2_S3_ENDPOINT` matches the bucket's region; key must have list/read/write on the bucket |
-| `status` shows `PAUSED` for a site's scheduled jobs | a restore is running, or failed after it started the import | let it finish, or run the restore again; on the server, remove `shared/cron.paused` only after checking that the site holds no live payment keys |
+| `status` shows `PAUSED` for a site's scheduled jobs | `cron.paused`: a restore of the other site's backup (stays paused on purpose), a failed restore, or set by hand. `cron.deploying`: a deploy is running or was cut off | for `cron.paused`, check the queue, webhooks, mail settings and that no live payment key is left, then remove it on the server; for `cron.deploying`, deploy again |
 | Restore drill: images missing on staging | `RESTORE_SKIP_UPLOADS=1`, or the uploads tar was large and the run timed out | re-run `restore-production-to-staging`; the workflow has a 90-minute limit |
 | Restore drill: staging charges real cards | live keys restored with the database | `restore.sh` deletes them and forces test mode; verify under WooCommerce → Payments before testing |
 

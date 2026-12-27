@@ -85,12 +85,12 @@ fi
 creds=$(mktemp); trap 'rm -f "$creds"' EXIT
 printf '[client]\nuser=%s\npassword=%s\nhost=%s\n' "$DB_USER" "$DB_PASSWORD" "${DB_HOST:-localhost}" >"$creds"; chmod 600 "$creds"
 
-# Pause the site's scheduled jobs (OPS-15): the backup brings the source's queued jobs and, until the
-# clean-up below, its payment keys. The file is removed only when this script gets to the end, so a
-# failed restore stays paused.
+# Pause the site's scheduled jobs (OPS-15): the backup brings the source's queued jobs, webhooks, mail
+# settings and payment keys. The file is removed at the end only when source and target are the same site;
+# a failed restore, or one from the other site, stays paused.
 CRON_PAUSED="$ROOT/shared/cron.paused"
 touch "$CRON_PAUSED"
-log "scheduled jobs paused ($CRON_PAUSED); if this restore fails they stay paused until a restore succeeds or the file is removed"
+log "scheduled jobs paused ($CRON_PAUSED)"
 while [ "$(systemctl is-active "cigarholic-cron-$TARGET.service" 2>/dev/null)" = activating ]; do
   log "waiting for the running scheduled jobs to finish"
   sleep 5
@@ -101,6 +101,8 @@ log "importing database into $DB_NAME"
 mariadb --defaults-extra-file="$creds" --batch --skip-column-names -e "SELECT table_name FROM information_schema.tables WHERE table_schema='$DB_NAME'" "$DB_NAME" \
   | sed 's/.*/DROP TABLE IF EXISTS `&`;/' | { echo "SET FOREIGN_KEY_CHECKS=0;"; cat; } | mariadb --defaults-extra-file="$creds" "$DB_NAME"
 gunzip -c "$work/db.sql.gz" | mariadb --defaults-extra-file="$creds" --default-character-set=utf8mb4 "$DB_NAME"
+# Options cached from the replaced database would otherwise be read, and written back, by what follows.
+run_wp cache flush >/dev/null || die "cannot flush the object cache after the import; scheduled jobs stay paused"
 
 if [ "$TARGET_HOME" != "$SOURCE_HOME" ]; then
   log "search-replace $SOURCE_HOME -> $TARGET_HOME"
@@ -117,24 +119,41 @@ if [ "${RESTORE_SKIP_UPLOADS:-0}" != 1 ] && [ -s "$work/uploads.tar.gz" ]; then
 fi
 
 if [ "$TARGET" = staging ]; then
-  log "re-asserting staging safety: no indexing, payment gateways in test/sandbox mode without live keys"
+  log "re-asserting staging safety: no indexing, payment gateways without live keys"
+  prefix=$(env_value DB_PREFIX); prefix=${prefix:-wp_}
+  sql() { mariadb --defaults-extra-file="$creds" --batch --skip-column-names -e "$1" "$DB_NAME"; }
   run_wp option update blog_public 0 >/dev/null || true
   # Stripe: live keys live in wp_options when the owner connected the account; staging must never hold them.
   if run_wp option get woocommerce_stripe_settings --format=json >/dev/null 2>&1; then
     run_wp option patch update woocommerce_stripe_settings testmode yes >/dev/null || true
-    for k in secret_key publishable_key webhook_secret account_id; do run_wp option patch delete woocommerce_stripe_settings "$k" >/dev/null 2>&1 || true; done
+    for k in secret_key publishable_key webhook_secret webhook_data refresh_token account_id; do run_wp option patch delete woocommerce_stripe_settings "$k" >/dev/null 2>&1 || true; done
   fi
-  if run_wp option get woocommerce-ppcp-settings --format=json >/dev/null 2>&1; then
-    run_wp option patch update woocommerce-ppcp-settings sandbox_on 1 >/dev/null || true
-    for k in client_id client_secret merchant_id merchant_email; do run_wp option patch delete woocommerce-ppcp-settings "$k" >/dev/null 2>&1 || true; done
-  fi
+  # PayPal Payments keeps the connection in -data-common; -settings is the older layout. Drop both.
+  for o in woocommerce-ppcp-data-common woocommerce-ppcp-settings; do run_wp option delete "$o" >/dev/null 2>&1 || true; done
+  # Stripe Tax has its own table (absent until the plugin was activated).
+  sql "DELETE FROM \`${prefix}stripe_tax_for_wc_options\` WHERE option_name IN ('live_mode_secret_key','live_mode_account_id')" >/dev/null 2>&1 || true
   run_wp cigarholic provision >/dev/null 2>&1 || log "wp cigarholic provision not available yet; staging settings not re-applied by it"
+
+  # Every step above may have failed quietly, so look at the database itself. Names only are printed.
+  tables=$(sql "SELECT table_name FROM information_schema.tables WHERE table_schema='$DB_NAME' AND table_name IN ('${prefix}options','${prefix}stripe_tax_for_wc_options')")
+  [ -n "$tables" ] || die "cannot check for live payment keys: no options table; scheduled jobs stay paused"
+  for t in $tables; do
+    left=$(sql "SELECT option_name FROM \`$t\` WHERE option_value REGEXP '(sk|rk)_live_[A-Za-z0-9]|client_secret[a-z_]*\";s:[1-9]'")
+    [ -z "$left" ] || die "live payment credentials are still in $t (options: ${left//$'\n'/ }). Remove them before the site is used; scheduled jobs stay paused."
+  done
+  log "no live payment keys found"
 fi
 
 run_wp cache flush >/dev/null 2>&1 || true
 run_wp rewrite flush --hard >/dev/null 2>&1 || true
 if [ "$(id -u)" -eq 0 ]; then /usr/local/sbin/cigarholic-cache-purge "$TARGET" >/dev/null 2>&1 || true; else sudo -n /usr/local/sbin/cigarholic-cache-purge "$TARGET" >/dev/null 2>&1 || true; fi
 
-rm -f "$work/db.sql.gz" "$work/uploads.tar.gz" "$CRON_PAUSED"
-log "scheduled jobs resumed"
+rm -f "$work/db.sql.gz" "$work/uploads.tar.gz"
+if [ "$SOURCE_SITE" = "$TARGET" ]; then
+  rm -f "$CRON_PAUSED"
+  log "scheduled jobs resumed"
+else
+  log "scheduled jobs stay PAUSED: the database holds $SOURCE_SITE's queued jobs, webhooks and mail settings."
+  log "To resume, after checking them, on the server as deploy or root: rm $CRON_PAUSED"
+fi
 log "done: $SOURCE_SITE backup $BACKUP restored into $TARGET ($TARGET_HOME). Check the site, then docs/runbooks/health-check.md."
