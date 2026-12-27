@@ -14,7 +14,7 @@ Last updated: 2026-11-13 (project revision).
 - [ ] Unfinished parts are behind a toggle that is off, and listed as pending.
 - [ ] Custom code that touches orders is idempotent and uses WooCommerce's CRUD only.
 - [ ] Any new plugin has its row in `docs/plugins.md`, a justification, and the count is 15 or fewer.
-- [ ] `CHANGELOG.md` has the entry; `docs/versions.md`, `docs/plugins.md`, `docs/manager-guide.md` updated where they apply.
+- [ ] `CHANGELOG.md` has the entry; `docs/versions.md`, `docs/plugins.md`, `docs/store-guide.en.md` and `docs/store-guide.vi.md` updated where they apply.
 - [ ] No secret, dump, upload or generated file in the diff; nothing confidential in the text (the repository is public).
 - [ ] The `code-review` and `security-review` skills ran on the change; real findings are fixed, the rest are listed in the PR with the reason.
 - [ ] No wording or image that implies tobacco is sold, no age gate, nothing that reads as "Made in USA".

@@ -4,6 +4,10 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added
+
+- **Store management guide in English and Vietnamese** (ORD-05). `docs/store-guide.en.md` and `docs/store-guide.vi.md` cover the manager's day-to-day work (products, stock, orders, refunds, customers, payments, shipping, tax, coupons, emails, content, reports, service, maintenance, checklists, troubleshooting, glossary); `docs/manager-guide.md` now only points to it. No screenshots yet, and screens that need a running site are marked "to confirm on staging". Documents only.
+
 ### Fixed
 
 - **The product import template names the store's shipping classes** (CAT-10, SHP-02). It and `docs/catalog.md` said `Humidor`, `Oversized humidor` and `Accessory`; provisioning creates `Humidors`, `Cabinet humidors (oversized)` and `Accessories`. The importer created a second class for each unknown name, with no flat-rate cost, so an imported accessory shipped for 0 instead of the accessory rate. The names now come from `DataModel::SHIPPING_CLASSES`, which provisioning and the seed read and a test compares the template and the guide with. A file made from the old template must be corrected before it is imported, and a store that already imported one needs the products moved back (check: `wp term list product_shipping_class --fields=term_id,slug,name,count`; only `humidor`, `oversized-humidor` and `accessory` belong there).
