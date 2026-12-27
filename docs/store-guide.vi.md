@@ -160,7 +160,7 @@ Tài liệu dành cho quản lý cửa hàng: cách vận hành cửa hàng tron
 - Cửa hàng chưa mở bán. Khách ghé thăm thấy trang "sắp ra mắt"; nhân viên đã đăng nhập thấy toàn bộ cửa hàng.
 - Thanh toán bằng thẻ và PayPal, thuế bán hàng, việc gửi email, thông báo cookie và Google Analytics đều chưa được thiết lập.
 - Chưa có sản phẩm thật. Bản thử nghiệm của website (gọi là staging) có sản phẩm mẫu.
-- Một số điều mô tả ở đây đang có trên staging và sẽ lên website chính thức ở bản phát hành kế tiếp: số theo dõi kèm email giao hàng, và khu quản trị tiếng Việt.
+- Số theo dõi kèm email giao hàng, và khu quản trị tiếng Việt, đã có trên website chính thức từ bản phát hành v0.5.0 (ngày 27/12/2026).
 
 ## 1. Bắt đầu
 
@@ -1016,7 +1016,7 @@ Xin ảnh kiện, bao bì và chỗ hỏng, và nhắc khách giữ bao bì. Xem
 
 Cửa hàng hẹn giờ chạy một số việc: hủy đơn chưa trả, gửi vài email, bắt đầu và kết thúc giảm giá. **WooCommerce → Trạng thái → Hành động theo lịch trình** liệt kê chúng. Vài việc đang chờ là bình thường. Nhiều việc **thất bại**, hoặc việc chờ đã quá giờ, nghĩa là có vấn đề: báo lập trình viên.
 
-Bộ hẹn giờ trên máy chủ để chạy chúng đúng phút **chưa hoạt động** trên cả hai website, nên việc theo giờ có thể trễ hoặc không chạy, nhất là trên staging.
+Bộ hẹn giờ trên máy chủ để chạy chúng đúng phút **chưa hoạt động** trên website chính thức, nên việc theo giờ ở đó có thể trễ hoặc không chạy.
 
 ### 15.3 Nhật ký
 

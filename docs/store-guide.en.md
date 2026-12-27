@@ -160,7 +160,7 @@ This is the manager handbook (feature ORD-05). The Vietnamese edition, [store-gu
 - The store has not opened. Visitors see a "coming soon" page; staff who are logged in see the whole shop.
 - Card and PayPal payments, sales tax, delivery of emails, the cookie notice and Google Analytics are not set up yet.
 - There are no real products yet. The test copy of the site (called staging) has sample products.
-- Some things described here are on staging and reach the live site with the next release: tracking numbers with the shipping email, and WP admin in Vietnamese.
+- Tracking numbers with the shipping email, and WP admin in Vietnamese, are on the live site since release v0.5.0 (27 December 2026).
 
 ## 1. Getting started
 
@@ -1016,7 +1016,7 @@ Ask for photos of the parcel, the packaging and the damage, and keep the packagi
 
 The store does things later: cancels unpaid orders, sends some emails, starts and ends sales. **WooCommerce → Status → Scheduled Actions** shows them. A few pending entries are normal. Many **Failed**, or old **Pending** ones past their time, means something is wrong: tell a developer.
 
-The server timer that runs these on the minute is **not active yet** on either site, so timed actions can be late or not run at all, especially on staging.
+The server timer that runs these on the minute is **not active yet** on the live site, so timed actions there can be late or not run at all.
 
 ### 15.3 Logs
 
