@@ -67,3 +67,4 @@ Every PR squash-merged to `main` with CI green, in order. Moved here from `docs/
 | #93 | docs | Staging record of #90, #94 and #97 (`046e736`, 2026-12-25; documents only, so no staging deploy) |
 | #98 | FND-04 | `v0.5.0` release preparation: changelog section, A11, release checks and the independent security review record (`83543a3`, 2026-12-27; documents only) |
 | #99 | OPS-07 | Two-factor off on production until launch (DEC-43); staging deploy run 52135383602, release 29 (`f24c71b`, 2026-12-27) |
+| #100 | FND-04 | Names `f24c71b` as the commit to tag for `v0.5.0` (`a16e4aa`, 2026-12-27; documents only) |
