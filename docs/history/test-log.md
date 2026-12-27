@@ -2,6 +2,12 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Scheduled jobs from the system clock (2026-12-27, OPS-15, local Mac without Docker)
+
+- **Executed and passed:** `composer check`; `actionlint` apart from one SC2337 warning in an unchanged step; `shellcheck -S warning` on the new and changed files (the newer local shellcheck reports SC2337 in unchanged lines); `tests/infra/cron-units.sh` (with a stand-in for GNU `install -D`, no `systemd-analyze` on macOS); the past-due count command on staging.
+- **Could not run here:** PHPUnit and Playwright (no Docker; CI runs them); the units on a real server.
+- **Not implemented:** nothing of WP-03's code. The server runs and the staging check follow the merge.
+
 ## Owner check of the Vietnamese admin on staging (2026-12-27, ORD-17)
 
 - **Executed and passed (by the owner, reported through the manager session):** logged in on staging, the Vietnamese WP admin looks good. Complianz screens are English, as expected: there is no Vietnamese pack (`docs/plugins.md`, `docs/manager-guide.md`).

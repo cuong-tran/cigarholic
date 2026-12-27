@@ -19,6 +19,7 @@ with separate system user, database, database user, PHP-FPM pool, `.env`, Nginx 
 | rclone | `rclone` | — | B2 uploads (`infra/backup/backup.sh`) |
 | WP-CLI 2.12, Composer 2.8 | phars in `/usr/local/bin` (`wp` is a wrapper around `wp-cli.phar` that silences PHP 8.5 deprecations for the CLI process only) | `provision.sh` | checksum verified |
 | Backup timer | `cigarholic-backup.timer` 03:17 UTC | `provision.sh` | `/usr/local/bin/cigarholic-backup production` |
+| Scheduled jobs (OPS-15) | `cigarholic-cron-<site>.timer`, every minute | `site.sh` (`infra/server/systemd/cron.*.tpl`) | runs `wp cron event run --due-now` as `cigarholic-<site>`, under a lock, stopped after 10 minutes; this includes Action Scheduler's queue. `DISABLE_WP_CRON` is on for staging and production, so page views start no jobs. `journalctl -u cigarholic-cron-<site>`; the `status` action shows the last run and the past-due count |
 
 Paths: `/var/www/<site>/{releases,shared,current,letsencrypt}`; logs in `/var/log/nginx/cigarholic-<site>.*.log`
 (fail2ban reads these) and `/var/www/<site>/shared/logs/` (WordPress `debug.log`, `php-error.log`,
@@ -30,7 +31,7 @@ Paths: `/var/www/<site>/{releases,shared,current,letsencrypt}`; logs in `/var/lo
 | --- | --- | --- |
 | `root` | provisioning (`provision`, `site-*`, `disable-root-login` actions) | everything; key only |
 | `deploy` | Deployer, WP-CLI, backups, `env-upsert.sh` | owns `/var/www/<site>`; `sudo` only for `systemctl reload php8.5-fpm|nginx`, `nginx -t`, `certbot`, `cigarholic-cache-purge <site>` |
-| `cigarholic-staging`, `cigarholic-production` | PHP-FPM pool | read the release, write `shared/web/app/uploads`, `shared/logs`, `shared/sessions` (ACLs) |
+| `cigarholic-staging`, `cigarholic-production` | PHP-FPM pool, scheduled jobs | read the release, write `shared/web/app/uploads`, `shared/logs`, `shared/sessions` (ACLs) |
 | `www-data` | Nginx | read the release, write its cache |
 
 `SSH_USER` stays `root` until the owner has verified a deploy as `deploy`; `disable-root-login` then

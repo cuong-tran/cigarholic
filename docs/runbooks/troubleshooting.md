@@ -31,6 +31,8 @@ by hand, change the template in `infra/` and re-run.
 | `wp redis enable` failed warning | Valkey down or `php8.5-redis` missing | `systemctl status valkey-server`; `php -m | grep redis` |
 | Object cache mixes sites | `WP_REDIS_PREFIX` identical | `.env` has `cigarholic_staging` / `cigarholic_production`; `env-upsert.sh <site> WP_REDIS_PREFIX=...` |
 | Mail not sent on staging | `POSTMARK_SERVER_TOKEN` empty in `.env` | set `STAGING_POSTMARK_SERVER_TOKEN`, re-run the staging deploy (upsert happens first) |
+| "Action Scheduler: past-due actions found", scheduled posts or emails late | the site's timer is not installed or its runs fail | `status` action ("cron timer", "last run", "past due"); `journalctl -u cigarholic-cron-<site> -n 50`; `site-<site>` installs and enables the timer |
+| Production deploy stops with "cigarholic-cron-production.timer is not active" | the timer was never installed, or was stopped | `infra-provision.yml` → `site-production`, then deploy again |
 | Staging asks for a password on webhooks | path not in the `$cigarholic_staging_auth` map | add the exact path to `cigarholic-common.conf`; Stripe uses `?wc-api=wc_stripe`, PayPal `/wp-json/paypal/v1/incoming` |
 
 ## TLS and DNS
@@ -66,5 +68,6 @@ by hand, change the template in `infra/` and re-run.
 - PHP: `/var/www/<site>/shared/logs/php-error.log`, `php-slow.log`
 - WordPress (staging only): `/var/www/<site>/shared/logs/debug.log`; WooCommerce → Status → Logs (`cigarholic` source)
 - Deploys: GitHub Actions run logs (`gh run view <id> --log`); `/var/www/<site>/.dep/releases_log`
+- Scheduled jobs: `journalctl -u cigarholic-cron-<site>`
 - Backups: `journalctl -u cigarholic-backup`; `/var/www/production/shared/backups/last-backup.txt`
 - fail2ban: `/var/log/fail2ban.log`; MariaDB slow queries: `/var/log/mysql/mariadb-slow.log`

@@ -4,6 +4,10 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Fixed
+
+- **Scheduled jobs run from the server's clock** (OPS-15). A systemd timer per site runs the due WordPress cron events, Action Scheduler's queue included, every minute; page views no longer start them (`DISABLE_WP_CRON` on staging and production). The `status` report shows each site's last run and past-due actions, and a production deploy refuses to start while the timer is not active. **Before the release that carries this: run `infra-provision.yml` → `site-production` once** (`docs/OWNER-ACTIONS.md` A13). The first runs work off whatever has queued up since the site was installed.
+
 ## [0.5.0] - 2026-12-25
 
 Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The commit to tag is the merge commit of the OPS-07 change that switches two-factor off on production, once Deploy staging has succeeded on it (`docs/OWNER-ACTIONS.md` A11). After `1b6c5f6` the only other changes on `main` are documents. Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).

@@ -15,3 +15,5 @@ Config::define( 'WP_DEBUG_DISPLAY', false );
 Config::define( 'WP_DEBUG_LOG', env( 'WP_DEBUG_LOG' ) ?: dirname( __DIR__, 2 ) . '/logs/debug.log' );
 Config::define( 'SCRIPT_DEBUG', false );
 Config::define( 'FORCE_SSL_ADMIN', true );
+// Scheduled jobs run from the server's clock, not from page views (OPS-15, infra/server/systemd/).
+Config::define( 'DISABLE_WP_CRON', true );

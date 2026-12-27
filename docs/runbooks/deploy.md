@@ -39,6 +39,8 @@ gh workflow run deploy-production.yml -f tag=v1.2.0
 
 A branch name is refused in the workflow and again in the recipe (`cigarholic:guard`).
 
+The recipe also refuses a production deploy while `cigarholic-cron-production.timer` is not active (`cigarholic:cron-timer`, OPS-15): the release switches WordPress's page-view cron off, so the timer must be there first. Run `infra-provision.yml` → `site-production` once, then deploy.
+
 ## First deploy of a site
 
 1. `infra-provision.yml` → `provision`, then `site-staging` / `site-production` (creates user,

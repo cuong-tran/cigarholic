@@ -103,6 +103,16 @@ task('cigarholic:guard', function () use ($deployHost) {
     info(parse('deploying {{target}} to {{site}} ({{site_url}}) as ' . run('id -un')));
 });
 
+// Production only. A release sets DISABLE_WP_CRON (OPS-15), so without the server's timer nothing would
+// run scheduled jobs: stop before anything changes. Staging is not checked, because merging deploys it
+// before `site-staging` can have installed the timer, and nothing drives its cron until then anyway.
+desc('Refuses a production deploy while the scheduled-jobs timer is not running');
+task('cigarholic:cron-timer', function () {
+    if (!test('systemctl is-active --quiet cigarholic-cron-{{site}}.timer')) {
+        throw new ConfigurationException(parse('cigarholic-cron-{{site}}.timer is not active: run infra-provision.yml with action site-{{site}} first, then deploy again.'));
+    }
+})->select('stage=production');
+
 // ---------------------------------------------------------------------------------------------
 // Database snapshot before anything touches the schema (production only)
 // ---------------------------------------------------------------------------------------------
@@ -221,6 +231,7 @@ task('cigarholic:health', function () {
 desc('Deploys the site: prepare release, vendors, snapshot (production), WordPress updates, switch, health check');
 task('deploy', [
     'cigarholic:guard',
+    'cigarholic:cron-timer',    // production only: the timer must run before the release disables page-view cron
     'deploy:prepare',           // info, setup, lock, release, update_code, env, shared, writable
     'deploy:vendors',           // composer install --no-dev --prefer-dist --no-interaction
     'cigarholic:snapshot',      // production only, before the schema changes
