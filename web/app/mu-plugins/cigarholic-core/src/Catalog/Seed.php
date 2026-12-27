@@ -38,15 +38,6 @@ final class Seed implements Feature {
 	public const SOURCE_META = '_cigarholic_seed_source';
 
 	/**
-	 * Shipping classes: slug => name (D-05).
-	 */
-	public const SHIPPING_CLASSES = array(
-		'humidor'           => 'Humidor',
-		'oversized-humidor' => 'Oversized humidor',
-		'accessory'         => 'Accessory',
-	);
-
-	/**
 	 * Feature ID.
 	 *
 	 * @return string
@@ -114,7 +105,7 @@ final class Seed implements Feature {
 		DataModel::ensure();
 		$summary['log'][] = 'data model ensured';
 
-		foreach ( self::SHIPPING_CLASSES as $slug => $name ) {
+		foreach ( DataModel::SHIPPING_CLASSES as $slug => $name ) {
 			DataModel::ensure_term( 'product_shipping_class', $slug, $name, $summary['log'] );
 		}
 

@@ -241,3 +241,10 @@ Host: macOS, PHP 8.6.0 (the project targets 8.3 to 8.5; WooCommerce 11.2.2 raise
 - **Executed and failed (expected, owner action):** `infra-provision.yml` → `status` on 2026-10-31: SSH host key mismatch against the pinned `SSH_KNOWN_HOSTS` (server reinstalled after the scan); the workflow refused to connect, which is the intended behaviour of host-key pinning.
 - **Could not run here:** anything on the VPS beyond that check (no SSH from the sandbox by design): provisioning, Deployer end to end, Let's Encrypt, backups to B2; Stripe/PayPal test checkout (staging only, test keys not yet provided); the storefront smoke test end to end (needs seeded products from CAT-03); axe/Lighthouse budgets.
 - **Not implemented yet:** ORD-05 full manager guide (grows per feature), OPS-06 monitoring runbook, the PHP 8.5 gate on staging (needs the server).
+
+## 2026-12-28, CAT-10 shipping class names (Mac without Docker: PHP 8.6.0, throwaway local MariaDB)
+
+- **Executed and failed, as intended:** `CatalogCsvTest` with the new assertions on the unfixed code: 2 failures (the template names `Humidor`, `Oversized humidor`, `Accessory`; after provisioning, the imported humidor gets class `humidor-2`).
+- **Executed and passed:** after the fix, PHPUnit 134 tests, 133 pass; `composer check` clean; `scripts/i18n.sh --check` clean.
+- **Executed and failed, unrelated:** `OrderNextStepsTest::test_block_render`, also on the unchanged code here: a PHP 8.6 deprecation from WooCommerce is printed into the rendered block. CI runs 8.5 and 8.4.
+- **Could not run here:** Playwright; any check of staging or production.
