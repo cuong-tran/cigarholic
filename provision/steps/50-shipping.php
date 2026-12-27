@@ -15,6 +15,7 @@
  * @package Cigarholic
  */
 
+use Cigarholic\Core\Catalog\DataModel;
 use Cigarholic\Core\Provision\Context;
 
 return static function ( Context $ctx ): void {
@@ -23,12 +24,16 @@ return static function ( Context $ctx ): void {
 		return;
 	}
 
-	// Shipping classes (product_shipping_class terms).
-	$classes = array(
-		'humidor'           => $ctx->term( 'product_shipping_class', 'humidor', 'Humidors', array( 'description' => 'Desktop and travel humidors, cigar boxes: shipping priced into the product.' ) ),
-		'oversized-humidor' => $ctx->term( 'product_shipping_class', 'oversized-humidor', 'Cabinet humidors (oversized)', array( 'description' => 'Cabinet humidors and other oversized pieces: freight or oversized parcel, priced into the product.' ) ),
-		'accessory'         => $ctx->term( 'product_shipping_class', 'accessory', 'Accessories', array( 'description' => 'Humidification, hygrometers, trays and other small items: flat rate.' ) ),
+	// Shipping classes (product_shipping_class terms), named in DataModel.
+	$descriptions = array(
+		'humidor'           => 'Desktop and travel humidors, cigar boxes: shipping priced into the product.',
+		'oversized-humidor' => 'Cabinet humidors and other oversized pieces: freight or oversized parcel, priced into the product.',
+		'accessory'         => 'Humidification, hygrometers, trays and other small items: flat rate.',
 	);
+	$classes      = array();
+	foreach ( DataModel::SHIPPING_CLASSES as $slug => $name ) {
+		$classes[ $slug ] = $ctx->term( 'product_shipping_class', $slug, $name, array( 'description' => $descriptions[ $slug ] ) );
+	}
 
 	// Placeholder rates until L-07 (prices, shipping rates and free-shipping rule).
 	$class_costs = array(

@@ -35,6 +35,17 @@ final class DataModel implements Feature {
 	public const NONCE_FIELD  = 'cigarholic_specs_nonce';
 
 	/**
+	 * Shipping classes (D-05, SHP-02): slug => name. Provisioning step 50 creates and prices them. The CSV
+	 * importer matches a class by name and creates a missing one, which has no flat-rate cost, so the import
+	 * template and docs/catalog.md use these names (checked by CatalogCsvTest).
+	 */
+	public const SHIPPING_CLASSES = array(
+		'humidor'           => 'Humidors',
+		'oversized-humidor' => 'Cabinet humidors (oversized)',
+		'accessory'         => 'Accessories',
+	);
+
+	/**
 	 * Product categories: slug => name. Flat, slugs fixed before product entry (ADR 0002).
 	 */
 	public const CATEGORIES = array(

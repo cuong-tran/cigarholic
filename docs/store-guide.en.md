@@ -467,7 +467,7 @@ The starting template is [`docs/templates/products-import-template.csv`](templat
 
 **Updating existing products can overwrite good data.** Keep only the **ID** or **SKU** column plus the columns you are changing, and delete the others. Never re-import an old export with its **Stock** column: it puts the old stock back. An empty **Stock** cell turns stock tracking off and, unless the file says otherwise, marks the product in stock. An empty **Shipping class** cell removes the class, so the product ships free. Other empty cells in imported columns can clear the value.
 
-Important: the **Shipping class** column must contain exactly the names shown at **WooCommerce → Settings → Shipping → Classes**. A different spelling creates a new class with no cost, and those products ship free. The template file and `docs/catalog.md` currently use shorter names than the store's classes (a correction is in progress): replace them with the store's names. The import does not check the SKU format.
+Important: the **Shipping class** column must contain exactly the names shown at **WooCommerce → Settings → Shipping → Classes**. A different spelling creates a new class with no cost, and those products ship free. The names are **Humidors**, **Cabinet humidors (oversized)** and **Accessories**; the template file and `docs/catalog.md` use these. Check any file made from an older copy of the template. The import does not check the SKU format.
 
 ### 3.8 Sample products
 

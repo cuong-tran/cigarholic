@@ -467,7 +467,7 @@ Tệp mẫu là [`docs/templates/products-import-template.csv`](templates/produc
 
 **Cập nhật sản phẩm đã có có thể ghi đè dữ liệu đúng.** Chỉ giữ cột **ID** hoặc **SKU** cùng những cột bạn muốn đổi, xóa các cột khác. Không bao giờ nhập lại tệp xuất cũ còn cột **Stock**: số tồn cũ sẽ quay lại. Ô **Stock** để trống sẽ tắt theo dõi tồn kho và, nếu tệp không ghi khác, đánh dấu còn hàng. Ô **Shipping class** để trống sẽ gỡ lớp vận chuyển, khiến sản phẩm được giao miễn phí. Các ô trống khác ở cột được nhập có thể xóa mất giá trị.
 
-Quan trọng: cột **Shipping class** phải ghi đúng y tên ở **WooCommerce → Cài đặt → Vận chuyển → Mức phân loại**. Viết khác sẽ tạo lớp mới chưa có phí, và sản phẩm đó được giao miễn phí. Tệp mẫu và `docs/catalog.md` hiện dùng tên ngắn hơn tên lớp trên cửa hàng (đang được sửa): hãy thay bằng đúng tên trên cửa hàng. Việc nhập không kiểm tra dạng SKU.
+Quan trọng: cột **Shipping class** phải ghi đúng y tên ở **WooCommerce → Cài đặt → Vận chuyển → Mức phân loại**. Viết khác sẽ tạo lớp mới chưa có phí, và sản phẩm đó được giao miễn phí. Các tên đúng là **Humidors**, **Cabinet humidors (oversized)** và **Accessories**; tệp mẫu và `docs/catalog.md` đã dùng các tên này. Nếu tệp của bạn được làm từ bản mẫu cũ, hãy kiểm tra lại cột này. Việc nhập không kiểm tra dạng SKU.
 
 ### 3.8 Sản phẩm mẫu
 

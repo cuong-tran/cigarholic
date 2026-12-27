@@ -106,13 +106,15 @@ Column names that import automatically (verified by `tests/phpunit/CatalogCsvTes
 | `Categories` | product category | the category **name**: `Desktop Humidors` |
 | `Tags` | product tags | optional |
 | `Occasions` | occasion taxonomy | term names, comma-separated: `Father's Day, Groomsmen` (added by cigarholic-core) |
-| `Shipping class` | shipping class | the class **name**: `Humidor`, `Oversized humidor`, `Accessory` |
+| `Shipping class` | shipping class | the class **name**, exactly: `Humidors`, `Cabinet humidors (oversized)`, `Accessories`; blank on variation rows |
 | `Images` | images | URLs (or file names already in the media library), comma-separated; blank in the template |
 | `Parent` | parent of a variation | the parent's SKU (or `id:123`) |
 | `Position` | menu order | |
 | `Attribute N name`, `Attribute N value(s)`, `Attribute N visible`, `Attribute N global`, `Attribute N default` (N = 1 to 8) | global attributes | name as in section 2 (`Capacity range`), term names comma-separated (`Matte lacquer, Gloss lacquer`), `visible` 1, `global` 1. On a variable parent, fill `Attribute N default` for the attribute that varies: that marks it as the variation attribute. On a variation row, give only that attribute with its single value. |
 | `Meta: _ch_capacity`, `Meta: _ch_max_cigar_length_in`, `Meta: _ch_max_ring_gauge`, `Meta: _ch_interior_length_in`, `Meta: _ch_interior_width_in`, `Meta: _ch_interior_height_in` | specifications (section 3) | numbers in inches |
 | `Meta: _ch_wood_species`, `Meta: _ch_harvest_country`, `Meta: _ch_composite_wood`, `Meta: _ch_hts_code`, `Meta: _ch_prop65` | compliance (section 4) | species: one wood per line inside the quoted cell; `yes` / `no` |
+
+A shipping class name that does not match makes the importer create a new class without a flat-rate cost, so an accessory in it ships for 0. After an import, Products > Shipping classes must list only the three above.
 
 Variations: one row per variation after the parent, `Type` `variation`, `Parent` the parent SKU, own `SKU`, `Regular price`, `Stock`; weight and dimensions blank unless they differ from the parent.
 
