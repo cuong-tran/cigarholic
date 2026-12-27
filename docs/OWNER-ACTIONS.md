@@ -7,7 +7,7 @@ The one place to see what the build needs from you (`docs/KICKOFF-BRIEF.md` rule
 - Secret and variable **names** are the contract (full inventory in `docs/runbooks/secrets.md`). Never put a value anywhere except GitHub, and never paste one into the session.
 - When you hand something over, reply in the session ("done A1, A2") or edit the Status column. I verify on first use and update this file.
 
-Last updated: 2026-12-25 (A11 rewritten for the `v0.5.0` release and moved to the top of the order). Before that 2026-11-13, Turn 12 (project revision: A12, B14 and B15 added).
+Last updated: 2026-12-27 (A11 now names `f24c71b` as the commit to tag; C6 added: turn two-factor back on before launch). Before that, 2026-12-25 (A11 rewritten for the `v0.5.0` release and moved to the top of the order). Before that 2026-11-13, Turn 12 (project revision: A12, B14 and B15 added).
 
 **Status (2026-11-13).** The whole project was reviewed (`docs/adr/0010-architecture-review-2026-11.md`). Nothing changed on the servers. The review found that the live site, which already stores visitors' email addresses, has no off-site backup, no monitoring, no working mail and weak form protection, and that the approval rule on production has gaps. The code fixes are mine (`docs/PLAN.md`, stage 1). **What I need from you, most urgent first:**
 
