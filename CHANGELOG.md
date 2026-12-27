@@ -6,18 +6,18 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [0.5.0] - 2026-12-25
 
-Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The commit to tag is the merge commit of the OPS-07 change that switches two-factor off on production, once Deploy staging has succeeded on it (`docs/OWNER-ACTIONS.md` A11). After `1b6c5f6` the only other changes on `main` are documents. Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
+Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The commit to tag is `f24c71bc1999a6978789366aa80664f80fcdf5cb` (#99, on staging as release 29; later commits are not part of this release). Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
 
 **The deploy** runs provisioning itself; no manual step before it. From the staging runs, expect step 50 to switch Order Fulfillments on and step 70 to enable its three shipping emails. No database update is expected from the WooCommerce version (unchanged, 11.2.2).
 
-**Checked on `1b6c5f6`** (`docs/CHECKLIST.md` section 2; details in `docs/history/`). The later two-factor change is not covered by these runs or by the independent security review:
+**Checked before the tag** (`docs/CHECKLIST.md` section 2; details in `docs/history/`), on `f24c71b` unless a line says otherwise:
 
-- CI green on `1b6c5f6`, including both runtime jobs (run 51784037475); `composer audit` clean.
-- `1b6c5f6` is on staging (run 51784037500). A provisioning dry run there would apply 0 changes (run 51799746127).
-- HPOS: on staging, `wp wc hpos compatibility-info` lists 5 compatible plugins, 0 incompatible, 0 uncertain (run 51799797750).
-- No stray generated file, vendor directory or upload in the file names changed since `v0.4.0`.
+- CI green, including both runtime jobs (run 52135383596); `composer audit` clean.
+- `f24c71b` is on staging (run 52135383602, health HTTP 200). A provisioning dry run there would apply 0 changes (run 52136266374); `two-factor` is off there (run 52136200907).
+- HPOS: on staging, `wp wc hpos compatibility-info` lists 5 compatible plugins, 0 incompatible, 0 uncertain (run 52136337591). WordPress 7.1.5 core checksums verify (run 52136469401).
+- No stray generated file, vendor directory or upload in the file names changed since `v0.4.0` (checked up to `1b6c5f6`; #98 and #99 changed only documents and the two deploy workflows).
 - No `x.0` release of WordPress (7.1.5) or WooCommerce (11.2.2) in `composer.lock`.
-- Independent security review of `v0.4.0..046e736` (2026-12-25, read-only): no credentials found in the added lines or commit patches, and no finding in the custom code that blocks the tag. Method and limits in `docs/history/test-log.md`.
+- Independent security review of `v0.4.0..046e736` (2026-12-25, read-only): no credentials found in the added lines or commit patches, and no finding in the custom code that blocks the tag. Method and limits in `docs/history/test-log.md`. #98 and #99, merged after that range, were each reviewed on their own.
 
 **Not tested or incomplete:**
 
