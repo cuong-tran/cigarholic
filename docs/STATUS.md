@@ -2,16 +2,16 @@
 
 Where the Cigarholic build is today. A fresh agent reads `CLAUDE.md` (which imports `AGENTS.md`), this file, then `docs/HANDOVER.md`. Kept short on purpose: history lives in `docs/history/`, the work in `docs/PLAN.md`, the owner's list in `docs/OWNER-ACTIONS.md`.
 
-Last updated: 2026-12-25: **ORD-17 (WP admin in Vietnamese, per user, #90), the `composer audit` fixes (#94) and the WordPress 7.1.5 security update (#97) are merged and on staging, not on production.** Earlier: 2026-11-13, Turn 12: **project revision.** Every document was read and the code, infrastructure and tests audited; the architecture stays (ADR 0010); the documents were restructured and 22 features added. No code, configuration or server changed in this turn.
+Last updated: 2026-12-27: **two-factor is switched off for production during development (DEC-43); it takes effect with the next tag and blocks the launch until it is on again.** Earlier: 2026-12-25: **ORD-17 (WP admin in Vietnamese, per user, #90), the `composer audit` fixes (#94) and the WordPress 7.1.5 security update (#97) are merged and on staging, not on production.** Earlier: 2026-11-13, Turn 12: **project revision.** Every document was read and the code, infrastructure and tests audited; the architecture stays (ADR 0010); the documents were restructured and 22 features added. No code, configuration or server changed in this turn.
 
 ## Where we are
 
 | | |
 |---|---|
 | Milestone | **M1 "Coming soon live" reached 2026-11-03.** Next: **M1b "Safe to keep live"** (backups, monitoring, mail, form protection, scheduled jobs, approval gaps), then M2 "Store works on staging" (waits for payment test credentials). `docs/ROADMAP.md` |
-| Production | `https://cigarholic.com`, release 6, tag **`v0.4.0`** (`19533a9`, 2026-11-06). Coming-soon page with email signup for every visitor; WordPress 7.1.4, WooCommerce 11.2.2, 11 plugins active, HPOS on, object cache on, two-factor required for administrators and shop managers. No products. `www`, `max2lab.com` and `http://` redirect to the apex; Let's Encrypt certificate to 2027-01-31 |
+| Production | `https://cigarholic.com`, release 6, tag **`v0.4.0`** (`19533a9`, 2026-11-06). Coming-soon page with email signup for every visitor; WordPress 7.1.4, WooCommerce 11.2.2, 11 plugins active, HPOS on, object cache on, two-factor required for administrators and shop managers until the next production deploy (DEC-43). No products. `www`, `max2lab.com` and `http://` redirect to the apex; Let's Encrypt certificate to 2027-01-31 |
 | Staging | `https://staging.cigarholic.com`, `main` at #97 (`1b6c5f6`, release 28, deploy run 51784037500 on 2026-12-25, health HTTP 200), WordPress 7.1.5. Everything on production plus tracking numbers and the shipping email (SHP-04), the sample photos, Vietnamese selectable in WP admin (ORD-17), and two-factor not required. Basic auth, `noindex`, coming soon on, seven `SAMPLE-` products (as last checked before the 2026-12-25 deploys) |
-| Waiting for a tag | **`v0.5.0`** at `1b6c5f6` (OWNER-ACTIONS A11): SHP-04, the sample photos, ORD-17 and the FND-13 updates to production, including the WordPress security release (risk 7). `CHANGELOG.md` 0.5.0 lists what was checked and what was not: the logged-in staging smoke test is still open |
+| Waiting for a tag | **`v0.5.0`** at the merge commit of the OPS-07 two-factor change, once on staging (OWNER-ACTIONS A11): SHP-04, the sample photos, ORD-17, two-factor off and the FND-13 updates to production, including the WordPress security release (risk 7). `CHANGELOG.md` 0.5.0 lists what was checked and what was not: the logged-in staging smoke test is still open |
 | In progress | Nothing in flight. First open package: `docs/PLAN.md` WP-01 |
 | Open PRs | Dependabot #76 (npm tooling), #89 (dev tooling), #91 (WooCommerce and plugins), #96 (WooCommerce's Vietnamese pack 11.4.1). Handled by WP-02 |
 | Blocked on the owner | B2 backups, B3 monitoring, B1 Postmark, B6 Turnstile (all four are M1b); B4 and B5 payment test credentials (M2); B9 and B12 catalog; A12 repository protection; B14 where the stock is |
@@ -27,6 +27,7 @@ Found by the review of 2026-11-13 (`docs/ARCHITECTURE.md` section 7). None has c
 5. **Mail cannot be delivered**, and supplying the Postmark token alone will not change that (WP-06, B1). A contact message would be lost; the contact page is still a draft, but its REST route is live.
 6. **The public signup and contact routes can be flooded**: the rate limit trusts a header the client sets, and Turnstile is not configured (WP-05, B6).
 7. **Production runs WordPress 7.1.4; [7.1.5](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) is a security release** (2026-11-18). The update is on `main` (#97) and on staging; production gets it only with a tag the owner approves.
+8. **Two-factor is switched off for production during development** (owner decision, DEC-43), from the next production deploy. It must be on again before launch (`docs/CHECKLIST.md` section 3, OWNER-ACTIONS C6).
 
 ## Tests, latest totals
 
@@ -41,7 +42,7 @@ Before that, on `main` (CI run of #75, and Turn 10 in the sandbox): `composer ch
 
 ## What changed in the ORD-17 session (2026-12-11)
 
-- ORD-17 (WP-31): Tiếng Việt selectable per user in WP admin; packs pinned in `composer.lock`; `cigarholic-core` admin strings translated (`languages/`, `scripts/i18n.sh`); provisioning step `02-admin-language`; PHPUnit `AdminVietnameseTest` and Playwright `admin-language.spec.js`; DEC-42; manager guide section; scope row in `docs/FEATURES.md`. Merged 2026-12-25 and deployed to staging (`docs/history/server-runs.md`); nobody has yet checked the Vietnamese screens on staging.
+- ORD-17 (WP-31): Tiếng Việt selectable per user in WP admin; packs pinned in `composer.lock`; `cigarholic-core` admin strings translated (`languages/`, `scripts/i18n.sh`); provisioning step `02-admin-language`; PHPUnit `AdminVietnameseTest` and Playwright `admin-language.spec.js`; DEC-42; manager guide section; scope row in `docs/FEATURES.md`. Merged 2026-12-25 and deployed to staging (`docs/history/server-runs.md`); the owner checked the Vietnamese admin on staging on 2026-12-27.
 
 ## What changed in Turn 12
 

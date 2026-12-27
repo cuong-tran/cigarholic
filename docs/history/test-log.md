@@ -2,6 +2,10 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Owner check of the Vietnamese admin on staging (2026-12-27, ORD-17)
+
+- **Executed and passed (by the owner, reported through the manager session):** logged in on staging, the Vietnamese WP admin looks good. Complianz screens are English, as expected: there is no Vietnamese pack (`docs/plugins.md`, `docs/manager-guide.md`).
+
 ## Independent security review for `v0.5.0` (2026-12-25, FND-04; independent Opus sub-agent, read-only)
 
 Range: `v0.4.0` (`19533a9`) .. `origin/main` (`046e736`): 12 commits, 104 files, +7,895 / -521.

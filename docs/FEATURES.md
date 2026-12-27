@@ -513,6 +513,7 @@ Every change to scope or priority, newest first. IDs are never renumbered or reu
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-27 | **OPS-07 deferred on production until launch**: two-factor is not required while the store is in development, and is a launch blocker (`docs/CHECKLIST.md` section 3). No feature added or removed | Owner decision (DEC-43) |
 | 2026-12-11 | **Added ORD-17** (P0, Config + Custom): WP admin available in Vietnamese, per user. Totals 219 → 220, P0 93 → 94 | Owner request: the owner and the store manager work in Vietnamese. The storefront and every customer email stay English (the site language stays `en_US`; DEC-42) |
 | 2026-11-13 | **Added 22 features** (project revision after the architecture review, ADR 0010). P0: FND-16, FND-17, OPS-15, OPS-16, CHK-13, PAY-11, SHP-15, CNT-14, CMP-12. P1: FND-18, FND-19, OPS-17, OPS-18, PAY-12, ORD-15, SEO-11, MKT-16, CMP-13, CMP-14. P2: OPS-19, ORD-16, SEO-12. Totals 197 → 219, P0 84 → 93 | The review found launch risks no feature covered (scheduled jobs, card testing, secrets in a public repository, server access, damage claims, policy facts stated in several places) and follow-ups that the first weeks of running the site made concrete |
 | 2026-11-13 | Added decision D-11 (cigars in photos) and three go-live checklist lines (no sample data, OPS-15/OPS-16, FND-16) | The sample photos avoid cigars while the launch plan's photo brief allows them; the checklist lines make existing rules checkable |

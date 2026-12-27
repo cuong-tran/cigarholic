@@ -2,7 +2,8 @@
 # staging.cigarholic.com through Deployer over SSH. Before the deploy the application keys from GitHub
 # are upserted into the server .env (STAGING_* secrets become unprefixed keys; empty ones are skipped).
 # Feature toggles for staging are set here too (CIGARHOLIC_FEATURES): two-factor is not required on
-# staging (owner, 2026-11-06); production keeps it (its .env has no override).
+# staging (owner, 2026-11-06, DEC-31). Production has it off too while the store is in development
+# (DEC-43, deploy-production.yml).
 name: Deploy staging
 
 on:

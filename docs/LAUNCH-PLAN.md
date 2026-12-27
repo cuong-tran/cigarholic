@@ -13,6 +13,7 @@ Oct 30, 2026 · @Cuong Tran
 > | Advanced Shipment Tracking for tracking numbers | WooCommerce's own Order Fulfillments, no plugin | DEC-27 |
 > | Klaviyo plugin at launch | Undecided; signups are stored by the site | D-04, OWNER-ACTIONS B15 |
 > | 13 to 14 plugins | 11 active | `docs/plugins.md` |
+> | 2FA for every admin and shop-manager account | Off on staging and, during development, on production. **It blocks the launch: required again before coming soon is switched off** | DEC-43, `docs/CHECKLIST.md` section 3 |
 > | Path A (December) or path B (January) | Path B is the working assumption; the stock question is still open | `docs/ROADMAP.md`, OWNER-ACTIONS B14 |
 > | "Proposed edits to FEATURES.md" | Applied on 2026-10-30 (PR #3) | `docs/FEATURES.md` section 9 |
 > | "What I still need from you", 12 questions | The unanswered ones are OWNER-ACTIONS B14 | |

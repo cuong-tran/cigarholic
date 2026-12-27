@@ -89,11 +89,14 @@ jobs:
         run: |
           # Live Stripe and PayPal credentials never pass through here (ADR 0006): the owner connects
           # them in WP admin on production.
+          # DEC-43: two-factor is off while the store is in development. Before launch change the value
+          # to two-factor:on; do not delete the line, the key stays in the server .env.
           ssh-run infra/server/env-upsert.sh production \
             POSTMARK_SERVER_TOKEN=@PRODUCTION_POSTMARK_SERVER_TOKEN \
             TURNSTILE_SITE_KEY=@PRODUCTION_TURNSTILE_SITE_KEY \
             TURNSTILE_SECRET_KEY=@PRODUCTION_TURNSTILE_SECRET_KEY \
-            GA4_MEASUREMENT_ID=@GA4_MEASUREMENT_ID
+            GA4_MEASUREMENT_ID=@GA4_MEASUREMENT_ID \
+            CIGARHOLIC_FEATURES=two-factor:off
 
       - name: dep deploy production
         env:
