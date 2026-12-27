@@ -2,6 +2,18 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Checks on the commit to tag for `v0.5.0` (2026-12-27, FND-04; `f24c71b`)
+
+- **Executed and passed:**
+  - CI on `main`, run 52135383596: all six jobs; PHPUnit 133 tests, 1,646 assertions and Playwright 38 of 38 on both the PHP 8.5.12 and 8.4.19 runtime jobs.
+  - Deploy staging, run 52135383602: release 29, provisioning 0 changes, health HTTP 200.
+  - Read only on staging (`docs/history/server-runs.md`): WordPress 7.1.5; `two-factor` enabled off; provisioning dry run 0 changes; HPOS 5 compatible, 0 incompatible, 0 uncertain; core checksums verify.
+  - Outside staging, without credentials: `/`, `/shop/`, `/wp/wp-admin/`, `/robots.txt` and `/wp-json/` answer 401; `/xmlrpc.php` 403; `http://` 301 to `https://`; HSTS and `X-Robots-Tag: noindex, nofollow, noarchive` are sent.
+  - #98 and #99 each had the code and security reviews of their own changes; the independent security review covers `v0.4.0..046e736` only.
+- **Executed and failed:** nothing.
+- **Could not run here:** the staging smoke test behind the login (no staging credentials); any production check.
+- **Not implemented:** an automated staging smoke test (WP-09); a secret scanner in CI (WP-04).
+
 ## Owner check of the Vietnamese admin on staging (2026-12-27, ORD-17)
 
 - **Executed and passed (by the owner, reported through the manager session):** logged in on staging, the Vietnamese WP admin looks good. Complianz screens are English, as expected: there is no Vietnamese pack (`docs/plugins.md`, `docs/manager-guide.md`).
