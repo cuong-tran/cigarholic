@@ -30,7 +30,7 @@ AI agents do all development and maintenance through pull requests; they never e
 
 ### For the manager
 
-Everything the manager needs is in WP admin and in `docs/manager-guide.md`. Settings that change with the business (ship time, announcement bar, contact address, and after CMP-12 the returns window and warranty length) are fields the manager edits; every page, email and structured-data block reads them, so they cannot disagree. Layout and design are not the manager's job: a theme file edited in the Site Editor is reported by every deploy, never silently overwritten.
+Everything the manager needs is in WP admin and in the store guide (`docs/store-guide.en.md`, `docs/store-guide.vi.md`). Settings that change with the business (ship time, announcement bar, contact address, and after CMP-12 the returns window and warranty length) are fields the manager edits; every page, email and structured-data block reads them, so they cannot disagree. Layout and design are not the manager's job: a theme file edited in the Site Editor is reported by every deploy, never silently overwritten.
 
 ### For the owner
 
@@ -177,6 +177,6 @@ Text in `.html` templates and two JavaScript fallbacks is not translatable; patt
 | What must pass before a release or go-live? | `docs/CHECKLIST.md` |
 | How do I start or end a session? | `docs/HANDOVER.md` |
 | How do I operate the servers? | `docs/runbooks/` |
-| How does the manager run the store? | `docs/manager-guide.md`, `docs/catalog.md` |
+| How does the manager run the store? | `docs/store-guide.en.md`, `docs/store-guide.vi.md`, `docs/catalog.md` |
 | What happened, run by run? | `docs/history/`, `CHANGELOG.md` |
 | The original brief and launch plan | `docs/KICKOFF-BRIEF.md`, `docs/LAUNCH-PLAN.md` |

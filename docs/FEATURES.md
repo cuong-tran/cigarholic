@@ -256,7 +256,7 @@ The working copy, with the steps and the evidence for each line, is `docs/CHECKL
 | ORD-02 | New-order and failed-payment notifications to the manager | P0 | Core | |
 | ORD-03 | Branded transactional emails: order confirmation, processing, shipped, refunded, cancelled, account emails | P0 | Config | Logo, colours, support contact, ship-time promise |
 | ORD-04 | Site manager uses the **Shop Manager** role (products, orders, coupons, reports; no plugins, themes or code) with 2FA | P0 | Config | Content editing via Editor capabilities if needed |
-| ORD-05 | Manager handbook `docs/manager-guide.md`: add/edit product, change price, run a sale, process order, refund, add tracking, edit pages | P0 | Content | Plus short screen recordings |
+| ORD-05 | Manager handbook `docs/store-guide.en.md` and `docs/store-guide.vi.md`: add/edit product, change price, run a sale, process order, refund, add tracking, edit pages | P0 | Content | Plus short screen recordings |
 | ORD-06 | Sales analytics: revenue, orders, products, coupons, stock, order source attribution | P0 | Core | WooCommerce Analytics + Order Attribution |
 | ORD-07 | Low-stock and out-of-stock email alerts | P0 | Core | |
 | ORD-08 | Custom order statuses: *Awaiting engraving*, *Sent to warehouse* | P1 | Custom | Needed once CAT-13 / SHP-06 exist |
