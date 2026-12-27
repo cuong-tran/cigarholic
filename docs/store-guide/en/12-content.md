@@ -57,7 +57,7 @@ A single line at the top of every page.
 
 ## 12.8 Contact form
 
-**WooCommerce → Contact form** sets the recipient address and the subject prefix. To place the form on a page, add the **Contact form** block. Messages arrive by email with the visitor's address as reply-to; nothing is kept on the website, so an email that is not delivered is a lost message. Email delivery is **not active yet**: do not publish the Contact page or rely on the form until a developer confirms that messages arrive. Spam checks are built in.
+**WooCommerce → Contact form** sets the recipient address and the subject prefix. To place the form on a page, add the **Contact form** block. Messages arrive by email with the visitor's address as reply-to; nothing is kept on the website, so an email that is not delivered is a lost message. Email delivery is **not active yet**: do not publish the Contact page or rely on the form until a developer confirms that messages arrive.
 
 ## 12.9 Search engines (SEO)
 

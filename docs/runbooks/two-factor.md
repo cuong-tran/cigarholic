@@ -92,4 +92,4 @@ Only for an emergency, and only by the owner: `CIGARHOLIC_FEATURES=two-factor:of
 the next deploy; a lasting change goes in the workflow. On a developer laptop with a
 long-lived database the same line in `.env` keeps `admin` usable without a phone.
 
-Related: `docs/manager-guide.md` (Logging in), `secrets.md`, `troubleshooting.md`.
+Related: `docs/store-guide/en/01-getting-started.md` (two-factor), `secrets.md`, `troubleshooting.md`.

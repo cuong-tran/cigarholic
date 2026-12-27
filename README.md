@@ -55,7 +55,7 @@ runs what CI runs: lint, coding standard and static analysis; PHPUnit inside the
 | [`docs/TESTING.md`](docs/TESTING.md) | How it is tested, what is covered and what is not |
 | [`docs/CHECKLIST.md`](docs/CHECKLIST.md) | What must pass before a merge, a release and go-live |
 | [`docs/runbooks/`](docs/runbooks/) | Operating the servers: deploy, rollback, backup, secrets, monitoring |
-| [`docs/manager-guide.md`](docs/manager-guide.md), [`docs/catalog.md`](docs/catalog.md) | Running the store from WP admin; the product data model |
+| Store guide: [English](docs/store-guide/en/README.md), [Tiếng Việt](docs/store-guide/vi/README.md); [`docs/catalog.md`](docs/catalog.md) | Running the store from WP admin; the product data model |
 | [`docs/plugins.md`](docs/plugins.md), [`docs/versions.md`](docs/versions.md) | Every plugin and why; pinned versions |
 | [`CHANGELOG.md`](CHANGELOG.md), [`docs/history/`](docs/history/) | What each release contains; merged PRs, server runs, test results |
 | [`docs/KICKOFF-BRIEF.md`](docs/KICKOFF-BRIEF.md), [`docs/LAUNCH-PLAN.md`](docs/LAUNCH-PLAN.md) | The owner's original brief and launch plan |
