@@ -57,7 +57,7 @@ Tài liệu dành cho quản lý cửa hàng: cách vận hành cửa hàng tron
   - [4.13 In và xuất đơn](#413-in-và-xuất-đơn)
 - [5. Hoàn tiền, hủy đơn và khiếu nại thanh toán](#5-hoàn-tiền-hủy-đơn-và-khiếu-nại-thanh-toán)
   - [5.1 Hai loại nút hoàn tiền](#51-hai-loại-nút-hoàn-tiền)
-  - [5.2 Hoàn toàn bộ](#52-hoàn-toàn-bộ)
+  - [5.2 Hoàn tiền toàn bộ](#52-hoàn-tiền-toàn-bộ)
   - [5.3 Hoàn một phần](#53-hoàn-một-phần)
   - [5.4 Hủy đơn](#54-hủy-đơn)
   - [5.5 Khiếu nại thanh toán (dispute, chargeback)](#55-khiếu-nại-thanh-toán-dispute-chargeback)
@@ -71,7 +71,7 @@ Tài liệu dành cho quản lý cửa hàng: cách vận hành cửa hàng tron
   - [6.6 Giữ an toàn dữ liệu khách](#66-giữ-an-toàn-dữ-liệu-khách)
 - [7. Thanh toán](#7-thanh-toán)
   - [7.1 Hai nhà cung cấp](#71-hai-nhà-cung-cấp)
-  - [7.2 Đâu là sự thật](#72-đâu-là-sự-thật)
+  - [7.2 Căn cứ vào đâu là chính xác](#72-căn-cứ-vào-đâu-là-chính-xác)
   - [7.3 Chế độ thử và chế độ thật](#73-chế-độ-thử-và-chế-độ-thật)
   - [7.4 Tiền về ngân hàng và phí](#74-tiền-về-ngân-hàng-và-phí)
   - [7.5 Bạn được và không được đổi gì](#75-bạn-được-và-không-được-đổi-gì)
@@ -119,7 +119,7 @@ Tài liệu dành cho quản lý cửa hàng: cách vận hành cửa hàng tron
   - [13.5 Khách đến từ đâu](#135-khách-đến-từ-đâu)
   - [13.6 Google Analytics](#136-google-analytics)
 - [14. Chăm sóc khách hàng, đánh giá và đổi trả](#14-chăm-sóc-khách-hàng-đánh-giá-và-đổi-trả)
-  - [14.1 Tin nhắn đến từ đâu](#141-tin-nhắn-đến-từ-đâu)
+  - [14.1 Tin nhắn của khách gửi đến đâu](#141-tin-nhắn-của-khách-gửi-đến-đâu)
   - [14.2 Trả lời cho tốt](#142-trả-lời-cho-tốt)
   - [14.3 Đánh giá sản phẩm](#143-đánh-giá-sản-phẩm)
   - [14.4 Trả hàng và đổi hàng](#144-trả-hàng-và-đổi-hàng)
@@ -151,7 +151,7 @@ Tài liệu dành cho quản lý cửa hàng: cách vận hành cửa hàng tron
 ## Cách đọc tài liệu
 
 - Đường dẫn menu được viết như sau: **WooCommerce → Đơn hàng**.
-- Chữ **in đậm** là đúng chữ hiện trên màn hình khi hồ sơ của bạn đặt tiếng Việt; lần đầu xuất hiện có kèm tên tiếng Anh trong ngoặc. Nếu màn hình không có bản tiếng Việt, tài liệu dùng tên tiếng Anh và nói rõ.
+- Tên menu, trường và nút được **in đậm** đúng như trên màn hình khi hồ sơ của bạn đặt tiếng Việt, lần đầu xuất hiện có kèm tên tiếng Anh trong ngoặc; chữ đậm cũng được dùng để nhấn mạnh cảnh báo quan trọng. Nếu màn hình không có bản tiếng Việt, tài liệu dùng tên tiếng Anh và nói rõ.
 - **Chưa hoạt động**: tính năng đã được lên kế hoạch hoặc đã làm xong nhưng hiện chưa chạy trên cửa hàng.
 - **Cần xác nhận trên staging**: màn hình hoặc cách hoạt động được mô tả theo mã nguồn, chưa được kiểm tra trên một bản đang chạy của cửa hàng này.
 
@@ -160,7 +160,7 @@ Tài liệu dành cho quản lý cửa hàng: cách vận hành cửa hàng tron
 - Cửa hàng chưa mở bán. Khách ghé thăm thấy trang "sắp ra mắt"; nhân viên đã đăng nhập thấy toàn bộ cửa hàng.
 - Thanh toán bằng thẻ và PayPal, thuế bán hàng, việc gửi email, thông báo cookie và Google Analytics đều chưa được thiết lập.
 - Chưa có sản phẩm thật. Bản thử nghiệm của website (gọi là staging) có sản phẩm mẫu.
-- Một số điều mô tả ở đây đang có trên staging và sẽ lên website chính thức ở bản phát hành kế tiếp: số theo dõi kèm email giao hàng, khu quản trị tiếng Việt, và việc tạm tắt yêu cầu xác thực hai yếu tố.
+- Một số điều mô tả ở đây đang có trên staging và sẽ lên website chính thức ở bản phát hành kế tiếp: số theo dõi kèm email giao hàng, và khu quản trị tiếng Việt.
 
 ## 1. Bắt đầu
 
@@ -182,7 +182,7 @@ Không dùng chung tài khoản. Mỗi người một tài khoản để biết 
 
 Xác thực hai yếu tố nghĩa là website hỏi mật khẩu, rồi hỏi thêm mã sáu chữ số trên điện thoại. Nó bảo vệ cửa hàng nếu mật khẩu bị lộ.
 
-**Hiện trạng:** yêu cầu bắt buộc đang được tắt trong thời gian xây dựng cửa hàng và sẽ bật lại trước khi mở bán. Bạn nên thiết lập sớm. Nếu website của bạn vẫn hiện thông báo màu vàng kèm thời hạn thì ở đó yêu cầu vẫn đang bật: hãy thiết lập trước thời hạn, nếu không bạn chỉ còn mở được trang hồ sơ của mình.
+Hãy thiết lập xác thực hai yếu tố ngay; đây là yêu cầu bắt buộc trước khi cửa hàng mở bán. Nếu website hiện thông báo màu vàng kèm thời hạn, hãy thiết lập trước thời hạn đó, nếu không bạn chỉ còn mở được trang hồ sơ của mình.
 
 Cách thiết lập:
 
@@ -216,7 +216,7 @@ Menu bên trái là điểm bắt đầu của mọi việc. Bạn thấy gì t�
 | **Bài viết** (Posts) | Bài trong mục Journal |
 | **Thư viện** (Media) | Hình ảnh và tệp |
 | **Trang** (Pages) | Các trang như About, FAQ và trang chính sách |
-| **Bình luận** (Comments) | Bình luận và đánh giá đang chờ bạn |
+| **Bình luận** (Comments) | Bình luận ở bài viết và trang (đánh giá sản phẩm nằm ở **Sản phẩm → Đánh giá**) |
 | **WooCommerce** | **Trang chủ** (Home), **Đơn hàng** (Orders), **Khách hàng** (Customers), **Đăng ký email** (Signups), **Thanh thông báo** (Announcement bar), **Biểu mẫu liên hệ** (Contact form), **Cài đặt** (Settings), **Trạng thái** (Status) |
 | **Sản phẩm** (Products) | Sản phẩm, **Danh mục**, **Thẻ**, **Dịp tặng**, **Thuộc tính**, **Đánh giá** |
 | **Thanh toán** (Payments) | Nhà cung cấp thanh toán |
@@ -254,7 +254,7 @@ Nhiều cấu hình của cửa hàng được giữ trong mã nguồn và đư�
 | Plugin SEO | Mẫu tiêu đề và mô tả, sơ đồ website, thông tin công ty |
 | Menu, logo, biểu tượng website | Menu chính, logo và biểu tượng trên trình duyệt |
 
-Những phần bạn được đổi và được giữ qua các bản phát hành: sản phẩm và mọi thứ của chúng, đơn hàng, mã ưu đãi, nội dung và trạng thái của trang và bài viết, **Thời gian gửi hàng**, **Thanh thông báo**, người nhận và tiêu đề của **Biểu mẫu liên hệ**, cùng tiêu đề, dòng đầu và nội dung thêm của email.
+Những phần bạn được đổi và được giữ qua các bản phát hành: sản phẩm và mọi thứ của chúng, đơn hàng, mã ưu đãi, nội dung và trạng thái của trang và bài viết, **Thời gian gửi hàng**, **Thanh thông báo**, người nhận và tiêu đề của **Biểu mẫu liên hệ**, cùng **Tiêu đề**, **Tiêu đề email** và **Nội dung thêm** của email.
 
 ### 1.8 Chế độ sắp ra mắt
 
@@ -273,7 +273,7 @@ Gom đủ: tên; mô tả ngắn và dài; ảnh; giá; SKU; số lượng tồn
 ### 2.2 Sản phẩm đơn giản hay có biến thể
 
 - **Sản phẩm đơn giản** (Simple product) có một phiên bản, một giá, một số tồn.
-- **Sản phẩm có biến thể** (Variable product) có các lựa chọn, mỗi lựa chọn có SKU, giá và tồn kho riêng. Ở cửa hàng này chỉ hai thứ tạo biến thể: **lớp hoàn thiện** (finish) và **kích cỡ**. Còn lại chỉ là thông tin.
+- **Sản phẩm có biến thể** (Variable product) có các lựa chọn, mỗi lựa chọn có SKU, giá và tồn kho riêng. Ở cửa hàng này chỉ hai thứ có thể tạo biến thể: **lớp hoàn thiện** (finish) và kích cỡ. Hiện chưa có thuộc tính kích cỡ (xem 2.6): khi cần, hãy hỏi lập trình viên. Còn lại chỉ là thông tin.
 - Hai kích cỡ có sức chứa khác nhau là hai sản phẩm riêng, vì bảng thông số gắn với từng sản phẩm.
 
 ### 2.3 Thêm sản phẩm đơn giản
@@ -290,10 +290,12 @@ Gom đủ: tên; mô tả ngắn và dài; ảnh; giá; SKU; số lượng tồn
 10. Cột bên phải: tích danh mục, thêm dịp tặng, đặt **Ảnh sản phẩm** và **Album hình ảnh sản phẩm** (2.11).
 11. Bấm **Lưu nháp**, rồi **Xem trước** để kiểm tra. Khi ổn, bấm **Xuất bản** (Publish).
 
+**Sản phẩm liên kết (không bắt buộc):** ở **Dữ liệu sản phẩm → Sản phẩm được liên kết** (Linked Products), **Bán thêm** (Upsells) là lựa chọn tốt hơn món đang sửa, còn **Bán chéo** (Cross-sells) là món mua kèm. Bán chéo được thiết kế để hiện ở giỏ hàng; thiết kế trang sản phẩm hiện tại chưa có khu vực bán thêm. Cả hai **cần xác nhận trên staging**.
+
 ### 2.4 Thêm sản phẩm có biến thể
 
 1. Bắt đầu như 2.3, chọn **Sản phẩm có biến thể** ở **Dữ liệu sản phẩm**.
-2. Tab **Thuộc tính**: thêm **Finish** (hoặc thuộc tính kích cỡ), chọn giá trị, tích **Có thể nhìn thấy trên trang sản phẩm** và **Dùng cho nhiều biến thể**, rồi **Lưu thuộc tính**.
+2. Tab **Thuộc tính**: thêm **Finish**, chọn giá trị, tích **Có thể nhìn thấy trên trang sản phẩm** và **Dùng cho nhiều biến thể**, rồi **Lưu thuộc tính**.
 3. Thêm các thuộc tính khác mà không tích **Dùng cho nhiều biến thể**.
 4. Tab **Các biến thể**: bấm **Tạo các biến thể** hoặc **Thêm thủ công**.
 5. Mở từng biến thể, nhập **SKU**, **Giá thông thường**, tồn kho và ảnh riêng. Để trống cân nặng và kích thước nếu giống sản phẩm chính.
@@ -334,7 +336,7 @@ Dạng: `CH-{loại}-{sức chứa}-{gỗ}-{lớp hoàn thiện}`. Mỗi sản p
 
 | Phần | Giá trị |
 |---|---|
-| Loại | `DESK` để bàn, `CAB` tủ, `TRAV` du lịch, `BOX` hộp xì gà, `ACC` phụ kiện, `GIFT` bộ quà tặng |
+| Loại | `DESK` để bàn, `CAB` tủ, `TRAV` du lịch, `BOX` hộp đựng xì gà, `ACC` phụ kiện, `GIFT` bộ quà tặng |
 | Sức chứa | Ba chữ số, số điếu xì gà: `050`, `300`; phụ kiện `000` |
 | Gỗ | 3 đến 5 chữ cái in hoa: `WAL`, `MAH`, `OAK`, `CHE`, `MAPLE`, `ACA`, `CED`; không có gỗ thì `NONE` |
 | Lớp hoàn thiện | 3 đến 5 chữ cái in hoa: `MATTE`, `GLOSS`, `OIL`, `UNFIN`; `NONE` |
@@ -367,7 +369,7 @@ Loài gỗ và quốc gia khai thác bắt buộc với mọi sản phẩm, tr�
 
 ### 2.10 Lớp vận chuyển, cân nặng và kích thước
 
-Chọn lớp ở tab **Vận chuyển**. Danh sách nên có: **Humidors** (humidor, hộp xì gà, bộ quà), **Cabinet humidors (oversized)** và **Accessories**. Lớp quyết định phí vận chuyển: **sản phẩm không có lớp, hoặc có lớp mới chưa đặt phí, sẽ được giao miễn phí**. Luôn chọn lớp. Không tạo lớp mới khi chưa hỏi lập trình viên. Xem [chương 8](#8-vận-chuyển).
+Chọn lớp ở tab **Vận chuyển**. Danh sách nên có: **Humidors** (humidor, hộp đựng xì gà, bộ quà), **Cabinet humidors (oversized)** và **Accessories**. Lớp quyết định phí vận chuyển: **sản phẩm không có lớp, hoặc có lớp mới chưa đặt phí, sẽ được giao miễn phí**. Luôn chọn lớp. Không tạo lớp mới khi chưa hỏi lập trình viên. Xem [chương 8](#8-vận-chuyển).
 
 ### 2.11 Ảnh và mô tả ảnh (alt text)
 
@@ -376,7 +378,7 @@ Chọn lớp ở tab **Vận chuyển**. Danh sách nên có: **Humidors** (humi
 3. Với mỗi ảnh, điền **Mô tả SEO** (chính là trường "Alternative Text", còn gọi là alt text): một câu tiếng Anh đơn giản tả nội dung ảnh, cho người không nhìn được, ví dụ "Walnut desktop humidor with the lid open, showing the cedar lining".
 4. Biến thể có thể có ảnh riêng.
 
-Dùng ảnh sắc nét, cạnh dài tối thiểu 1600 pixel. Không có xì gà, thuốc lá hay khói.
+Dùng ảnh sắc nét; nên để cạnh dài từ 1600 pixel. Không có xì gà, thuốc lá hay khói.
 
 ### 2.12 Giá và giá khuyến mãi
 
@@ -395,17 +397,17 @@ Trong khung **Xuất bản**: **Hiển thị** (Visibility: công khai, riêng t
 
 - **Sửa:** **Sản phẩm → Tất cả sản phẩm**, rê chuột vào sản phẩm, **Chỉnh sửa**, đổi rồi **Cập nhật**.
 - **Sao chép:** rê chuột và chọn **Sao chép** (Duplicate). Một bản nháp mở ra. Đặt tên, SKU, tồn kho và ảnh mới trước khi xuất bản.
-- **Xóa:** rê chuột chọn **Thùng rác**. Có thể khôi phục từ mục thùng rác. Đừng xóa vĩnh viễn sản phẩm đã có trong đơn hàng; hãy chuyển về bản nháp.
+- **Xóa:** rê chuột chọn **Xóa tạm**. Có thể khôi phục từ mục thùng rác. Đừng xóa vĩnh viễn sản phẩm đã có trong đơn hàng; hãy chuyển về bản nháp.
 
 ### 2.15 Kiểm tra sản phẩm
 
-Trước khi xuất bản, xác nhận: tên, mô tả ngắn, giá, SKU, tồn kho, danh mục, lớp vận chuyển, cân nặng và kích thước, thông số, loài gỗ và quốc gia, ảnh chính có alt text. Lập trình viên có thể chạy kiểm tra danh mục để liệt kê mọi sản phẩm còn thiếu.
+Trước khi xuất bản, xác nhận: tên, mô tả ngắn, giá, SKU, tồn kho, danh mục, lớp vận chuyển, cân nặng và kích thước, thông số, loài gỗ và quốc gia, ảnh chính có alt text. Lập trình viên có thể chạy lệnh kiểm tra toàn bộ sản phẩm để liệt kê mọi sản phẩm còn thiếu.
 
 ## 3. Tồn kho, sửa hàng loạt và tệp dữ liệu sản phẩm
 
 ### 3.1 Tồn kho hoạt động thế nào
 
-Cửa hàng tự đếm tồn. Đơn được thanh toán thì số giảm; đơn bị hủy thì số tăng lại. Ở bước thanh toán, đơn chưa trả tiền giữ hàng trong 60 phút, sau đó đơn bị hủy và hàng được trả về (việc hủy này chạy bằng tác vụ định kỳ, xem [chương 15](#15-bảo-trì)).
+Cửa hàng tự đếm tồn. Đơn được thanh toán thì số giảm; đơn bị hủy thì số tăng lại. Đơn đặt qua trang thanh toán mà chưa trả tiền giữ hàng trong 60 phút, sau đó bị hủy và hàng được trả về (đơn bạn tạo bằng tay thì không, xem 4.7) (việc hủy này chạy bằng tác vụ định kỳ, xem [chương 15](#15-bảo-trì)).
 
 ### 3.2 Đặt hoặc sửa số tồn
 
@@ -414,6 +416,8 @@ Cửa hàng tự đếm tồn. Đơn được thanh toán thì số giảm; đơ
 3. Nhập **Số lượng** thực có và cập nhật.
 
 Hãy đếm hàng trên kệ trước khi sửa số. Cũng có thể đổi số tồn bằng **Chỉnh sửa nhanh** trong danh sách sản phẩm.
+
+**Khi nhập thêm hàng:** đếm số hàng về rồi cộng vào số đang hiển thị (số này có thể âm nếu đang có đơn đặt trước). Với sản phẩm có biến thể, làm cho từng biến thể ở tab **Các biến thể**. Sau đó báo cho khách đang chờ hàng đặt trước (3.4).
 
 ### 3.3 Sắp hết và hết hàng
 
@@ -436,7 +440,11 @@ Với hàng đặt trước, trang đơn hàng và email nói với khách rằn
 3. Chỉ đổi các trường cần thiết (giá, giá khuyến mãi, tồn kho, trạng thái, danh mục, lớp vận chuyển). Trường để **— Không đổi —** giữ nguyên.
 4. Bấm **Cập nhật**.
 
-Không có nút hoàn tác. Kiểm tra lại lựa chọn, thử trên staging khi chưa chắc, và xem lại vài sản phẩm sau đó. Đổi giá sẽ áp dụng cho cả từng biến thể.
+Không có nút hoàn tác. Kiểm tra lại lựa chọn, thử trên staging khi chưa chắc, và xem lại vài sản phẩm sau đó.
+
+**Sửa giá hàng loạt bỏ qua sản phẩm có biến thể** mà không báo gì. Hãy đổi giá của chúng ở tab **Các biến thể** của từng sản phẩm.
+
+**Đừng sửa giá hàng loạt cho sản phẩm đang có lịch giảm giá.** Đổi giá thông thường hoặc giá khuyến mãi theo cách này sẽ xóa ngày bắt đầu và kết thúc nhưng giữ nguyên giá khuyến mãi, nên đợt giảm giá không bao giờ kết thúc.
 
 ### 3.6 Xuất sản phẩm ra tệp
 
@@ -444,7 +452,7 @@ Không có nút hoàn tác. Kiểm tra lại lựa chọn, thử trên staging k
 2. Giữ tất cả cột, và ở **Xuất các thẻ meta tùy chỉnh?** tích **Có, xuất tất cả các thẻ meta tuỳ chỉnh** để có cả thông số và dữ liệu tuân thủ.
 3. Bấm **Tạo tệp CSV**, mở bằng bảng tính.
 
-Hãy xuất một bản trước mọi thay đổi lớn, để có chỗ lấy lại giá trị cũ.
+Hãy xuất một bản trước mọi thay đổi lớn để ghi lại các giá trị tại thời điểm đó. Đừng nhập ngược cả tệp để hoàn tác: xem cảnh báo ở 3.7.
 
 ### 3.7 Nhập sản phẩm từ tệp
 
@@ -457,7 +465,9 @@ Tệp mẫu là [`docs/templates/products-import-template.csv`](templates/produc
 5. Bấm **Tiếp tục**, kiểm tra từng **Tên cột** đã nối đúng trường, rồi **Chạy trình nhập**.
 6. Mở vài sản phẩm vừa nhập để kiểm tra.
 
-Quan trọng: cột **Shipping class** phải ghi đúng y tên ở **WooCommerce → Cài đặt → Vận chuyển → Mức phân loại**. Viết khác sẽ tạo lớp mới chưa có phí, và sản phẩm đó được giao miễn phí. Tệp mẫu dùng tên ngắn hơn tên lớp trên cửa hàng: hãy sửa lại. Việc nhập không kiểm tra dạng SKU.
+**Cập nhật sản phẩm đã có có thể ghi đè dữ liệu đúng.** Chỉ giữ cột **ID** hoặc **SKU** cùng những cột bạn muốn đổi, xóa các cột khác. Không bao giờ nhập lại tệp xuất cũ còn cột **Stock**: số tồn cũ sẽ quay lại. Ô **Stock** để trống sẽ tắt theo dõi tồn kho và, nếu tệp không ghi khác, đánh dấu còn hàng. Ô **Shipping class** để trống sẽ gỡ lớp vận chuyển, khiến sản phẩm được giao miễn phí. Các ô trống khác ở cột được nhập có thể xóa mất giá trị.
+
+Quan trọng: cột **Shipping class** phải ghi đúng y tên ở **WooCommerce → Cài đặt → Vận chuyển → Mức phân loại**. Viết khác sẽ tạo lớp mới chưa có phí, và sản phẩm đó được giao miễn phí. Tệp mẫu và `docs/catalog.md` hiện dùng tên ngắn hơn tên lớp trên cửa hàng (đang được sửa): hãy thay bằng đúng tên trên cửa hàng. Việc nhập không kiểm tra dạng SKU.
 
 ### 3.8 Sản phẩm mẫu
 
@@ -466,7 +476,7 @@ Sản phẩm tập dượt có chữ "Sample" trong tên và SKU bắt đầu b�
 Trước khi mở bán, xác nhận website chính thức không còn:
 
 1. **Sản phẩm → Tất cả sản phẩm**, tìm `SAMPLE`.
-2. Nếu có, tích tất cả, chọn **Chuyển tới thùng rác** trong **Hành động hàng loạt**, **Áp dụng**, rồi vào thùng rác và xóa vĩnh viễn.
+2. Nếu có, tích tất cả, chọn **Bỏ vào thùng rác** trong **Hành động hàng loạt**, **Áp dụng**, rồi vào thùng rác và xóa vĩnh viễn.
 3. Trong **Thư viện**, xóa ảnh có chữ "Sample image" mà không sản phẩm nào dùng.
 
 ## 4. Đơn hàng
@@ -477,12 +487,12 @@ Trước khi mở bán, xác nhận website chính thức không còn:
 
 | Trạng thái (tiếng Anh) | Nghĩa là | Bạn làm gì |
 |---|---|---|
-| **Chờ thanh toán** (Pending payment) | Đã tạo đơn, chưa trả tiền | Không làm gì. Tự hủy sau thời gian giữ hàng |
+| **Chờ thanh toán** (Pending payment) | Đã tạo đơn, chưa trả tiền | Không làm gì. Đơn từ trang thanh toán tự hủy sau thời gian giữ hàng; đơn tạo bằng tay thì không (4.7) |
 | **Đang xử lý** (Processing) | Đã trả tiền, chờ gửi | Đóng gói và gửi |
 | **Tạm giữ** (On hold) | Đang kiểm tra hoặc bị khiếu nại thanh toán | Không gửi. Đọc ghi chú đơn để biết lý do |
 | **Đã hoàn thành** (Completed) | Đã gửi và xong | Không làm gì |
 | **Đã hủy** (Cancelled) | Dừng; hàng được trả về kho | Kiểm tra không còn khoản thu chưa hoàn |
-| **Đã hoàn lại tiền** (Refunded) | Đã hoàn toàn bộ | Không làm gì |
+| **Đã hoàn lại tiền** (Refunded) | Đã hoàn lại toàn bộ tiền | Không làm gì |
 | **Thất bại** (Failed) | Thanh toán không thành | Khách có thể thử lại; xem 4.11 |
 | **Nháp** (Draft) | Lần thanh toán bỏ dở | Bỏ qua |
 
@@ -495,6 +505,8 @@ Trước khi mở bán, xác nhận website chính thức không còn:
 5. Khách theo dõi kiện hàng bằng liên kết.
 
 Đừng gửi hàng chỉ vì trình duyệt của khách hiện lời cảm ơn hay khách gửi ảnh chụp màn hình. Chỉ gửi khi đơn trong khu quản trị là **Đang xử lý**, và nếu thấy bất thường thì kiểm tra trên bảng điều khiển Stripe hoặc PayPal.
+
+**Trước khi gửi đơn giá trị cao:** việc duyệt tay các đơn trên một mức tiền đang được lên kế hoạch (PAY-06), nhưng mức tiền và nội dung kiểm tra chưa được quyết định. Trong lúc này, hỏi chủ cửa hàng trước khi gửi một đơn lớn bất thường hoặc đáng ngờ, và xem mức rủi ro của khoản thanh toán trên bảng điều khiển Stripe.
 
 ### 4.3 Tìm đơn
 
@@ -509,10 +521,10 @@ Bấm vào đơn. Bạn thấy thông tin thanh toán và giao hàng, các mặt
 
 ### 4.5 Sửa đơn
 
-Chỉ sửa khi đơn chưa được thanh toán hoặc chưa gửi.
+Chỉ đổi được mặt hàng trước khi khách trả tiền. Địa chỉ thì sửa được cho đến khi kiện hàng rời kho.
 
-- **Địa chỉ:** bấm hình bút chì cạnh địa chỉ, sửa, **Cập nhật**. Xác nhận với khách qua email. Đổi địa chỉ không tự tính lại thuế và phí; bấm **Tính toán lại** và kiểm tra tổng tiền.
-- **Mặt hàng:** chỉ sửa được ở đơn chưa trả tiền (**Chờ thanh toán** hoặc **Tạm giữ**): **Thêm mới** (Add item(s)) hoặc bút chì trên từng dòng, rồi **Tính toán lại**.
+- **Địa chỉ:** bấm hình bút chì cạnh địa chỉ, sửa, **Cập nhật**. Xác nhận địa chỉ mới với khách qua email ghi trên đơn. Với đơn đã trả tiền, số tiền đã thu không thay đổi; nếu địa chỉ mới nằm ngoài nơi cửa hàng giao (8.1), hãy hỏi chủ cửa hàng. Nếu khách yêu cầu sau khi đã trả tiền, báo cả kho trước khi kiện hàng rời đi.
+- **Mặt hàng:** chỉ sửa được ở đơn chưa trả tiền (**Chờ thanh toán** hoặc **Tạm giữ**): **Thêm mới** (Add item(s)) hoặc bút chì trên từng dòng, rồi **Tính toán lại**. **Tính toán lại** cập nhật thuế và tổng tiền nhưng không đổi phí vận chuyển: hãy sửa dòng vận chuyển bằng tay.
 - **Đơn đã trả tiền mà cần đổi:** đừng sửa mặt hàng. Hoàn tiền và tạo đơn mới, hoặc hoàn phần chênh lệch ([chương 5](#5-hoàn-tiền-hủy-đơn-và-khiếu-nại-thanh-toán)).
 - **Trạng thái:** chọn ở ô **Trạng thái** rồi **Cập nhật**. Đổi trạng thái bằng tay có thể gửi email cho khách và làm thay đổi tồn kho, nên hãy xem kỹ.
 
@@ -535,7 +547,8 @@ Dùng cho đơn đặt qua điện thoại hoặc email.
 4. **Thêm mới → Thêm vận chuyển**, nhập số tiền đúng như trang thanh toán sẽ tính ([chương 8](#8-vận-chuyển)); thêm mã ưu đãi nếu cần.
 5. Bấm **Tính toán lại**, kiểm tra thuế và tổng.
 6. Giữ trạng thái **Chờ thanh toán** và bấm **Tạo**.
-7. Gửi khách liên kết trả tiền: ở **Đơn hàng hành động**, chọn **Gửi thông tin đơn hàng cho khách hàng** rồi áp dụng. Khách trả tiền trên website. Hoặc sao chép liên kết trang thanh toán cho khách từ đơn.
+7. Đơn tạo bằng tay không tự hủy: nó ở trạng thái **Chờ thanh toán** cho đến khi bạn hủy.
+8. Gửi khách liên kết trả tiền: ở **Đơn hàng hành động**, chọn **Gửi thông tin đơn hàng cho khách hàng** rồi áp dụng. Khách trả tiền trên website. Hoặc sao chép liên kết trang thanh toán cho khách từ đơn.
 
 Không bao giờ nhận số thẻ qua điện thoại, chat hay email, và không nhập số thẻ của khách vào bất cứ đâu. Thanh toán trực tuyến **chưa hoạt động**.
 
@@ -550,7 +563,7 @@ Không bao giờ nhận số thẻ qua điện thoại, chat hay email, và khô
 Sau đó, tự động:
 
 - Khách được email báo đơn (hoặc một phần, hoặc phần còn lại) đã gửi, có tên hãng, số theo dõi và nút bấm.
-- Khi mọi mặt hàng đã gửi, đơn chuyển từ **Đang xử lý** sang **Đã hoàn thành**. Email "Completed order" không được gửi trong trường hợp này. Đơn bạn tự chuyển hoàn thành mà không nhập lần gửi thì vẫn gửi.
+- Khi mọi mặt hàng đã gửi, đơn chuyển từ **Đang xử lý** sang **Đã hoàn thành**. Email "Completed order" không được gửi trong trường hợp này. Đơn bạn tự chuyển hoàn thành mà không nhập lần gửi thì email này vẫn được gửi.
 - Đơn **Tạm giữ** vẫn ở tạm giữ dù bạn nhập lần gửi. Đừng gửi hàng.
 - Khách có tài khoản thấy "It has shipped." và số theo dõi trong tài khoản.
 
@@ -565,12 +578,12 @@ Mở khung, bấm vào lần gửi, chọn **Chỉnh sửa thực hiện đơn h
 Quy định Hoa Kỳ về bán hàng từ xa yêu cầu lời hứa thời gian gửi phải có cơ sở. Nếu sắp gửi trễ:
 
 1. Đổi **Thời gian gửi hàng** trước ([chương 8](#8-vận-chuyển)), và thêm thanh thông báo nếu trễ tạm thời.
-2. Email từng khách bị ảnh hưởng trước ngày đã hứa, báo ngày mới và nói rõ họ được hủy để hoàn toàn bộ tiền. Nếu trễ lần hai, khách phải đồng ý, nếu không đơn bị hủy và hoàn tiền.
+2. Email từng khách bị ảnh hưởng trước ngày đã hứa, báo ngày mới và nói rõ họ được hủy để được hoàn lại toàn bộ tiền. Nếu trễ lần hai, khách phải đồng ý, nếu không đơn bị hủy và hoàn tiền.
 3. Ghi trên mỗi đơn bạn đã báo gì và khi nào (ghi chú cá nhân).
 
 ### 4.11 Đơn thất bại và chưa trả tiền
 
-Đơn **Chờ thanh toán** và **Thất bại** chưa được trả tiền: đừng gửi. Khách có thể trả lại bằng liên kết trong email hoặc tài khoản. Nếu khách nói đã trả mà đơn vẫn thất bại hoặc chờ, tra giao dịch trên bảng điều khiển Stripe hoặc PayPal theo số tiền, giờ và email. Nếu tiền đã bị trừ, đừng tạo lại đơn; báo lập trình viên (có thể tin báo từ công ty thanh toán chưa đến được cửa hàng).
+Đơn **Chờ thanh toán** và **Thất bại** chưa được trả tiền: đừng gửi. Khách có thể thanh toán lại bằng liên kết trong email hoặc tài khoản. Nếu khách nói đã trả mà đơn vẫn thất bại hoặc chờ, tra giao dịch trên bảng điều khiển Stripe hoặc PayPal theo số tiền, giờ và email. Nếu tiền đã bị trừ, đừng tạo lại đơn; báo lập trình viên (có thể tin báo từ công ty thanh toán chưa đến được cửa hàng).
 
 ### 4.12 Hủy đơn
 
@@ -579,7 +592,7 @@ Xem [chương 5](#5-hoàn-tiền-hủy-đơn-và-khiếu-nại-thanh-toán), m�
 ### 4.13 In và xuất đơn
 
 - **In:** mở đơn và dùng chức năng in của trình duyệt. Chưa cài tiện ích phiếu đóng gói hay hóa đơn.
-- **Xuất:** danh sách đơn cơ bản không xuất CSV. Cần số liệu, dùng **Phân tích → Đơn hàng** và nút **Tải xuống** ([chương 13](#13-phân-tích-và-báo-cáo)).
+- **Xuất:** danh sách đơn hàng không có chức năng xuất CSV. Cần số liệu, dùng **Phân tích → Đơn hàng** và nút **Tải xuống** ([chương 13](#13-phân-tích-và-báo-cáo)).
 
 ## 5. Hoàn tiền, hủy đơn và khiếu nại thanh toán
 
@@ -590,23 +603,23 @@ Trên đơn, nút **Hoàn tiền** (Refund) mở các ô hoàn tiền. Sau đó 
 - **Hoàn tiền $X thông qua Stripe** (hoặc PayPal): trả tiền về cho khách. Đây là lựa chọn bình thường.
 - **Hoàn tiền $X bằng tay** (Refund $X manually): chỉ ghi vào cửa hàng. **Không có đồng nào được chuyển.** Chỉ dùng khi bạn đã trả tiền bằng cách khác, hoặc đơn được thanh toán ngoài cửa hàng.
 
-### 5.2 Hoàn toàn bộ
+### 5.2 Hoàn tiền toàn bộ
 
 1. Mở đơn, bấm **Hoàn tiền**.
 2. Nhập số lượng cho mọi dòng, cùng tiền vận chuyển và thuế, sao cho tổng bằng số khách đã trả.
 3. Ghi lý do.
-4. Chỉ tích **Nhập lại kho các mặt hàng đã hoàn tiền** khi hàng đã về (hoặc chưa hề rời kho) và còn bán được.
+4. Ô **Nhập lại kho các mặt hàng đã hoàn tiền** được tích sẵn. Hãy bỏ tích, trừ khi hàng đã về kệ (hoặc chưa hề rời kho) và còn bán được.
 5. Bấm **Hoàn tiền $X thông qua …** và xác nhận.
 6. Kiểm tra: trạng thái là **Đã hoàn lại tiền**, ghi chú đơn có lần hoàn, và tiền hiện trên bảng điều khiển Stripe hoặc PayPal. Khách nhận email hoàn tiền.
 
 ### 5.3 Hoàn một phần
 
-Làm tương tự nhưng chỉ nhập số lượng hoặc số tiền cần hoàn (ví dụ một trong hai món, hoặc giảm giá vì một góc bị hỏng). Đơn giữ nguyên trạng thái và khách được báo hoàn một phần. Hoàn tiền không thể hoàn tác: kiểm tra con số trước khi bấm.
+Làm tương tự nhưng chỉ nhập số lượng hoặc số tiền cần hoàn (ví dụ một trong hai món, hoặc giảm giá vì một góc bị hỏng). Đơn giữ nguyên trạng thái và khách được báo hoàn một phần. Ở đây ô nhập lại kho cũng được tích sẵn: bỏ tích trừ khi hàng đã về kệ. Hoàn tiền không thể hoàn tác: kiểm tra con số trước khi bấm.
 
 ### 5.4 Hủy đơn
 
 - **Chưa trả tiền:** đặt trạng thái **Đã hủy** rồi **Cập nhật**. Hàng tự trở về kho.
-- **Đã trả nhưng chưa gửi:** hoàn toàn bộ trước (5.2) bằng nút chuyển tiền, đơn sẽ thành **Đã hoàn lại tiền**. Đừng chỉ đặt **Đã hủy**: cách đó không trả lại tiền.
+- **Đã trả nhưng chưa gửi:** hoàn tiền toàn bộ trước (5.2) bằng nút chuyển tiền, đơn sẽ thành **Đã hoàn lại tiền**. Đừng chỉ đặt **Đã hủy**: cách đó không trả lại tiền.
 - **Đã gửi:** xử lý như trả hàng ([chương 14](#14-chăm-sóc-khách-hàng-đánh-giá-và-đổi-trả)).
 
 ### 5.5 Khiếu nại thanh toán (dispute, chargeback)
@@ -615,19 +628,19 @@ Khiếu nại nghĩa là khách yêu cầu ngân hàng hoặc PayPal lấy lại
 
 **Thẻ (Stripe):** khi có khiếu nại, đơn chuyển **Tạm giữ**, ghi chú đơn yêu cầu phản hồi và bạn nhận email "đơn thất bại". Đừng gửi hàng. Mở khiếu nại trên bảng điều khiển Stripe và trả lời ở đó kèm: bằng chứng giao hàng (hãng và số theo dõi), thông tin đơn, email trao đổi với khách. Thắng thì đơn trở về trạng thái cũ; thua thì hiện **Thất bại**. Stripe thu phí cho khiếu nại.
 
-**PayPal:** theo dõi tài khoản PayPal và email của PayPal để biết có vụ mới, rồi trả lời tại Resolution Centre của PayPal. Đừng trông chờ đơn hàng trong cửa hàng báo cho bạn. Nếu PayPal đảo giao dịch, cửa hàng đánh dấu đơn **Đã hủy**.
+**PayPal:** theo dõi tài khoản PayPal và email của PayPal để biết có vụ mới, rồi trả lời tại Resolution Centre của PayPal. Đừng trông chờ đơn hàng trong cửa hàng báo cho bạn. Nếu PayPal thu hồi khoản thanh toán, cửa hàng đánh dấu đơn **Đã hủy**.
 
 Ghi chú cá nhân những gì đã gửi và lúc nào. Không hoàn tiền một đơn đang khiếu nại khi chưa hỏi chủ cửa hàng: có thể trả tiền hai lần.
 
 ### 5.6 Khách không nhận được tiền hoàn
 
-Ngân hàng có thể mất vài ngày làm việc. Kiểm tra ghi chú đơn và bảng điều khiển thanh toán. Nếu bảng điều khiển không có lần hoàn nào, nghĩa là bạn đã bấm nút hoàn bằng tay: hãy hoàn trên bảng điều khiển hoặc dùng nút chuyển tiền, sau khi xác nhận với chủ cửa hàng rằng tiền chưa được trả.
+Ngân hàng có thể mất vài ngày làm việc. Kiểm tra ghi chú đơn và bảng điều khiển thanh toán. Nếu bảng điều khiển không có lần hoàn nào, nghĩa là nút hoàn bằng tay đã được dùng. Cửa hàng đã tính khoản đó là đã hoàn nên không cho hoàn lại lần nữa: sau khi xác nhận với chủ cửa hàng rằng tiền chưa được trả, hãy hoàn trên bảng điều khiển Stripe hoặc PayPal và ghi chú trên đơn.
 
 ## 6. Khách hàng và quyền riêng tư
 
 ### 6.1 Tài khoản và khách vãng lai
 
-Khách có thể mua không cần tài khoản, hoặc tích một ô ở bước thanh toán để tạo tài khoản; mật khẩu được gửi qua email. Không có trang đăng ký riêng. Tài khoản cho phép khách xem đơn và địa chỉ đã lưu ở **My account**.
+Khách có thể mua không cần tài khoản, hoặc tích một ô ở bước thanh toán để tạo tài khoản; email tài khoản có liên kết để đặt mật khẩu. Không có trang đăng ký riêng. Tài khoản cho phép khách xem đơn và địa chỉ đã lưu ở **My account**.
 
 ### 6.2 Tìm khách hàng
 
@@ -637,7 +650,7 @@ Khách có thể mua không cần tài khoản, hoặc tích một ô ở bướ
 
 ### 6.3 Đổi địa chỉ hoặc hỗ trợ tài khoản
 
-Với đơn đã có, sửa địa chỉ trên đơn (4.5). Với các đơn sau, khách tự đổi ở **My account → Addresses**. Bạn có thể sửa tài khoản khách trong **Tài khoản**, nhưng trước hết hãy chắc đúng là khách đó (trả lời đến email của tài khoản). Không bao giờ hỏi hay đặt mật khẩu hộ khách qua chat hoặc điện thoại; khách dùng **Quên mật khẩu** (hoạt động khi email đã được thiết lập).
+Với đơn đã có, sửa địa chỉ trên đơn (4.5). Với các đơn sau, khách tự đổi ở **My account → Addresses**. Bạn có thể sửa tài khoản khách trong **Tài khoản**, nhưng trước hết hãy chắc chắn đó đúng là khách (trả lời đến email của tài khoản). Không bao giờ hỏi hay đặt mật khẩu hộ khách qua chat hoặc điện thoại; khách dùng **Quên mật khẩu** (hoạt động khi email đã được thiết lập).
 
 ### 6.4 Yêu cầu về dữ liệu cá nhân
 
@@ -674,13 +687,13 @@ Không chép dữ liệu khách vào chat, email cá nhân hay nơi công khai. 
 
 Cài đặt của họ ở menu **Thanh toán**, hoặc **WooCommerce → Cài đặt → Thanh toán**. Các màn hình này là tiếng Anh.
 
-### 7.2 Đâu là sự thật
+### 7.2 Căn cứ vào đâu là chính xác
 
 Tiền được ghi nhận tại Stripe và PayPal. Cửa hàng biết có thanh toán nhờ tin báo họ gửi đến website (gọi là "webhook"), không phải từ trình duyệt của khách. Vì vậy trạng thái đơn là chỉ dẫn thường ngày, còn bảng điều khiển của nhà cung cấp là bằng chứng cuối cùng. Nếu hai bên khác nhau, tin bảng điều khiển và báo lập trình viên.
 
 ### 7.3 Chế độ thử và chế độ thật
 
-**Test mode** (Stripe) và **sandbox** (PayPal) dùng tiền giả để thử thanh toán. **Live** nhận tiền thật. Chỉ thử trên staging; khóa live không bao giờ đặt trên staging. Đừng tự đổi chế độ: trên website chính thức, làm vậy sẽ ngừng nhận tiền thật hoặc nhận tiền giả.
+**Test mode** (Stripe) và **sandbox** (PayPal) dùng tiền thử nghiệm (không phải tiền thật) để thử thanh toán. **Live** nhận tiền thật. Chỉ thử trên staging; khóa live không bao giờ đặt trên staging. Đừng tự đổi chế độ: trên website chính thức, làm vậy sẽ ngừng nhận tiền thật hoặc chỉ nhận giao dịch thử.
 
 ### 7.4 Tiền về ngân hàng và phí
 
@@ -751,7 +764,7 @@ Chương này chỉ cho biết xem ở đâu. Đây không phải tư vấn thu�
 
 ### 9.1 Thuế được thiết lập thế nào
 
-Giá bạn nhập và giá hiển thị **chưa gồm thuế**. Thuế cộng thêm ở bước thanh toán theo địa chỉ giao hàng, tính trên hàng hóa và phí vận chuyển, hiển thị thành dòng riêng. Thuế suất lấy từ **Stripe Tax** (dịch vụ gắn với tài khoản Stripe).
+Giá bạn nhập và giá hiển thị **chưa gồm thuế**. Thuế cộng thêm ở bước thanh toán theo địa chỉ giao hàng, tính trên hàng hóa, và trên phí vận chuyển nếu bang đó đánh thuế, hiển thị thành dòng riêng. Thuế suất lấy từ **Stripe Tax** (dịch vụ gắn với tài khoản Stripe).
 
 **Chưa hoạt động:** Stripe Tax chưa được kết nối, nên trang thanh toán hiện không tính thuế. Chủ cửa hàng sẽ kết nối và đăng ký tại các bang phải thu thuế trước khi mở bán.
 
@@ -763,7 +776,7 @@ Giá bạn nhập và giá hiển thị **chưa gồm thuế**. Thuế cộng th
 
 ### 9.3 Cài đặt thuế của sản phẩm
 
-Giữ **Trạng thái thuế** của sản phẩm là chịu thuế. Stripe Tax có thể cần mã thuế cho từng sản phẩm; ô đó nằm ở đâu thì **cần xác nhận trên staging** sau khi kết nối Stripe Tax. Không tự đổi cài đặt thuế hay thêm thuế suất bằng tay. Nếu khách bảo thuế sai, ghi lại địa chỉ và số đơn rồi chuyển chủ cửa hàng.
+Giữ **Trạng thái thuế** của sản phẩm là **Thuế** (tức là chịu thuế). Stripe Tax có thể cần mã thuế cho từng sản phẩm; ô đó nằm ở đâu thì **cần xác nhận trên staging** sau khi kết nối Stripe Tax. Không tự đổi cài đặt thuế hay thêm thuế suất bằng tay. Nếu khách bảo thuế sai, ghi lại địa chỉ và số đơn rồi chuyển chủ cửa hàng.
 
 ## 10. Mã ưu đãi và khuyến mãi
 
@@ -774,24 +787,24 @@ Giữ **Trạng thái thuế** của sản phẩm là chịu thuế. Stripe Tax 
 ### 10.2 Tạo mã ưu đãi
 
 1. **Tiếp thị → Các ưu đãi → Thêm mã mới** (Marketing → Coupons).
-2. Nhập **mã giảm giá** (ngắn, dễ gõ) và mô tả nếu muốn.
+2. Điền **Nhập mã giảm giá** (mã ngắn, dễ gõ) và mô tả nếu muốn.
 3. Tab **Cài đặt chung**: **Loại giảm giá** (**Giảm giá theo phần trăm**, **Giảm giá giỏ hàng cố định** hoặc **Giảm giá sản phẩm cố định**), **Mức ưu đãi** và **Ngày hết hạn mã ưu đãi**.
 4. **Hạn chế sử dụng**: **Chi tiêu tối thiểu**, **Chi tiêu tối đa**, **Chỉ dùng cho cá nhân** (thật ra là Individual use only: không dùng chung với mã khác), **Không bao gồm sản phẩm đang giảm giá**, chọn hoặc loại sản phẩm và danh mục, **Các email cho phép**.
 5. **Các giới hạn sử dụng**: **Giới hạn sử dụng cho mỗi mã giảm giá**, **Giới hạn sử dụng trên mỗi người dùng**, giới hạn theo số sản phẩm.
 6. **Xuất bản**.
 
-Mỗi mã tính trên giá gốc, không cộng dồn lên mức đã giảm. Thử trong giỏ hàng trước khi công bố.
+**Mã ưu đãi cộng dồn với giá khuyến mãi.** Mã được tính trên giá đang bán, nên giảm thêm trên giá khuyến mãi, và nhiều mã được cộng lại (mỗi mã tính trên giá trước khi áp mã). Để tránh, hãy tích **Không bao gồm sản phẩm đang giảm giá** và **Chỉ dùng cho cá nhân**. Thử trong giỏ hàng trước khi công bố.
 
 Ô **Cho phép miễn phí vận chuyển** chỉ có tác dụng khi có phương thức miễn phí vận chuyển yêu cầu mã, mà phương thức này chưa được thiết lập (8.3).
 
 ### 10.3 Kết thúc hoặc sửa mã
 
-Đổi ngày hết hạn, hoặc chuyển vào **Thùng rác** để ngừng ngay. Đơn cũ vẫn giữ mức giảm.
+Đổi ngày hết hạn, hoặc bấm **Xóa tạm** để ngừng ngay. Đơn cũ vẫn giữ mức giảm.
 
 ### 10.4 Lên kế hoạch khuyến mãi
 
 1. Chốt ngày (giờ cửa hàng), mức giảm và sản phẩm, kiểm tra lợi nhuận với chủ cửa hàng.
-2. Tạo mã hoặc lên lịch giá khuyến mãi.
+2. Tạo mã hoặc lên lịch giá khuyến mãi. Nếu chạy cùng lúc, hai mức giảm sẽ cộng dồn, trừ khi mã loại trừ sản phẩm đang giảm giá (10.2).
 3. Đặt [thanh thông báo](#12-nội-dung-website) cùng ngày.
 4. Ngày đầu kiểm tra giá trên website và mức giảm trong giỏ; ngày cuối kiểm tra đã kết thúc.
 
@@ -860,7 +873,7 @@ Trong **Trang** (Pages) có: Home, Journal, Our Craft (About), Contact, FAQ, Shi
 
 1. **Trang → Tất cả các trang**, mở trang.
 2. Sửa chữ. Enter để sang đoạn mới; bấm **+** để thêm khối (**Tiêu đề**, **Hình ảnh**, **Danh sách**, **Nút bấm**).
-3. **Xem trước**, rồi **Xuất bản** hoặc **Cập nhật**.
+3. **Xem trước ở tab mới**, rồi **Xuất bản** (trang mới) hoặc **Lưu thay đổi** (trang đã xuất bản).
 4. Lỡ sai? Dùng **Lịch sử sửa** (Revisions) ở cột bên để quay lại phiên bản trước.
 
 Các khối riêng của cửa hàng: **Biểu mẫu liên hệ** và **Biểu mẫu đăng ký**. Bố cục lưu sẵn ("mẫu khối") chèn từ khung **+**; chỉ chèn khi hồ sơ đang tiếng Anh.
@@ -868,7 +881,7 @@ Các khối riêng của cửa hàng: **Biểu mẫu liên hệ** và **Biểu m
 ### 12.3 Bài viết Journal
 
 1. **Bài viết → Thêm Bài Viết**.
-2. Tiêu đề, nội dung, ảnh; đặt **ảnh đại diện** và viết **mô tả ngắn/trích đoạn** (công cụ tìm kiếm dùng nó).
+2. Tiêu đề, nội dung, ảnh; đặt **ảnh đại diện** và viết **Mô tả ngắn** (công cụ tìm kiếm dùng nó).
 3. **Xuất bản**, hoặc hẹn giờ bằng cách chọn ngày sau ở mục xuất bản.
 
 Bình luận mặc định đóng.
@@ -910,7 +923,7 @@ Muốn viết riêng cho một trang hay sản phẩm, dùng hộp **SEO** dư�
 
 ### 12.10 Thông báo cookie
 
-Công cụ xin đồng ý cookie (Complianz) đã cài nhưng việc thiết lập **cần xác nhận trên staging**; màn hình tiếng Anh và chỉ dành cho quản trị viên. Đừng đổi. Nếu không thấy hoặc thấy lỗi, báo lập trình viên.
+Công cụ xin đồng ý cookie (Complianz) đã cài nhưng việc thiết lập **cần xác nhận trên staging**; màn hình tiếng Anh và chỉ dành cho quản trị viên. Đừng đổi. Nếu thông báo cookie không hiện hoặc bị lỗi, báo lập trình viên.
 
 ## 13. Phân tích và báo cáo
 
@@ -944,11 +957,11 @@ Mỗi đơn ghi nguồn khách (ví dụ tìm kiếm, liên kết mạng xã h�
 
 ### 13.6 Google Analytics
 
-Tiện ích Google Analytics đã cài nhưng **chưa hoạt động** (chưa tạo thuộc tính đo lường). Khi chạy, số lượt truy cập và hành vi xem trên Google Analytics, còn số bán hàng lấy WooCommerce làm chuẩn. Hai bên sẽ không khớp hoàn toàn vì một số khách từ chối theo dõi.
+Tiện ích Google Analytics đã cài nhưng **chưa hoạt động** (chưa tạo tài sản (property)). Khi chạy, số lượt truy cập và hành vi xem trên Google Analytics, còn số bán hàng lấy WooCommerce làm chuẩn. Hai bên sẽ không khớp hoàn toàn vì một số khách từ chối theo dõi.
 
 ## 14. Chăm sóc khách hàng, đánh giá và đổi trả
 
-### 14.1 Tin nhắn đến từ đâu
+### 14.1 Tin nhắn của khách gửi đến đâu
 
 Khách liên hệ qua biểu mẫu liên hệ (đến địa chỉ tại **WooCommerce → Biểu mẫu liên hệ**), trả lời email đơn hàng, hoặc gọi số ở chân trang. Biểu mẫu liên hệ nói bạn sẽ trả lời trong một ngày làm việc, nên hãy làm vậy. Ngày và giờ làm việc tính theo Hoa Kỳ.
 
@@ -965,7 +978,7 @@ Xác minh người hỏi trước khi nói thông tin đơn hoặc đổi địa
 
 Chỉ khách đã mua sản phẩm mới được đánh giá, kèm số sao, và mọi đánh giá mới đều chờ duyệt.
 
-1. **Sản phẩm → Đánh giá** (hoặc **Bình luận**).
+1. **Sản phẩm → Đánh giá** (đánh giá không nằm trong **Bình luận**).
 2. **Chấp thuận** đánh giá trung thực, khen lẫn chê. Quảng cáo đánh dấu thư rác, lời lẽ xúc phạm thì xóa.
 3. **Trả lời** đánh giá, nhất là khi khách phàn nàn.
 
@@ -975,21 +988,23 @@ Không xóa đánh giá chỉ vì nó tiêu cực, không tự viết đánh gi�
 
 **Chưa quyết định:** thời hạn trả hàng, điều kiện hàng trả, ai chịu phí gửi trả, hoàn tiền trong bao lâu, đổi hàng và thời hạn bảo hành đều chưa đặt. Trang **Returns & Refunds** và **Warranty** đang là bản nháp. Đừng hứa điều nào; hỏi chủ cửa hàng. Khi đã xuất bản, các trang đó chính là chính sách.
 
-Hai lời hứa cửa hàng đã nói với khách: món đặt trước được hủy để hoàn toàn bộ tiền, và đơn sẽ gửi trễ hơn cam kết được hủy để hoàn toàn bộ tiền.
+Hai lời hứa cửa hàng đã nói với khách: món đặt trước được hủy để được hoàn lại toàn bộ tiền, và đơn sẽ gửi trễ hơn cam kết được hủy để được hoàn lại toàn bộ tiền.
 
 Cách xử lý một lần trả hàng khi chủ cửa hàng đã đồng ý:
 
 1. Ghi yêu cầu vào ghi chú cá nhân: số đơn, món, lý do, ảnh.
 2. Cho khách biết gửi về đâu.
 3. Hàng về thì kiểm tra.
-4. Hoàn tiền theo [chương 5](#5-hoàn-tiền-hủy-đơn-và-khiếu-nại-thanh-toán), chỉ tích nhập kho với hàng còn bán được.
+4. Hoàn tiền theo [chương 5](#5-hoàn-tiền-hủy-đơn-và-khiếu-nại-thanh-toán), Ô nhập lại kho được tích sẵn: bỏ tích trừ khi hàng đã về kệ và còn bán được.
 5. Đổi hàng: hoàn tiền món trả và tạo đơn mới (4.7).
 
 Khách không có nút tự yêu cầu trả hàng.
 
 ### 14.5 Kiện hư hỏng hoặc thất lạc
 
-Xin ảnh kiện, bao bì và chỗ hỏng, và nhắc khách giữ bao bì. Xem lịch sử theo dõi. Báo chủ cửa hàng, quyết định gửi thay hay hoàn tiền, và khiếu nại hãng vận chuyển. Ghi kết quả trên đơn.
+Xin ảnh kiện, bao bì và chỗ hỏng, và nhắc khách giữ bao bì. Xem lịch sử theo dõi. Báo chủ cửa hàng, quyết định gửi thay hay hoàn tiền, và khiếu nại hãng vận chuyển. Ghi kết quả trên đơn. Thời hạn báo hỏng và khi nào gửi thay hay hoàn tiền chưa được quyết định (SHP-15): đừng hứa trước.
+
+**Kiện bị trả lại hoặc không giao được:** nhờ khách xác nhận địa chỉ, và hỏi chủ cửa hàng ai trả phí gửi lại (chưa quyết định). Nếu gửi lại, nhập số theo dõi mới vào lần gửi (4.9); nếu không thì hoàn tiền (chương 5).
 
 ## 15. Bảo trì
 
@@ -999,7 +1014,7 @@ Xin ảnh kiện, bao bì và chỗ hỏng, và nhắc khách giữ bao bì. Xem
 
 ### 15.2 Hành động theo lịch trình
 
-Cửa hàng làm một số việc sau: hủy đơn chưa trả, gửi vài email, bắt đầu và kết thúc giảm giá. **WooCommerce → Trạng thái → Hành động theo lịch trình** liệt kê chúng. Vài việc đang chờ là bình thường. Nhiều việc **thất bại**, hoặc việc chờ đã quá giờ, nghĩa là có vấn đề: báo lập trình viên.
+Cửa hàng hẹn giờ chạy một số việc: hủy đơn chưa trả, gửi vài email, bắt đầu và kết thúc giảm giá. **WooCommerce → Trạng thái → Hành động theo lịch trình** liệt kê chúng. Vài việc đang chờ là bình thường. Nhiều việc **thất bại**, hoặc việc chờ đã quá giờ, nghĩa là có vấn đề: báo lập trình viên.
 
 Bộ hẹn giờ trên máy chủ để chạy chúng đúng phút **chưa hoạt động** trên cả hai website, nên việc theo giờ có thể trễ hoặc không chạy, nhất là trên staging.
 
@@ -1013,13 +1028,13 @@ Lập trình viên cập nhật WordPress, WooCommerce và các tiện ích qua 
 
 ### 15.5 Sao lưu
 
-Lập trình viên và chủ cửa hàng lo sao lưu. Trước mỗi bản phát hành, cơ sở dữ liệu được sao tự động. Sao lưu định kỳ ra nơi khác **chưa hoạt động**. Vì vậy trước mọi thay đổi lớn, hãy xuất sản phẩm (3.6); nếu mất hoặc sai dữ liệu, dừng lại, đừng tự sửa bằng tay, và báo chủ cửa hàng ngay, ghi lại thời điểm.
+Lập trình viên và chủ cửa hàng lo sao lưu. Trước mọi thay đổi lớn, hãy xuất sản phẩm (3.6); nếu mất hoặc sai dữ liệu, dừng lại, đừng tự sửa bằng tay, và báo chủ cửa hàng ngay, ghi lại thời điểm.
 
 ### 15.6 Khi website không vào được
 
 1. Thử từ thiết bị và mạng khác.
 2. Ghi lại thời điểm và những gì bạn thấy.
-3. Báo chủ cửa hàng và lập trình viên. Giám sát tự động **chưa hoạt động**, nên đừng nghĩ rằng họ đã biết.
+3. Báo chủ cửa hàng và lập trình viên. Luôn tự báo khi website không vào được; đừng nghĩ rằng họ đã biết.
 
 ### 15.7 Tài khoản và quyền truy cập
 
@@ -1065,13 +1080,13 @@ Danh sách kỹ thuật đầy đủ ở [`docs/CHECKLIST.md`](CHECKLIST.md) m�
 - [ ] Bạn nhận được email đơn mới, thanh toán thất bại, sắp hết hàng và một tin từ biểu mẫu liên hệ.
 - [ ] Bạn đã tự làm được: sửa sản phẩm, xử lý đơn, hoàn tiền và nhập số theo dõi.
 - [ ] Tài khoản của bạn đã bật xác thực hai yếu tố.
-- [ ] Chủ cửa hàng ra lệnh tắt chế độ sắp ra mắt. Sau đó theo dõi đơn thật đầu tiên từ đầu đến cuối.
+- [ ] Chủ cửa hàng quyết định tắt chế độ sắp ra mắt. Sau đó theo dõi đơn thật đầu tiên từ đầu đến cuối.
 
 ### 16.5 Trước đợt giảm giá hoặc ngày lễ
 
 - [ ] Đã kiểm kê và đủ hàng.
 - [ ] Mã hoặc ngày giảm giá đã đặt và thử.
-- [ ] Đã đặt thanh thông báo, kèm hạn chốt giao dịp lễ.
+- [ ] Đã đặt thanh thông báo, kèm hạn đặt hàng để kịp nhận trước lễ.
 - [ ] Đã cập nhật thời gian gửi hàng nếu kho bận hoặc nghỉ.
 
 ## 17. Xử lý sự cố
@@ -1168,7 +1183,7 @@ Khi khu quản trị có sẵn chữ tiếng Việt, bảng dùng đúng chữ �
 | Dispute, chargeback | Khiếu nại thanh toán | Ngân hàng lấy lại tiền |
 | Payment provider | Nhà cung cấp thanh toán | Stripe, PayPal |
 | Webhook | Webhook | Tin tự động từ nhà cung cấp |
-| Test mode, sandbox | Chế độ thử nghiệm | Tiền giả |
+| Test mode, sandbox | Chế độ thử nghiệm | Tiền thử nghiệm (không phải tiền thật) |
 | Payout | Khoản chuyển về ngân hàng | |
 | Sales tax | Thuế bán hàng | Thuế Mỹ cộng khi thanh toán |
 | Coupon | Mã ưu đãi | Mã giảm giá |

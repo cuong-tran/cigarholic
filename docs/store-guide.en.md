@@ -151,7 +151,7 @@ This is the manager handbook (feature ORD-05). The Vietnamese edition, [store-gu
 ## How to read this guide
 
 - Menu paths are written like this: **WooCommerce → Orders**.
-- Labels in **bold** are what the screen shows when your profile language is English. In Vietnamese the same screens use Vietnamese labels, listed in the [Vietnamese edition](store-guide.vi.md) and the [glossary](#18-glossary).
+- Menu items, field names and buttons are written in **bold** as the screen shows them when your profile language is English; bold also marks important warnings. In Vietnamese the same screens use Vietnamese labels, listed in the [Vietnamese edition](store-guide.vi.md) and the [glossary](#18-glossary).
 - **Not active yet** marks something that is planned or built but not working on the store today.
 - **To confirm on staging** marks a screen or behaviour that was described from the code and has not been checked on a running copy of this store.
 
@@ -160,7 +160,7 @@ This is the manager handbook (feature ORD-05). The Vietnamese edition, [store-gu
 - The store has not opened. Visitors see a "coming soon" page; staff who are logged in see the whole shop.
 - Card and PayPal payments, sales tax, delivery of emails, the cookie notice and Google Analytics are not set up yet.
 - There are no real products yet. The test copy of the site (called staging) has sample products.
-- Some things described here are on staging and reach the live site with the next release: tracking numbers with the shipping email, WP admin in Vietnamese, and the switched-off two-factor requirement.
+- Some things described here are on staging and reach the live site with the next release: tracking numbers with the shipping email, and WP admin in Vietnamese.
 
 ## 1. Getting started
 
@@ -182,7 +182,7 @@ Never share your account. Each person has their own, so the store can tell who d
 
 Two-factor means the site asks for your password and then a six-digit code from your phone. It protects the store if your password is stolen.
 
-**Current state:** the requirement is switched off while the store is being built, and will be switched on again before the store opens. Setting it up early is recommended. If your site still shows a yellow notice with a deadline, the requirement is still on there: set it up before the deadline, otherwise only your own profile opens until you do.
+Set up two-factor now; it is required before the store opens. If your site shows a yellow notice with a deadline, set it up before the deadline, otherwise only your own profile opens until you do.
 
 To set it up:
 
@@ -216,7 +216,7 @@ The left menu is where everything starts. What you see depends on your role.
 | **Posts** | Journal articles |
 | **Media** | Pictures and files |
 | **Pages** | Pages such as About, FAQ and the policy pages |
-| **Comments** | Comments and product reviews waiting for you |
+| **Comments** | Comments on posts and pages (product reviews are under **Products → Reviews**) |
 | **WooCommerce** | **Home**, **Orders**, **Customers**, **Signups**, **Announcement bar**, **Contact form**, **Settings**, **Status** |
 | **Products** | Products, **Categories**, **Tags**, **Occasions**, **Attributes**, **Reviews** |
 | **Payments** | Payment providers |
@@ -268,12 +268,12 @@ The store runs on US Eastern Time. Vietnam is 11 hours ahead of it from March to
 
 ### 2.1 Before you add a product
 
-Collect these first: name; short and long description; photos; price; SKU; stock quantity; category; attributes; measurements and weight; specifications; wood species and country of harvest; shipping class. Cigarholic sells humidors, cigar boxes and accessories, never cigars, tobacco or nicotine. Write "Handcrafted in Vietnam"; never write anything that suggests a product is made in the USA. Do not use pictures that show cigars, tobacco or smoke.
+Collect these first: name; short and long description; photos; price; SKU; stock quantity; category; attributes; measurements and weight; specifications; wood species and country of harvest; shipping class. Cigarholic sells humidors, cigar boxes and accessories, never cigars, tobacco or nicotine. Write "Handcrafted in Vietnam"; never write anything that suggests a product is made in the USA. Do not use pictures that show cigars, tobacco or smoke. Product names and descriptions are written in English.
 
 ### 2.2 Simple or variable product
 
 - A **simple product** has one version, one price, one stock number.
-- A **variable product** has options that each have their own SKU, price and stock. In this store only two things make variations: **finish** and **size**. Everything else is plain information.
+- A **variable product** has options that each have their own SKU, price and stock. In this store only two things may make variations: **finish** and size. A size attribute does not exist yet (see 2.6): ask a developer before you need one. Everything else is plain information.
 - Two sizes with different cigar capacity are two separate products, because the specification table belongs to the product.
 
 ### 2.3 Add a simple product
@@ -290,10 +290,12 @@ Collect these first: name; short and long description; photos; price; SKU; stock
 10. In the right column: tick the category, add occasions, set the **Product image** and **Product gallery** (2.11).
 11. Click **Save draft**, then **Preview** to check the page. When it is right, click **Publish**.
 
+**Linked products (optional):** in **Product data → Linked Products**, **Upsells** are better alternatives to the product you are editing and **Cross-sells** are add-ons. Cross-sells are meant to show in the cart; the current product page design has no upsell section. Both are **to confirm on staging**.
+
 ### 2.4 Add a variable product
 
 1. Start as in 2.3 and choose **Variable product** in **Product data**.
-2. Tab **Attributes**: add **Finish** (or the size attribute), choose the values, tick **Visible on the product page** and **Used for variations**, then **Save attributes**.
+2. Tab **Attributes**: add **Finish**, choose the values, tick **Visible on the product page** and **Used for variations**, then **Save attributes**.
 3. Add the other attributes without **Used for variations**.
 4. Tab **Variations**: click **Generate variations**, or **Add manually**.
 5. Open each variation and fill its own **SKU**, **Regular price**, stock quantity and picture. Leave weight and size empty unless they differ from the main product.
@@ -376,7 +378,7 @@ Choose the class on the **Shipping** tab. The names in your list should be **Hum
 3. For every picture fill **Alternative Text** (called "alt text"): one plain sentence saying what is in the picture, for people who cannot see it, for example "Walnut desktop humidor with the lid open, showing the cedar lining". In the Vietnamese admin this field is labelled "Mô tả SEO".
 4. A variation can have its own picture.
 
-Use sharp pictures, at least 1600 pixels on the long side. No cigars, tobacco or smoke.
+Use sharp pictures; we recommend at least 1600 pixels on the long side. No cigars, tobacco or smoke.
 
 ### 2.12 Price and sale price
 
@@ -405,7 +407,7 @@ Before publishing, confirm: name, short description, price, SKU, stock, category
 
 ### 3.1 How stock works
 
-The store counts stock for you. When an order is paid, the quantity goes down; when an order is cancelled, it goes back up. At checkout an unpaid order holds its stock for 60 minutes, after which the unpaid order is cancelled and the stock freed (this cancellation runs on scheduled tasks, see [chapter 15](#15-maintenance)).
+The store counts stock for you. When an order is paid, the quantity goes down; when an order is cancelled, it goes back up. An unpaid order placed through the checkout holds its stock for 60 minutes, after which it is cancelled and the stock freed (orders you create by hand are not, see 4.7) (this cancellation runs on scheduled tasks, see [chapter 15](#15-maintenance)).
 
 ### 3.2 Set or correct stock
 
@@ -414,6 +416,8 @@ The store counts stock for you. When an order is paid, the quantity goes down; w
 3. Type the **Quantity** you actually have on hand and update.
 
 Count the shelf before you correct a number. Quantities for one item can also be changed with **Quick Edit** in the product list.
+
+**Receiving new stock:** count what arrived and add it to the number shown now, which may be below zero if there are backorders. For a variable product, do this on each variation under the **Variations** tab. Then tell the customers who are waiting for backordered items (3.4).
 
 ### 3.3 Low and out of stock
 
@@ -436,7 +440,11 @@ For backordered items the order pages and emails tell the buyer that the item sh
 3. Change only the fields you need (price, sale price, stock, status, category, shipping class). Fields left at **— No change —** stay as they are.
 4. Click **Update**.
 
-There is no undo. Check the selection first, try on staging when unsure, and check two or three products afterwards. Price changes apply to each variation too.
+There is no undo. Check the selection first, try on staging when unsure, and check two or three products afterwards.
+
+**Bulk price changes skip variable products**, without saying so. Change their prices on each product's **Variations** tab.
+
+**Do not bulk-edit the price of a product with a scheduled sale.** Changing the regular or sale price in bulk removes the sale's start and end dates but keeps the sale price, so the sale never ends.
 
 ### 3.6 Export products to a file
 
@@ -444,7 +452,7 @@ There is no undo. Check the selection first, try on staging when unsure, and che
 2. Keep all columns, and at **Export custom meta?** tick **Yes, export all custom meta** so that specifications and compliance fields are included.
 3. Click **Generate CSV**. Open it in a spreadsheet.
 
-Keep an export before any large change. It is a record to restore values from.
+Keep an export before any large change. It is a record of the values at that moment. Do not import the whole file back to undo something: see the warning in 3.7.
 
 ### 3.7 Import products from a file
 
@@ -457,7 +465,9 @@ The starting template is [`docs/templates/products-import-template.csv`](templat
 5. Click **Continue**, check that each **Column name** is linked to the right field, then **Run the importer**.
 6. Open several imported products and check them.
 
-Important: the **Shipping class** column must contain exactly the names shown at **WooCommerce → Settings → Shipping → Classes**. A different spelling creates a new class with no cost, and those products ship free. The template file uses shorter names than the store's classes: replace them. The import does not check the SKU format.
+**Updating existing products can overwrite good data.** Keep only the **ID** or **SKU** column plus the columns you are changing, and delete the others. Never re-import an old export with its **Stock** column: it puts the old stock back. An empty **Stock** cell turns stock tracking off and, unless the file says otherwise, marks the product in stock. An empty **Shipping class** cell removes the class, so the product ships free. Other empty cells in imported columns can clear the value.
+
+Important: the **Shipping class** column must contain exactly the names shown at **WooCommerce → Settings → Shipping → Classes**. A different spelling creates a new class with no cost, and those products ship free. The template file and `docs/catalog.md` currently use shorter names than the store's classes (a correction is in progress): replace them with the store's names. The import does not check the SKU format.
 
 ### 3.8 Sample products
 
@@ -477,7 +487,7 @@ Orders are under **WooCommerce → Orders**. The store uses WooCommerce's newer 
 
 | Status (Vietnamese) | Meaning | What you do |
 |---|---|---|
-| **Pending payment** (Chờ thanh toán) | Order created, not paid | Nothing. Cancelled automatically after the stock hold |
+| **Pending payment** (Chờ thanh toán) | Order created, not paid | Nothing. Checkout orders are cancelled automatically after the stock hold; hand-made ones are not (4.7) |
 | **Processing** (Đang xử lý) | Paid, waiting to be shipped | Pack and ship it |
 | **On hold** (Tạm giữ) | Payment being checked or disputed | Do not ship. Find out why (order notes) |
 | **Completed** (Đã hoàn thành) | Shipped and done | Nothing |
@@ -496,6 +506,8 @@ Orders are under **WooCommerce → Orders**. The store uses WooCommerce's newer 
 
 Never ship because the customer's browser showed "thank you" or because someone sent you a screenshot. Ship only when the order in admin is **Processing**, and check in the Stripe or PayPal dashboard if anything looks odd.
 
+**Before you ship a high-value order:** a manual review of orders above a set value is planned (PAY-06), but the value and the checks are not decided. Until then, ask the owner before you ship an unusually large or odd-looking order, and look at the payment's risk rating in the Stripe dashboard.
+
 ### 4.3 Find orders
 
 - Click a status above the list to filter by status.
@@ -505,14 +517,14 @@ Never ship because the customer's browser showed "thank you" or because someone 
 
 ### 4.4 Read an order
 
-Click the order. You see the billing and shipping details, the items with tax and shipping, the payment method and transaction ID, the customer's note, the order notes on the right, and where the sale came from (order attribution).
+Click the order. You see the billing and shipping details, the items with tax and shipping, the payment method and transaction ID, the customer's note, the order notes on the right, and where the sale came from (order attribution). Some box titles read oddly in the Vietnamese admin.
 
 ### 4.5 Change an order
 
-Edit only while it has not been paid or shipped.
+Items can be changed only before payment. The address can be corrected until the parcel leaves.
 
-- **Address:** click the pencil beside the address, correct it, **Update**. Confirm with the customer by email. Tax and shipping are not recalculated by changing the address alone; click **Recalculate** and check the total.
-- **Items:** can be changed only on unpaid orders (**Pending payment** or **On hold**): **Add item(s)**, or the pencil on a line, then **Recalculate**.
+- **Address:** click the pencil beside the address, correct it, **Update**. Confirm the new address with the customer at the email on the order. On a paid order the amount charged does not change; if the new address is outside where the store ships (8.1), ask the owner. If the customer asks after payment, also tell the warehouse before the parcel leaves.
+- **Items:** can be changed only on unpaid orders (**Pending payment** or **On hold**): **Add item(s)**, or the pencil on a line, then **Recalculate**. **Recalculate** updates taxes and totals but not the shipping charge: edit the shipping line by hand.
 - **Paid order that must change:** do not edit the items. Refund and make a new order, or refund the difference ([chapter 5](#5-refunds-cancellations-and-disputes)).
 - **Status:** choose it in the **Status** field and **Update**. Changing status by hand can send an email to the customer and change stock, so check what you are choosing.
 
@@ -535,7 +547,8 @@ Use this for a sale made by phone or email.
 4. **Add item(s) → Add shipping** and type the amount that the checkout would charge ([chapter 8](#8-shipping)); add a coupon if needed.
 5. Click **Recalculate** and check tax and total.
 6. Leave status **Pending payment** and click **Create**.
-7. Send the customer the payment link: in **Order actions**, choose **Send order details to customer** and apply. They pay on the site. Alternatively copy the customer payment page link from the order.
+7. A hand-made order is not cancelled automatically: it stays **Pending payment** until you cancel it.
+8. Send the customer the payment link: in **Order actions**, choose **Send order details to customer** and apply. They pay on the site. Alternatively copy the customer payment page link from the order.
 
 Never take card numbers by phone, chat or email, and never type a customer's card number anywhere. Online payment is **not active yet**.
 
@@ -595,13 +608,13 @@ On the order, the **Refund** button opens the refund fields. Then there are two 
 1. Open the order and click **Refund**.
 2. Enter the quantity for every line, and the shipping and tax amounts, so the total equals what was paid.
 3. Write the reason.
-4. Tick **Restock refunded items** only if the goods are back (or never left) and can be sold again.
+4. **Restock refunded items** is ticked by default. Untick it unless the item is back on the shelf (or never left) and can be sold again.
 5. Click **Refund $X via …** and confirm.
 6. Check that the status is **Refunded**, the order notes show the refund and the money appears in the Stripe or PayPal dashboard. The customer receives a refund email.
 
 ### 5.3 Partial refund
 
-Same steps, but type only the quantity or amount to return (for example one item of two, or a discount for a damaged corner). The order keeps its status and the customer is told of the partial refund. A refund cannot be undone: check the figures before you click.
+Same steps, but type only the quantity or amount to return (for example one item of two, or a discount for a damaged corner). The order keeps its status and the customer is told of the partial refund. **Restock refunded items** is ticked by default here too: untick it unless the item is back on the shelf. A refund cannot be undone: check the figures before you click.
 
 ### 5.4 Cancel an order
 
@@ -621,13 +634,13 @@ Record what you sent and when in a private note. Do not refund an order that is 
 
 ### 5.6 Refund did not arrive
 
-Banks can take several business days. Check the order notes and the payment dashboard. If the dashboard shows no refund, you used the manual button: refund in the dashboard or again with the payment button, after confirming with the owner that the money was not already returned.
+Banks can take several business days. Check the order notes and the payment dashboard. If the dashboard shows no refund, the manual button was used. The store already counts that amount as refunded, so it will not let you refund it again: after confirming with the owner that the money was not already returned, refund it in the Stripe or PayPal dashboard and note it on the order.
 
 ## 6. Customers and privacy
 
 ### 6.1 Accounts and guests
 
-Customers can buy without an account (guest), or tick a box at checkout to create one; the password is sent by email. There is no separate sign-up page. An account lets the customer see orders and saved addresses at **My account**.
+Customers can buy without an account (guest), or tick a box at checkout to create one; the account email carries a link to set the password. There is no separate sign-up page. An account lets the customer see orders and saved addresses at **My account**.
 
 ### 6.2 Find a customer
 
@@ -751,7 +764,7 @@ This chapter says where things are. It is not tax advice; tax questions go to th
 
 ### 9.1 How tax is set up
 
-Prices you type and show **do not include tax**. Tax is added at checkout from the shipping address, on goods and on shipping, and listed separately. The rates come from **Stripe Tax** (a service connected to the Stripe account).
+Prices you type and show **do not include tax**. Tax is added at checkout from the shipping address, on goods, and on shipping where the state taxes it, and listed separately. The rates come from **Stripe Tax** (a service connected to the Stripe account).
 
 **Not active yet:** Stripe Tax is not connected, so checkout charges no tax at all. The owner connects it and registers in the states where tax must be collected before the store opens.
 
@@ -763,7 +776,7 @@ Prices you type and show **do not include tax**. Tax is added at checkout from t
 
 ### 9.3 Product tax settings
 
-Keep **Tax status** as taxable on products. Stripe Tax may need a tax code per product; where that field appears is **to confirm on staging** once Stripe Tax is connected. Do not change tax settings or add tax rates by hand. If a customer says the tax is wrong, record the address and order number and pass them to the owner.
+Keep **Tax status** as **Taxable** on products. Stripe Tax may need a tax code per product; where that field appears is **to confirm on staging** once Stripe Tax is connected. Do not change tax settings or add tax rates by hand. If a customer says the tax is wrong, record the address and order number and pass them to the owner.
 
 ## 10. Coupons and promotions
 
@@ -780,7 +793,7 @@ A **sale price** (2.12) lowers the price for everyone and shows it crossed out. 
 5. **Usage limits**: **Usage limit per coupon**, **Usage limit per user**, limit to a number of items.
 6. **Publish**.
 
-Each coupon is applied to the original price, not on top of another discount. Test it in the cart before you announce it.
+**Coupons stack on sales.** A coupon is worked out on the current price, so it comes on top of a sale price, and several coupons add up (each is worked out on the price before coupons). To prevent this, tick **Exclude sale items** and **Individual use only**. Test it in the cart before you announce it.
 
 **Allow free shipping** only works with a Free shipping method that requires a coupon, which is not set up (8.3).
 
@@ -791,7 +804,7 @@ Change its expiry date, or move it to **Trash** to stop it at once. Past orders 
 ### 10.4 Plan a promotion
 
 1. Decide dates (store time), discount and products, and check the margin with the owner.
-2. Create the coupon or schedule the sale prices.
+2. Create the coupon or schedule the sale prices. If both run at once they stack unless the coupon excludes sale items (10.2).
 3. Add an [announcement bar](#12-website-content) with the same dates.
 4. Check the price on the site and the discount in the cart on the first day, and that it ended on the last.
 
@@ -860,7 +873,7 @@ The store has these pages under **Pages**: Home, Journal, Our Craft (About), Con
 
 1. **Pages → All Pages**, open the page.
 2. Edit the text. Press Enter for a new paragraph; click **+** to add a block (**Heading**, **Image**, **List**, **Buttons**).
-3. **Preview**, then **Publish** or **Update**.
+3. **Preview**, then **Publish** (a new page) or **Save** (a published page).
 4. Mistake? Use **Revisions** in the sidebar to return to an earlier version.
 
 Store blocks you may meet: **Contact form** and **Signup form**. Saved layouts ("patterns") can be inserted from the **+** panel; insert them only with your profile in English.
@@ -894,7 +907,7 @@ Text must stay readable. On light backgrounds use dark text (Ink, Stone or Cedar
 A single line at the top of every page.
 
 1. **WooCommerce → Announcement bar**.
-2. Tick **Enabled**, type the text (up to 160 characters) and, if you want, a link such as `/collections/gift-sets/`.
+2. Tick **Enabled**, type the text in English (up to 160 characters) and, if you want, a link such as `/collections/gift-sets/`.
 3. Optionally set **Start** and **End** (store time). Empty means shown until you switch it off.
 4. **Save announcement bar**. It is live at once.
 
@@ -965,7 +978,7 @@ Verify who is asking before giving order details or changing an address: reply o
 
 Only customers who bought the product can review it, with a star rating, and every new review waits for approval.
 
-1. **Products → Reviews** (or **Comments**).
+1. **Products → Reviews** (reviews are not listed under **Comments**).
 2. **Approve** honest reviews, good and bad. Mark advertising as **Spam** and remove abuse.
 3. **Reply** to reviews, especially complaints.
 
@@ -982,14 +995,16 @@ How to handle a return once the owner approves it:
 1. Record the request in a private note: order number, items, reason, photos.
 2. Tell the customer where to send it.
 3. When it arrives, inspect it.
-4. Refund as in [chapter 5](#5-refunds-cancellations-and-disputes), ticking restock only for goods fit to sell.
+4. Refund as in [chapter 5](#5-refunds-cancellations-and-disputes). Restock is ticked by default: untick it unless the goods are back on the shelf and fit to sell.
 5. For an exchange: refund the returned item and make a new order (4.7).
 
 There is no self-service return button for customers.
 
 ### 14.5 Damaged or missing parcels
 
-Ask for photos of the parcel, the packaging and the damage, and keep the packaging. Check the tracking history. Tell the owner, decide replacement or refund, and claim from the carrier. Note the outcome on the order.
+Ask for photos of the parcel, the packaging and the damage, and keep the packaging. Check the tracking history. Tell the owner, decide replacement or refund, and claim from the carrier. Note the outcome on the order. The time limit for reporting and when to replace or refund are not decided (SHP-15): do not promise either.
+
+**Parcel returned to sender or undeliverable:** ask the customer to confirm the address, and ask the owner who pays to send it again (not decided). To resend, put the new tracking number on the shipment (4.9); otherwise refund (chapter 5).
 
 ## 15. Maintenance
 
@@ -1013,13 +1028,13 @@ Developers update WordPress, WooCommerce and the add-ons in a new release: they 
 
 ### 15.5 Backups
 
-Developers and the owner look after backups. A copy of the database is taken automatically before each release. The regular off-site backup is **not active yet**. So before any large change, export your products (3.6), and if something is lost or wrong, stop, do not try to repair it by hand, and tell the owner immediately, noting the time.
+Developers and the owner look after backups. Before any large change, export your products (3.6), and if something is lost or wrong, stop, do not try to repair it by hand, and tell the owner immediately, noting the time.
 
 ### 15.6 If the site is down
 
 1. Check from another device and network.
 2. Note the time and what you see.
-3. Tell the owner and a developer. Automatic monitoring is **not active yet**, so do not assume they know.
+3. Tell the owner and a developer. Always report an outage yourself; do not assume they know.
 
 ### 15.7 Accounts and access
 
@@ -1122,7 +1137,7 @@ Where WP admin has its own Vietnamese label, it is the one given.
 
 | English | Vietnamese | Meaning |
 |---|---|---|
-| WP admin | Trang quản trị | The staff side of the website |
+| WP admin | Khu quản trị | The staff side of the website |
 | Dashboard | Trang quản trị | The first screen after logging in |
 | Administrator | Quản lý | Role with full access |
 | Shop manager | Quản lý cửa hàng | Role that runs the shop |
