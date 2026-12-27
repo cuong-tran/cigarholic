@@ -134,6 +134,22 @@ task('cigarholic:cron:resume', function () {
     run('rm -f {{deploy_path}}/shared/cron.deploying');
 });
 
+// After a failure the old release is live. While the failed release's "set the database version" action
+// is pending, the old release would run it and hide the missing migration from the next deploy, so the
+// jobs stay paused until a deploy succeeds. If the question cannot be answered, they resume.
+desc('After a failed deploy, resumes the jobs unless a database update of that release is still queued');
+task('cigarholic:cron:resume-after-failure', function () {
+    if (!test('[ -e {{deploy_path}}/shared/cron.deploying ]')) {
+        return;
+    }
+    $pending = run('wp --path={{current_path}}/web/wp action-scheduler action list --hook=woocommerce_update_db_to_current_version --status=pending --format=count 2>/dev/null || true');
+    if ((int) trim($pending) > 0) {
+        warning(parse('A WooCommerce database update of the failed release is queued: scheduled jobs on {{site}} stay paused ({{deploy_path}}/shared/cron.deploying). Fix the deploy and run it again.'));
+        return;
+    }
+    invoke('cigarholic:cron:resume');
+});
+
 // ---------------------------------------------------------------------------------------------
 // Database snapshot before anything touches the schema (production only)
 // ---------------------------------------------------------------------------------------------
@@ -273,7 +289,7 @@ task('deploy', [
 // Unlock after a failure, unless the guard refused before any connection was made.
 after('deploy:failed', function () use ($deployHost) {
     if ($deployHost !== '') {
-        invoke('cigarholic:cron:resume');
+        invoke('cigarholic:cron:resume-after-failure');
         invoke('deploy:unlock');
     }
 });

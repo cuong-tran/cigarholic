@@ -112,7 +112,9 @@ in_order "$tasks" "'cigarholic:guard'," "'cigarholic:cron-timer'," "'deploy:prep
   "'cigarholic:wp:prepare'," "'deploy:symlink'," "'cigarholic:cron:resume',"
 failed="$work/failed"
 sed -n "/^after('deploy:failed'/,/^});/p" "$deploy" >"$failed"
-line_of "$failed" "invoke('cigarholic:cron:resume')" >/dev/null
+line_of "$failed" "invoke('cigarholic:cron:resume-after-failure')" >/dev/null
+in_order "$deploy" "task('cigarholic:cron:resume-after-failure'" 'hook=woocommerce_update_db_to_current_version' \
+  "invoke('cigarholic:cron:resume');"
 in_order "$deploy" "task('cigarholic:cron:pause'" "touch {{deploy_path}}/shared/cron.deploying" \
   'is-active cigarholic-cron-{{site}}.service' "task('cigarholic:cron:resume'" "rm -f {{deploy_path}}/shared/cron.deploying"
 echo "ok: deploy.php guards, pauses and resumes the jobs"
@@ -122,7 +124,7 @@ echo "ok: deploy.php guards, pauses and resumes the jobs"
 restore="$REPO/infra/backup/restore.sh"
 in_order "$restore" 'CRON_PAUSED="$ROOT/shared/cron.paused"' 'touch "$CRON_PAUSED"' \
   'is-active "cigarholic-cron-$TARGET.service"' 'gunzip -c "$work/db.sql.gz"' 'run_wp cache flush >/dev/null || die' \
-  'run_wp cigarholic provision' "REGEXP '(sk|rk)_live_" 'if [ "$SOURCE_SITE" = "$TARGET" ]; then' 'rm -f "$CRON_PAUSED"'
+  'run_wp cigarholic provision' "(sk|rk)_live_" 'if [ "$SOURCE_SITE" = "$TARGET" ]; then' 'rm -f "$CRON_PAUSED"'
 [ "$(grep -c 'rm .*"\$CRON_PAUSED"' "$restore")" = 1 ] || fail "restore.sh removes the pause in more than one place"
 echo "ok: restore.sh pauses the jobs around the import"
 echo "ALL PASSED"

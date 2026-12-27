@@ -138,7 +138,7 @@ if [ "$TARGET" = staging ]; then
   tables=$(sql "SELECT table_name FROM information_schema.tables WHERE table_schema='$DB_NAME' AND table_name IN ('${prefix}options','${prefix}stripe_tax_for_wc_options')")
   [ -n "$tables" ] || die "cannot check for live payment keys: no options table; scheduled jobs stay paused"
   for t in $tables; do
-    left=$(sql "SELECT option_name FROM \`$t\` WHERE option_value REGEXP '(sk|rk)_live_[A-Za-z0-9]|client_secret[a-z_]*\";s:[1-9]'")
+    left=$(sql "SELECT option_name FROM \`$t\` WHERE option_value REGEXP '(^|[^A-Za-z0-9_])(sk|rk)_live_[A-Za-z0-9]{10,}|client_secret[a-z_]*\";s:[1-9]'")
     [ -z "$left" ] || die "live payment credentials are still in $t (options: ${left//$'\n'/ }). Remove them before the site is used; scheduled jobs stay paused."
   done
   log "no live payment keys found"

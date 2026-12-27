@@ -43,7 +43,9 @@ The recipe also refuses a production deploy while `cigarholic-cron-production.ti
 
 **To stop a site's scheduled jobs, create `/var/www/<site>/shared/cron.paused` and remove it afterwards. Do not stop or disable the timer:** that blocks the next production deploy, the fix included. A deploy warns while the file exists. If the timer is missing or stopped, `site-<site>` installs and starts it again. That action needs `SSH_USER=root`: once root login is off (`disable-root-login`), no workflow can install or repair the timer, only the provider console.
 
-Each deploy also pauses the jobs itself (`shared/cron.deploying`) from before the database updates until the new release is live, so the old code never takes the new release's queued updates. A deploy that is cancelled or cut off can leave that file behind: the next successful deploy removes it.
+Each deploy also pauses the jobs itself (`shared/cron.deploying`) from before the database updates until the new release is live, so the old code never takes the new release's queued updates. A deploy that is cancelled or cut off can leave that file behind: the next successful deploy removes it. A failed deploy removes it too, unless a WooCommerce database update of the failed release is still queued; then the jobs stay paused until a deploy succeeds, and the log says so.
+
+The pause stops the timer only. While the live release still starts WP-Cron from page views (the first production deploy that carries OPS-15), or through Action Scheduler's run from an admin page view, the old code can still take a queued update: deploy a WooCommerce update at a quiet moment and check `wp wc update` afterwards.
 
 ## First deploy of a site
 

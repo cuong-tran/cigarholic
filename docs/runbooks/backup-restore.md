@@ -42,8 +42,9 @@ gh workflow run backup-restore.yml -f action=restore-production-to-staging -f ba
 staging database first, drops and imports the tables, runs `wp search-replace` from
 `https://cigarholic.com` to `https://staging.cigarholic.com` (all tables, GUIDs kept), rsyncs the
 uploads, then re-asserts staging safety: `blog_public 0`, Stripe `testmode` with live keys deleted
-from `woocommerce_stripe_settings`, PayPal `sandbox_on` with live credentials deleted from
-`woocommerce-ppcp-settings`, `wp cigarholic provision`, cache flush. Afterwards run
+from `woocommerce_stripe_settings`, the PayPal Payments connection deleted (reconnect the sandbox in
+staging's WP admin if it is needed), the Stripe Tax live key deleted from its own table,
+`wp cigarholic provision`, cache flush. Afterwards run
 `health-check.md` against staging and record the drill in `docs/history/server-runs.md`.
 
 The script pauses the target site's scheduled jobs (`shared/cron.paused`, OPS-15) before the import.
