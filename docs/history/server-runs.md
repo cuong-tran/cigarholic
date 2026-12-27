@@ -78,6 +78,15 @@ All runs of `infra-provision.yml` on the VPS (Hostinger, Ubuntu 26.04.1, 4 vCPU 
 | 52136354146 (2026-12-27) | `wp-cli.yml` staging: the past-due count command of the new `status.sh` | 19 |
 
 Verified from the sandbox afterwards: `https://staging.cigarholic.com/` 401 + HSTS + `noindex`; `https://cigarholic.com/` 404 (no release yet) with the Let's Encrypt chain; `www`, `max2lab.com`, `www.max2lab.com` and `http://` each 301 to `https://cigarholic.com/...` in one hop; `xmlrpc.php` 403. The server `.env` files hold random database credentials and salts; application keys arrive through `env-upsert.sh` on each deploy and are empty until the owner sets the secrets. `SSH_USER` stays `root` until the first deploys are verified, then `disable-root-login` (OWNER-ACTIONS A1).
+| 52140820605 (2026-12-27) | deploy staging (merge of #101, `c46d96d`) | Success; release 30 |
+| 52141120355, 52141184056, 52141244202, 52141349831 (2026-12-27) | `wp-cli.yml` staging, read only, before the timer | 19 Action Scheduler actions due, 25 cron events due. The first run failed on a wrong field name (`scheduled_date_gmt`) and was repeated |
+| 52141536334 (2026-12-27) | `infra-provision.yml` `site-staging` | Wrote `cigarholic-cron-staging.service` and `.timer` and enabled the timer; `.env` kept, database and user already in place, basic auth credentials rewritten from the secrets, certificate not due |
+| 52141637496 (2026-12-27) | `infra-provision.yml` `status` | Failed: SSH connection timed out before anything ran. Repeated as 52141942160 |
+| 52141792396, 52141858285, 52142025270, 52142095086, 52142164049 (2026-12-27) | `wp-cli.yml` staging, read only, after the first runs | No failed and no due action; the 19 are complete; `woocommerce_db_version` 11.2.2 |
+| 52141942160 (2026-12-27) | `infra-provision.yml` `status` | Staging timer active, last run success, 0 past due; production timer not installed, 0 past due |
+| 52142246124, 52142313519, 52142638128 (2026-12-27) | `wp-cli.yml` staging: `cron event schedule cigarholic_ops15_probe +1minute`, then listed twice | Pending 27 s before its time; gone two minutes later with no page view |
+| 52142727891, 52142875264 (2026-12-27) | `wp-cli.yml` staging: due cron events | One, `action_scheduler_run_queue`, due at the moment of listing (between two timer runs) |
+| 52142790988 (2026-12-27) | `infra-provision.yml` `status` | Staging timer active / enabled, last run 17:09:02 UTC success, 0 past due |
 
 ## Incident 2026-11-02: staging installer reachable without basic auth (closed)
 
