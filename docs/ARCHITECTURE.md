@@ -85,7 +85,7 @@ Staging (`staging.cigarholic.com`, basic auth, `noindex`) and production (`cigar
 
 | Kind | Items |
 |---|---|
-| Features (18 toggles, all on) | development, hardening, two-factor (off on staging), robots-txt, website-schema, email-next-steps, signups, announcement-bar, contact-form, catalog, sku, spec-table, csv, check, seed, ship-time, order-next-steps, tracking |
+| Features (18 toggles, all on) | development, hardening, two-factor (off on staging and, until launch, on production), robots-txt, website-schema, email-next-steps, signups, announcement-bar, contact-form, catalog, sku, spec-table, csv, check, seed, ship-time, order-next-steps, tracking |
 | Blocks | announcement-bar, contact-form, order-next-steps, ship-time, signup-form, spec-table (dynamic, no build step) |
 | Database | One table, `cigarholic_signups`. Product meta `_ch_*` for specifications and private compliance fields. No order meta of its own |
 | Taxonomies and attributes | `occasion`; six fixed product categories; eight global attributes; three shipping classes |
@@ -107,7 +107,7 @@ A push to `main` deploys staging; a tag `vX.Y.Z` plus the owner's approval deplo
 | Payments | Cash on delivery only | Stripe and PayPal test mode (not connected yet) | Live, connected by the owner (not yet) |
 | Mail | Mailpit | Postmark sandbox (not wired yet) | Postmark (not wired yet) |
 | Data | 7 `SAMPLE-` products | 7 `SAMPLE-` products | No products |
-| Two-factor | Not required | Not required (DEC-31) | Required for administrators and shop managers |
+| Two-factor | Not required | Not required (DEC-31) | Not required until launch (DEC-43); then required for administrators and shop managers |
 
 ## 5. Review verdict
 

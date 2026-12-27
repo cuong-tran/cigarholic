@@ -45,7 +45,7 @@ sudo fail2ban-client status wp-login
 1. Home page renders, no PHP notices in `shared/logs/debug.log` (staging has `WP_DEBUG_LOG`).
 2. A product page, add to cart, cart, checkout as guest with a Stripe test card (staging) or until
    the payment step (production, coming-soon still on): no 429 from the rate limits for one user.
-3. `/wp/wp-login.php` loads; a wrong password returns to the form; 2FA prompt for admins.
+3. `/wp/wp-login.php` loads; a wrong password returns to the form; 2FA prompt for accounts that set it up (required for every admin again at launch, DEC-43).
 4. WooCommerce → Status: no red rows; Action Scheduler has no stuck past-due actions.
 5. Order emails arrive (Postmark activity on production, sandbox server on staging).
 6. `wp cigarholic catalog check` passes on production (no `SAMPLE-` SKUs).

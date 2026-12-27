@@ -1,5 +1,7 @@
 # Two-factor authentication (OPS-07)
 
+**Currently off on staging (DEC-31) and, until launch, on production (DEC-43).** When the rule is on:
+
 Every account that can manage the store (administrators and shop managers: `manage_options` or
 `manage_woocommerce`) must use two-factor authentication. The Two Factor plugin provides the login
 step; `cigarholic-core` (`Security\TwoFactorRequired`, toggle `two-factor`) makes it mandatory.
@@ -63,13 +65,31 @@ On `staging.cigarholic.com` the rule is off (owner, 2026-11-06): `deploy-staging
 `CIGARHOLIC_FEATURES=two-factor:off` into the staging `.env` at every deploy. No deadline, no
 profile-only restriction; the Two Factor plugin stays active, so an account that enrolled is still
 asked for its code (turn the methods off on the profile to log in with the password only). To
-require it again, remove that line from the workflow and unset the key
-(`env-upsert.sh staging --unset CIGARHOLIC_FEATURES`) or set `two-factor:on`. Production is not affected.
+require it again on staging, set the value in that line to `two-factor:on` (removing the line would leave
+`off` in the `.env`).
+
+## Production during development (DEC-43)
+
+Since 2026-12-27 (owner decision) `deploy-production.yml` also writes `CIGARHOLIC_FEATURES=two-factor:off`.
+It takes effect with the next production deploy. While it is off there is no deadline and no restriction;
+an account that set up a method is still asked for its code.
+
+### Turning it back on (before launch)
+
+1. Every administrator and shop manager sets up two-factor first (Users → Profile). The grace period of
+   an account keeps running while the rule is off: one whose three days have passed is restricted to its
+   profile as soon as the rule is on again. To give it a fresh grace period instead, delete
+   `cigarholic_two_factor_grace_start` for that account (command under "Lost phone or no codes").
+2. In `deploy-production.yml`, change `two-factor:off` to `two-factor:on`. Keep the line: the key stays
+   in the server `.env` when the line is removed.
+3. Deploy with a tag, then check that `wp cigarholic features` shows `two-factor` enabled.
+4. Tick the line in `docs/CHECKLIST.md` section 3 and close `docs/OWNER-ACTIONS.md` C6.
 
 ## Switching the rule off
 
 Only for an emergency, and only by the owner: `CIGARHOLIC_FEATURES=two-factor:off` in the site's
-`shared/.env` (the deploy keeps that file), then reload PHP-FPM. On a developer laptop with a
+`shared/.env`, then reload PHP-FPM. Both deploy workflows write this key, so a hand edit lasts until
+the next deploy; a lasting change goes in the workflow. On a developer laptop with a
 long-lived database the same line in `.env` keeps `admin` usable without a phone.
 
 Related: `docs/manager-guide.md` (Logging in), `secrets.md`, `troubleshooting.md`.

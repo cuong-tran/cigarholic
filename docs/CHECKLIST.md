@@ -96,6 +96,7 @@ All on production. The first ten lines are the contract in `docs/FEATURES.md` se
 - [ ] Scheduled jobs run from the system clock; no past-due actions (OPS-15).
 - [ ] Deploys run as `deploy`; root SSH login is off (OPS-16).
 - [ ] Every production-touching workflow waits for approval (WP-01); `main` is protected; secret scanning is on (A12).
+- [ ] **Blocks launch:** two-factor is required on production again (DEC-43): `deploy-production.yml` says `two-factor:on`, that release is deployed, and `wp cigarholic features` on production shows `two-factor` enabled.
 - [ ] Every administrator and the shop manager have two-factor set up; no shared accounts; the owner's recovery codes are stored.
 - [ ] Live payment credentials were entered by the owner in WP admin only; none is in GitHub, the repository or a chat.
 - [ ] The pre-release gate passed on the go-live tag (FND-16).
@@ -104,6 +105,7 @@ All on production. The first ten lines are the contract in `docs/FEATURES.md` se
 
 ### The switch
 
+- [ ] Two-factor is back on for production (DEC-43, the line under "Operations and safety"); coming soon stays on until it is.
 - [ ] The owner says "turn coming soon off" in the session.
 - [ ] Coming soon off through provisioning; the page cache purged; the home page shows the store to a logged-out visitor.
 - [ ] Outside checks pass; the first real order is watched end to end.

@@ -6,11 +6,11 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [0.5.0] - 2026-12-25
 
-Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The code to tag is `1b6c5f6` (on staging, release 28; the commits on `main` after it, up to this release preparation, change documents only). Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
+Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. The commit to tag is the merge commit of the OPS-07 change that switches two-factor off on production, once Deploy staging has succeeded on it (`docs/OWNER-ACTIONS.md` A11). After `1b6c5f6` the only other changes on `main` are documents. Production takes it only with the owner's tag and approval (`docs/OWNER-ACTIONS.md` A11).
 
 **The deploy** runs provisioning itself; no manual step before it. From the staging runs, expect step 50 to switch Order Fulfillments on and step 70 to enable its three shipping emails. No database update is expected from the WooCommerce version (unchanged, 11.2.2).
 
-**Checked before the tag** (`docs/CHECKLIST.md` section 2; details in `docs/history/`):
+**Checked on `1b6c5f6`** (`docs/CHECKLIST.md` section 2; details in `docs/history/`). The later two-factor change is not covered by these runs or by the independent security review:
 
 - CI green on `1b6c5f6`, including both runtime jobs (run 51784037475); `composer audit` clean.
 - `1b6c5f6` is on staging (run 51784037500). A provisioning dry run there would apply 0 changes (run 51799746127).
@@ -22,7 +22,7 @@ Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese a
 **Not tested or incomplete:**
 
 - The staging smoke test behind the login (home, product, cart, checkout, WP admin) has not been run: it needs the staging credentials, which the agent sessions do not have. Outside and server checks passed.
-- Nobody has checked the Vietnamese screens on staging.
+- The owner checked the Vietnamese admin on staging, logged in, on 2026-12-27 and reports that it looks good.
 - Customers receive the shipping email only once transactional mail works (owner item B1).
 
 ### Security
@@ -42,7 +42,8 @@ Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese a
 
 ### Changed
 
-- OPS-07: **two-factor is no longer required on staging** (owner request). The staging deploy sets `CIGARHOLIC_FEATURES=two-factor:off` in the staging `.env`, so `staging.cigarholic.com` shows no two-factor deadline and never restricts an account to its profile. The Two Factor plugin stays active (an enrolled account is still asked for its code). Production is unchanged: two-factor stays required for administrators and shop managers.
+- OPS-07: **two-factor is no longer required on production during development** (owner decision, 2026-12-27, DEC-43; to be turned back on before launch). The production deploy sets `CIGARHOLIC_FEATURES=two-factor:off` in the production `.env`. No deadline, no notice, and an account restricted to its profile gets its access back. The Two Factor plugin stays active, so an account that set it up is still asked for its code.
+- OPS-07: **two-factor is no longer required on staging** (owner request). The staging deploy sets `CIGARHOLIC_FEATURES=two-factor:off` in the staging `.env`, so `staging.cigarholic.com` shows no two-factor deadline and never restricts an account to its profile. The Two Factor plugin stays active (an enrolled account is still asked for its code).
 
 ### Added
 
