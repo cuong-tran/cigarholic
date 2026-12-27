@@ -2,6 +2,13 @@
 
 What was executed in each session and what it showed, newest first, in the four groups the project requires (executed and passed / executed and failed / could not run here / not implemented). Moved here from `docs/STATUS.md` on 2026-11-13 (project revision). The test strategy, the coverage of the required matrix and the commands are in `docs/TESTING.md`; add a section here at the end of every session.
 
+## Scheduled jobs on staging (2026-12-27, OPS-15; `c46d96d`)
+
+- **Executed and passed:** CI on `main`, run 52140820570 (all six jobs); deploy staging with the new pause and resume steps (52140820605); `site-staging` (52141536334); the 19 due actions completed, none failed; an event scheduled one minute ahead ran without a page view; `status` shows the timer active, the last run successful and 0 past due (run IDs in `server-runs.md`).
+- **Executed and failed:** one `status` run could not reach the server over SSH (52141637496); the repeat worked. One read-only WP-CLI run used a wrong field name (52141120355).
+- **Could not run here:** reading the service journal (no SSH, no workflow prints it), so only the last run's result is known, not every run's.
+- **Not implemented:** the production timer (OWNER-ACTIONS A13, owner only).
+
 ## Production release `v0.5.0` (2026-12-27, FND-04; `f24c71b`, run 52139828563)
 
 - **Executed and passed:**
