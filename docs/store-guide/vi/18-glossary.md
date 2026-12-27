@@ -8,7 +8,7 @@ Khi khu quản trị có sẵn chữ tiếng Việt, bảng dùng đúng chữ �
 
 | Tiếng Anh | Tiếng Việt | Nghĩa |
 |---|---|---|
-| WP admin | Trang quản trị | Phần website dành cho nhân viên |
+| WP admin | Khu quản trị | Phần website dành cho nhân viên |
 | Dashboard | Trang quản trị | Màn hình đầu tiên sau khi đăng nhập |
 | Administrator | Quản lý | Vai trò toàn quyền |
 | Shop manager | Quản lý cửa hàng | Vai trò vận hành cửa hàng |

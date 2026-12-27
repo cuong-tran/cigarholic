@@ -4,7 +4,7 @@
 
 ## 1.1 The two copies of the store
 
-There are two separate copies of the website. The **live site** is what customers will see. **Staging** is a practice copy with sample products, used to try things before they reach customers. What you change on one does not change the other: products, orders, pages and settings are separate. Practise on staging. Before the browser shows the staging login page it asks for a second, shared staging password; that is not your own account. Ask the owner for both addresses.
+There are two separate copies of the website. The **live site** is what customers will see. **Staging** is a practice copy with sample products, used to try things before they reach customers. What you change on one does not change the other: products, orders, pages and settings are separate. Practise on staging. Staging asks for a shared staging password before it shows the login page; that is not your own account. Ask the owner for both addresses.
 
 ## 1.2 Log in and log out
 
