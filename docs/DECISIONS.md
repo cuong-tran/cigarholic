@@ -8,7 +8,7 @@ Every decision that shapes the build, in one place: what was decided, why, and w
 
 How to add one: append it with the next number, the date and the PR. Never renumber, and never edit the meaning of an old entry; write a new entry that says which one it replaces.
 
-Last updated: 2026-11-13 (project revision: this file created from the decision list in `docs/STATUS.md`; DEC-32 to DEC-41 added).
+Last updated: 2026-12-27 (DEC-44).
 
 ## 1. Architecture decision records
 
@@ -101,3 +101,8 @@ DEC-42 was taken on 2026-12-11 (ORD-17).
 DEC-43 was taken on 2026-12-27 (OPS-07).
 
 - **DEC-43.** **Two-factor is not required on production while the store is in development** (owner decision, 2026-12-27: "turning it off while we are on development, will turn it on later"). The production deploy writes `CIGARHOLIC_FEATURES=two-factor:off` into the production `.env` (`deploy-production.yml`), the same way as staging (DEC-31). The code default stays on and the Two Factor plugin stays active. The risk is accepted by the owner: an administrator or shop manager without a method set up signs in with the password alone. **Revert before launch, at the latest before coming soon is switched off:** set the value to `two-factor:on` in `deploy-production.yml` and deploy it with a tag (`docs/runbooks/two-factor.md`, "Turning it back on"). Where it is tracked: `docs/CHECKLIST.md` section 3, `docs/OWNER-ACTIONS.md` C6.
+
+
+DEC-44 was taken on 2026-12-27 (OPS-15).
+
+- **DEC-44.** **Scheduled jobs run from one systemd timer per site, and Action Scheduler gets no runner of its own.** `wp cron event run --due-now` runs every minute as the site's PHP-FPM user; Action Scheduler's queue is the WP-Cron event `action_scheduler_run_queue` (every minute), so the same run executes it with Action Scheduler's own batch limits and claims. A second `wp action-scheduler run` would add a second process competing for the same actions for no gain at this volume; add it only if the past-due count stays above zero. systemd never runs two copies of the service, a lock (`flock`) also keeps out any other run that takes the same lock file (a plain `wp cron event run` does not), and a stuck run is stopped after ten minutes. `shared/cron.paused` stops the runs while `restore.sh` rewrites a database, and a restore of the other site's backup leaves it in place, because a production database brings its queued jobs, webhooks, mail settings and, until the clean-up, payment keys. A deploy sets `shared/cron.deploying` from before the database updates until the new release is live: the old release would otherwise take the new release's queued updates and mark them done without running them. After a failed deploy the jobs resume, except while the failed release's database-version action is still queued. Because a release that carries `DISABLE_WP_CRON` on a server without the timer would stop all jobs, the production deploy refuses to start while the timer is not active; staging is not checked, since merging deploys it before the timer can be installed and nothing drives its cron before that anyway.

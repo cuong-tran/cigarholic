@@ -103,6 +103,53 @@ task('cigarholic:guard', function () use ($deployHost) {
     info(parse('deploying {{target}} to {{site}} ({{site_url}}) as ' . run('id -un')));
 });
 
+// Production only. A release sets DISABLE_WP_CRON (OPS-15), so without the server's timer nothing would
+// run scheduled jobs: refuse before a release is built (the workflow's .env upsert has already run, as it
+// has before any other failure of this recipe). Staging is not checked, because merging deploys it
+// before `site-staging` can have installed the timer, and nothing drives its cron until then anyway.
+desc('Refuses a production deploy while the scheduled-jobs timer is not running');
+task('cigarholic:cron-timer', function () {
+    if (!test('systemctl is-active --quiet cigarholic-cron-{{site}}.timer')) {
+        throw new ConfigurationException(parse('cigarholic-cron-{{site}}.timer is not active: run infra-provision.yml with action site-{{site}} first, then deploy again.'));
+    }
+    if (test('[ -e {{deploy_path}}/shared/cron.paused ]')) {
+        warning(parse('{{deploy_path}}/shared/cron.paused exists: no scheduled jobs run on {{site}} until it is removed.'));
+    }
+})->select('stage=production');
+
+// ---------------------------------------------------------------------------------------------
+// Scheduled jobs off while the database is ahead of the live code (OPS-15)
+// ---------------------------------------------------------------------------------------------
+// The new release's first boot can queue database updates as due at once. The timer runs the old release
+// until the switch, which would mark them done without running them. The flag is separate from
+// shared/cron.paused, so a deploy never ends a restore's pause.
+desc('Pauses the scheduled jobs and waits for a running one to finish');
+task('cigarholic:cron:pause', function () {
+    run('touch {{deploy_path}}/shared/cron.deploying');
+    run('while [ "$(systemctl is-active cigarholic-cron-{{site}}.service 2>/dev/null)" = activating ]; do sleep 5; done', timeout: 660);
+});
+
+desc('Lets the scheduled jobs run again');
+task('cigarholic:cron:resume', function () {
+    run('rm -f {{deploy_path}}/shared/cron.deploying');
+});
+
+// After a failure the old release is live. While the failed release's "set the database version" action
+// is pending, the old release would run it and hide the missing migration from the next deploy, so the
+// jobs stay paused until a deploy succeeds. If the question cannot be answered, they resume.
+desc('After a failed deploy, resumes the jobs unless a database update of that release is still queued');
+task('cigarholic:cron:resume-after-failure', function () {
+    if (!test('[ -e {{deploy_path}}/shared/cron.deploying ]')) {
+        return;
+    }
+    $pending = run('wp --path={{current_path}}/web/wp action-scheduler action list --hook=woocommerce_update_db_to_current_version --status=pending --format=count 2>/dev/null || true');
+    if ((int) trim($pending) > 0) {
+        warning(parse('A WooCommerce database update of the failed release is queued: scheduled jobs on {{site}} stay paused ({{deploy_path}}/shared/cron.deploying). Fix the deploy and run it again.'));
+        return;
+    }
+    invoke('cigarholic:cron:resume');
+});
+
 // ---------------------------------------------------------------------------------------------
 // Database snapshot before anything touches the schema (production only)
 // ---------------------------------------------------------------------------------------------
@@ -221,11 +268,14 @@ task('cigarholic:health', function () {
 desc('Deploys the site: prepare release, vendors, snapshot (production), WordPress updates, switch, health check');
 task('deploy', [
     'cigarholic:guard',
+    'cigarholic:cron-timer',    // production only: the timer must run before the release disables page-view cron
     'deploy:prepare',           // info, setup, lock, release, update_code, env, shared, writable
     'deploy:vendors',           // composer install --no-dev --prefer-dist --no-interaction
     'cigarholic:snapshot',      // production only, before the schema changes
+    'cigarholic:cron:pause',    // no scheduled jobs from here until the new release is live
     'cigarholic:wp:prepare',    // wp core update-db, plugin activate, wp wc update, wp cigarholic provision, wp redis enable
     'deploy:symlink',           // atomic switch of current/
+    'cigarholic:cron:resume',
     'cigarholic:php-fpm:reload',
     'cigarholic:cache:purge',
     'cigarholic:wp:after',      // wp cache flush
@@ -239,6 +289,7 @@ task('deploy', [
 // Unlock after a failure, unless the guard refused before any connection was made.
 after('deploy:failed', function () use ($deployHost) {
     if ($deployHost !== '') {
+        invoke('cigarholic:cron:resume-after-failure');
         invoke('deploy:unlock');
     }
 });

@@ -4,6 +4,10 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Fixed
+
+- **Scheduled jobs run from the server's clock** (OPS-15). A systemd timer per site runs the due WordPress cron events, Action Scheduler's queue included, every minute; page views no longer start them (`DISABLE_WP_CRON` on staging and production). The `status` report shows each site's last run and past-due actions, and a production deploy refuses to start while the timer is not active. Jobs pause while a deploy updates the database, and after a restore of production into staging they stay paused until resumed by hand. That restore now also removes the PayPal connection and the Stripe Tax live key, and fails if a live payment key is left. **Before the release that carries this: install the timer on production** (`docs/OWNER-ACTIONS.md` A13). The first runs work off whatever has queued up since the site was installed.
+
 ## [0.5.0] - 2026-12-27
 
 Tracking numbers and the shipping email, sample photos, WP admin in Vietnamese and the WordPress 7.1.5 **security release**. Tagged at `f24c71b` on the owner's instruction and deployed to production on 2026-12-27 (release 7, run 52139828563, approved by the owner).

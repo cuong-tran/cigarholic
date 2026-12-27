@@ -27,7 +27,7 @@ valid for more than 14 days.
 gh workflow run infra-provision.yml -f action=status
 gh workflow run wp-cli.yml -f site=staging -f command="core verify-checksums"
 gh workflow run wp-cli.yml -f site=staging -f command="wc --user=1 tool list"     # WooCommerce status tools
-gh workflow run wp-cli.yml -f site=staging -f command="cron event list"
+gh workflow run wp-cli.yml -f site=staging -f command="cron event list"      # nothing due for more than a minute (OPS-15)
 gh workflow run wp-cli.yml -f site=staging -f command="redis status"
 ```
 
@@ -46,7 +46,7 @@ sudo fail2ban-client status wp-login
 2. A product page, add to cart, cart, checkout as guest with a Stripe test card (staging) or until
    the payment step (production, coming-soon still on): no 429 from the rate limits for one user.
 3. `/wp/wp-login.php` loads; a wrong password returns to the form; 2FA prompt for accounts that set it up (required for every admin again at launch, DEC-43).
-4. WooCommerce → Status: no red rows; Action Scheduler has no stuck past-due actions.
+4. WooCommerce → Status: no red rows; Action Scheduler has no stuck past-due actions (the `status` action of `infra-provision.yml` prints the count and the last scheduled-job run per site).
 5. Order emails arrive (Postmark activity on production, sandbox server on staging).
 6. `wp cigarholic catalog check` passes on production (no `SAMPLE-` SKUs).
 
