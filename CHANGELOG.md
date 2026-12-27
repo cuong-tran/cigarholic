@@ -6,7 +6,7 @@ All notable changes to Cigarholic. Format: [Keep a Changelog](https://keepachang
 
 ### Added
 
-- **Store management guide in English and Vietnamese** (ORD-05). `docs/store-guide/` covers the manager's day-to-day work (products, stock, orders, refunds, customers, payments, shipping, tax, coupons, emails, content, reports, service, maintenance, checklists, troubleshooting, glossary); `docs/manager-guide.md` now only points to it. No screenshots yet, and screens that need a running site are marked "to confirm on staging". Documents only.
+- **Store management guide in English and Vietnamese** (ORD-05). `docs/store-guide.en.md` and `docs/store-guide.vi.md` cover the manager's day-to-day work (products, stock, orders, refunds, customers, payments, shipping, tax, coupons, emails, content, reports, service, maintenance, checklists, troubleshooting, glossary); `docs/manager-guide.md` now only points to it. No screenshots yet, and screens that need a running site are marked "to confirm on staging". Documents only.
 
 ### Fixed
 

@@ -23,7 +23,7 @@ This file condenses `docs/KICKOFF-BRIEF.md` (the full brief, which wins on *how 
 3. **`main` is always deployable.** Ship finished, safe parts; put unfinished parts behind a feature toggle in `cigarholic-core` and list them as pending in the PR, `CHANGELOG.md` and `docs/STATUS.md`.
 4. **Do not wait on the owner for anything you can default.** Defaults D-01 to D-10 are in `docs/OWNER-ACTIONS.md`. Batch questions there (group A/B/C), document assumptions in `docs/STATUS.md`, keep building.
 5. **Commit and push at least hourly and before ending a session.** Only what is pushed survives the sandbox.
-6. **Definition of done:** code + provisioning (if settings changed) + tests + docs (`docs/plugins.md`, `docs/versions.md`, the store guide `docs/store-guide/`, in both languages, where relevant) + `CHANGELOG.md` + `docs/STATUS.md`.
+6. **Definition of done:** code + provisioning (if settings changed) + tests + docs (`docs/plugins.md`, `docs/versions.md`, the store guide `docs/store-guide.en.md` and `docs/store-guide.vi.md`, where relevant) + `CHANGELOG.md` + `docs/STATUS.md`.
 7. **End of every session:** update `docs/STATUS.md` (one page: milestone, live/staging/in progress/blocked, open risks, latest test totals), the package rows in `docs/PLAN.md`, `docs/OWNER-ACTIONS.md` if anything is needed from the owner, `docs/DECISIONS.md` for decisions and why, and the session's rows in `docs/history/` (test log, server runs, merged PRs). `docs/CHECKLIST.md` section 4 is the list.
 8. **Work in the order of `docs/PLAN.md`.** A change of scope or priority is a line in `docs/FEATURES.md` section 9; a decision is an entry in `docs/DECISIONS.md` (or an ADR when it is expensive to change).
 
@@ -58,7 +58,7 @@ infra/                                     cloud-setup.sh, server provisioning (
 .github/workflows/                         ci.yml, deploy-staging.yml, deploy-production.yml, infra-provision.yml, cloudflare.yml
 tests/phpunit/ tests/e2e/                  PHPUnit for cigarholic-core; Playwright smoke tests
 docs/                                      STATUS, HANDOVER, PLAN, ROADMAP, FEATURES, OWNER-ACTIONS, ARCHITECTURE, DECISIONS, TESTING,
-                                           CHECKLIST, KICKOFF-BRIEF, LAUNCH-PLAN, plugins, versions, adr/, runbooks/, history/, store-guide/
+                                           CHECKLIST, KICKOFF-BRIEF, LAUNCH-PLAN, plugins, versions, adr/, runbooks/, history/, store-guide.en.md, store-guide.vi.md
 ```
 
 ## Coding standards
